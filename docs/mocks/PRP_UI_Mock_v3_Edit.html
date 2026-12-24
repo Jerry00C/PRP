@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v3 · Health 编辑</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:14px;border:2px dashed var(--new);border-radius:5px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+/* phone */
+.phone{width:375px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.nav .l{display:flex;gap:10px;align-items:center;font-size:12px}
+.nav .l a{color:var(--accent)}.nav .l b{letter-spacing:2px;font-size:12px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.page{padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h1{font-size:28px;font-weight:600;letter-spacing:-1px;margin:0}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+
+/* components */
+.card{background:var(--paper);border-radius:20px;padding:18px}
+.card.soft{background:var(--soft)}
+.card.dash{background:none;border:1px dashed var(--line);padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper)}
+.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tiny{font-size:10px;color:var(--muted)}
+.kind{font-size:10px;letter-spacing:1.4px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--accent);color:var(--paper)}
+.pill.edit{background:#fbf3df;color:#8a6a2a}
+.btn{display:inline-block;font-size:13px;font-weight:600;padding:10px 15px;border-radius:10px;background:var(--accent);color:var(--paper);text-align:center;white-space:nowrap}
+.btn.light{background:var(--lime);color:var(--ink);font-weight:500}
+.btn.ghost{background:var(--soft);color:var(--ink);font-weight:500}
+.btn.small{font-size:12px;padding:8px 12px}
+.btn.block{display:block;width:100%}
+.btn.danger{background:none;color:var(--warn);padding-left:0;font-weight:500}
+.link{color:var(--accent);font-size:12px}
+.warn{color:var(--warn)}
+.chip{display:inline-block;font-size:11px;padding:7px 11px;border-radius:999px;background:var(--soft);margin:0 4px 6px 0}
+.chip.on{background:var(--accent);color:var(--paper)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg div{flex:1;text-align:center;font-size:12px;padding:9px 0;border-radius:9px;color:var(--muted)}
+.seg div.on{background:var(--paper);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:11px;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:10px;font-size:14px}
+.input.big{font-size:17px;font-weight:500}
+.input.ph{color:#a4ab9f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days{display:flex;gap:6px}
+.days div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}
+.days div b{display:block;font-size:20px;font-weight:500;margin:4px 0}
+.days div.on{background:var(--accent);color:var(--paper)}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-left:10px;position:relative}
+.wk:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.wk h4{margin:4px 0 2px;font-size:15px}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .li:last-child{border-bottom:0}
+.handle{color:#a4ab9f;font-size:14px;width:14px}
+.x{color:var(--warn);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--accent);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.toggle.off{background:#cfd4c8}.toggle.off:after{right:auto;left:3px}
+.meal-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.meal-row.sup{color:var(--muted)}
+.dimmed{position:absolute;inset:0;background:rgba(19,43,35,.33);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--paper);border-radius:20px;padding:22px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:20px;margin:0}
+.under{opacity:.55}
+/* new / changed marker */
+.nw{outline:2px dashed var(--new);outline-offset:3px;border-radius:12px;position:relative}
+.nw>.tag{position:absolute;top:-11px;right:-8px;background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;z-index:2}
+.choice{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.choice.primary{border-color:var(--accent)}
+.choice b{font-size:14px}
+.callout{background:#fbf3df;border-radius:12px;padding:10px 12px;font-size:12px;color:#6e5525;line-height:1.55}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>PRP UI Mock v3 · Health 编辑功能</h1>
+  <p>只画这次要改的界面，其余界面不变（以 App 现状为准）。配色和组件按 App 当前的 calm 主题。日期示例：今天 11/26 周四，Week 1 计划。</p>
+  <p>已定（2026-11-28）：跑步默认单位 km/h；diet = 整天的饮食计划；调整组数 / 重量分「只改这次」和「改动作库里的变体」两个操作；手动改过的日期在导入预览里标出、默认仍覆盖；不做复制；内置 6 个餐次也能改名、隐藏。</p>
+  <div class="toc">
+    <a href="#run">1 跑步：km/h + 坡度</a><a href="#plan">2 训练计划：新建 / 编辑 / 删除</a><a href="#day">3 整天饮食计划</a>
+    <a href="#meal-types">4 餐次</a><a href="#import">5 导入预览</a>
+  </div>
+  <div class="legend"><span><i></i>新增或改动的部分</span><span><b class="num">1</b>对应右侧说明</span></div>
+</header>
+
+<!-- ============ 1 RUN ============ -->
+<section id="run">
+  <h2>1 · 跑步：默认 km/h，记录坡度</h2>
+  <p class="lead">每段一个速度、一个坡度（跑步机的用法）。速度仍按秒 / 公里存储，单位只影响显示；坡度单独存一个百分比。计划里也可以写目标坡度。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">训练中 · 跑步页</div>
+    <div class="phone">
+      <div class="status"><span>07:31</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · 第 1 / 1 项</span>
+          <span class="nw"><span class="tag">1</span><span class="pill" style="background:var(--lime);color:var(--ink)">km/h ▾</span></span></div>
+        <div class="row"><span class="timer" style="font-size:30px">00:07:31</span><span class="pill">❚❚</span></div>
+        <div class="bar" style="height:6px;display:flex;gap:3px;background:none"><i style="width:18%;border-radius:3px"></i><i style="width:64%;background:var(--line);border-radius:3px"></i><i style="width:18%;background:var(--line);border-radius:3px"></i></div>
+        <div style="font-size:28px;font-weight:600">Zone 2 Easy Run</div>
+        <div class="sub">Zone 2 Easy Run · Z2 30′ · 第 2/3 段</div>
+        <div class="row" style="gap:16px">
+          <div class="stack" style="gap:2px"><span class="tiny">Target</span>
+            <span class="nw" style="font-size:13px;font-weight:500"><span class="tag">2</span>Zone 2 · 11.0–11.5 km/h · 坡度 2%</span></div>
+          <div class="stack" style="gap:2px"><span class="tiny">上次平均</span><span style="font-size:13px;font-weight:500">10.9 km/h · 1.5%</span></div>
+        </div>
+        <div class="card stack" style="gap:10px">
+          <div class="row"><b style="font-size:17px">Segment</b><span class="sub">20 min · 计时中</span></div>
+          <div class="timer">14:12</div>
+          <div class="bar"><i style="width:29%"></i></div>
+          <div class="nw" style="display:flex;gap:8px"><span class="tag">3</span>
+            <div class="field"><label>速度 · km/h</label><div class="input big">11.5</div></div>
+            <div class="field"><label>坡度 · %</label><div class="input big">2</div></div>
+          </div>
+          <div class="nw"><span class="tag">4</span>
+            <span class="chip">Warm-up · 6.0 · 1%</span><span class="chip on">Z2 · 11.5 · 2%</span><span class="chip">Cool-down · —</span></div>
+          <div class="btn block">下一段 →</div>
+          <div class="tiny">按 Start 开始计时；每段到时间自动进入下一段。点已计时的段可改速度和坡度</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">点已计时的段 · 修改</div>
+    <div class="phone">
+      <div class="status"><span>07:31</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · 第 1 / 1 项</span><span class="pill">km/h ▾</span></div>
+        <div style="font-size:28px;font-weight:600">Zone 2 Easy Run</div>
+        <div class="card" style="height:420px"></div>
+      </div>
+      <div class="dimmed">
+        <div class="dialog">
+          <div class="row"><h2>Warm-up</h2><span class="pill">已计时 5:00</span></div>
+          <div class="nw" style="display:flex;gap:8px"><span class="tag">3</span>
+            <div class="field"><label>速度 · km/h</label><div class="input big">6.0</div></div>
+            <div class="field"><label>坡度 · %</label><div class="input big">1</div></div>
+          </div>
+          <div class="sub">坡度 0–15，可写小数（如 2.5）；不填 = 没记录</div>
+          <div class="row"><span class="btn danger">改为跳过</span><span><span class="btn ghost">取消</span> <span class="btn">保存</span></span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">Finish 弹窗 · 训练卡片 · 历史</div>
+    <div class="phone">
+      <div class="status"><span>08:05</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="card stack" style="gap:8px">
+          <div class="kind">FINISH · 跑步</div>
+          <div class="sub">1 段有计时、没有速度 → 填了才记录</div>
+          <div class="nw" style="display:flex;gap:8px;align-items:flex-end"><span class="tag">5</span>
+            <div class="field" style="flex:1.3"><label>Cool-down · km/h</label><div class="input ph">例如 6.0</div></div>
+            <div class="field"><label>坡度 %</label><div class="input ph">0</div></div>
+          </div>
+          <div class="field"><label>距离 km（可选）</label><div class="input">5.2</div></div>
+        </div>
+        <div class="kind">TRAIN 页 · WORKOUT 卡片</div>
+        <div class="wk"><div class="row"><span class="kind">#1</span><span class="pill">Planned</span></div>
+          <h4>Zone 2 Easy Run</h4><div class="sub">Z2 30′</div>
+          <div class="nw" style="margin-top:6px"><span class="tag">2</span>
+            <div class="tiny">Warm-up 5′ · 6.0 km/h · 1%</div><div class="tiny">Z2 20′ · 11.0–11.5 km/h · 2%</div><div class="tiny">Cool-down 5′ · 5.5 km/h</div></div>
+        </div>
+        <div class="kind">MINE · 训练历史详情</div>
+        <div class="card soft stack" style="gap:4px">
+          <b>Zone 2 Easy Run</b>
+          <div class="nw"><span class="tag">6</span><div class="sub">Warm-up 5:00 · 6.0 km/h · 1% · Z2 20:00 · 11.5 km/h · 2% · Cool-down 5:00 · 5.8 km/h · 0%</div>
+          <div class="sub">5.2 km · 平均 10.4 km/h · 平均坡度 1.6%</div></div>
+        </div>
+        <div class="kind">MINE · 动作库 · 新跑步变体</div>
+        <div class="card stack nw" style="gap:6px"><span class="tag">7</span>
+          <div class="field"><label>分段（每行：名称 分钟 速度 单位 [坡度%]）</label>
+            <div class="input" style="font-size:12px;line-height:1.6">Warm-up 5 6 km/h 1%<br>Z2 20 11.5 km/h 2%<br>Cool-down 5 5.5 km/h</div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 单位默认 <b>km/h</b>（没选过的人直接是 km/h；选过别的单位照旧）。右上角仍可切换 min/km、min/mi、mph。</li>
+        <li><b class="num">2</b> 计划分段可写目标坡度 <code>inclinePct</code>（可选），目标行显示「坡度 2%」。</li>
+        <li><b class="num">3</b> 每段两个输入：速度（按当前单位）和坡度 %。坡度预填计划值，可改可清空；范围 0–15，步长不限（如 2.5）。</li>
+        <li><b class="num">4</b> 分段标签显示「速度 · 坡度」；没计时显示「—」，计时了没速度显示「无速度」。</li>
+        <li><b class="num">5</b> Finish 弹窗里补速度时一起补坡度（坡度可不填）。</li>
+        <li><b class="num">6</b> 历史里每段写速度和坡度；多一行按时长加权的平均坡度（只算有坡度的段）。</li>
+        <li><b class="num">7</b> 新建跑步变体每行可选第 5 列坡度。导入 / 导出文件里分段多 <code>inclinePct</code>，实际分段多 <code>inclinePct</code>。</li>
+      </ol>
+      <div class="q">待你确认：计划里也写目标坡度（我按「要」画的）；坡度范围 0–15%。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 PLAN ============ -->
+<section id="plan">
+  <h2>2 · 训练计划：新建、编辑、删除</h2>
+  <p class="lead">只改还没开始的安排（Planned）。进行中、已完成的 session 不能编辑（已完成的仍只能在 Mine → 训练历史里删除记录）。一个 session 只放同一类型的动作。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Train · 选中的一天</div>
+    <div class="phone">
+      <div class="status"><span>09:12</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Train</h1></div>
+        <div class="row" style="color:var(--accent);font-size:13px"><span>←</span><span class="sub">11/23 — 11/29</span><span>→</span></div>
+        <div class="days"><div>一<b>23</b>✓ 跑步</div><div>二<b>24</b>✓ 跑步</div><div>三<b>25</b>✓ 瑜伽+力量</div><div class="on">四<b>26</b>瑜伽+力量</div><div>五<b>27</b>跑步</div><div>六<b>28</b>力量</div><div>日<b>29</b>—</div></div>
+        <div class="row"><b style="font-size:17px">今天</b><span class="row" style="gap:8px"><span class="sub">0/2 sessions done</span>
+          <span class="nw"><span class="tag">1</span><span class="btn light small">＋ 训练</span></span></span></div>
+        <div class="row top">
+          <div class="stack" style="gap:3px"><span class="kind">SESSION 1 · YOGA</span><b style="font-size:17px">Yoga · 9 exercises</b><span class="sub">07:20 · 45 min</span></div>
+          <div class="stack" style="align-items:flex-end;gap:8px"><span class="pill">Planned</span>
+            <span class="row" style="gap:6px"><span class="nw"><span class="tag">2</span><span class="btn ghost small">编辑</span></span><span class="btn light small">Start ↗</span></span></div>
+        </div>
+        <div class="row top">
+          <div class="stack" style="gap:3px"><span class="kind">SESSION 2 · WEIGHT</span><b style="font-size:17px">Chest · 4 exercises</b><span class="sub">16:30 · 60 min</span>
+            <span class="nw" style="align-self:flex-start"><span class="tag">3</span><span class="pill edit">✎ 手动修改过</span></span></div>
+          <div class="stack" style="align-items:flex-end;gap:8px"><span class="pill">Planned</span><span class="btn ghost small">编辑</span></div>
+        </div>
+        <div class="wk"><div class="row"><span class="kind">#1</span><span class="pill">Planned</span></div><h4>Barbell Bench Press</h4><div class="sub">3×5 @ RIR 3</div><div style="font-size:13px">3 × 5 · 32.5 kg · RIR 3 · 休息 3:00</div></div>
+      </div>
+      <div class="tabbar"><div class="on"><b>↗</b>Train</div><div><b>◐</b>Diet</div><div><b>◇</b>Mine</div></div>
+    </div></div>
+
+    <div class="col"><div class="cap">＋ 训练 · 新建</div>
+    <div class="phone">
+      <div class="status"><span>09:12</span><span>●●● ▮</span></div>
+      <div class="page under"><div class="title"><h1>Train</h1></div><div class="card" style="height:560px"></div></div>
+      <div class="dimmed">
+        <div class="dialog nw"><span class="tag">1</span>
+          <div class="row"><h2>新建训练</h2><span class="link">取消</span></div>
+          <div class="field"><label>日期</label><div class="input">11/26 周四（今天）</div></div>
+          <div class="field"><label>类型（放进来的动作都要是这一类）</label><div class="seg"><div class="on">力量</div><div>瑜伽</div><div>跑步</div></div></div>
+          <div class="field"><label>标题</label><div class="input">Arms</div></div>
+          <div class="grid2"><div class="field"><label>开始时间（可选）</label><div class="input">19:00</div></div><div class="field"><label>计划时长 min（可选）</label><div class="input">40</div></div></div>
+          <div class="sub">排在当天最后：SESSION 3。创建后进入编辑页添加动作。</div>
+          <div class="btn block">创建并添加动作 →</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">编辑训练（整页）</div>
+    <div class="phone">
+      <div class="status"><span>09:13</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:8px">
+        <div class="row"><span class="link">取消</span><b>编辑训练</b><span class="btn small">保存</span></div>
+        <div class="nw stack" style="gap:10px"><span class="tag">4</span>
+          <div class="grid2"><div class="field"><label>日期（可改到别的天）</label><div class="input">11/26 周四</div></div><div class="field"><label>类型</label><div class="input" style="color:var(--muted)">力量 · 有动作时不能改</div></div></div>
+          <div class="field"><label>标题</label><div class="input">Chest</div></div>
+          <div class="grid2"><div class="field"><label>开始时间</label><div class="input">16:30</div></div><div class="field"><label>计划时长 min</label><div class="input">60</div></div></div>
+        </div>
+        <div class="row"><b>动作 · 4</b><span class="sub">拖动 ≡ 调整顺序</span></div>
+        <div class="card list nw" style="padding:4px 14px"><span class="tag">5</span>
+          <div class="li"><span class="handle">≡</span><div class="stack" style="flex:1;gap:1px"><b style="font-size:13px">#1 Barbell Bench Press</b><span class="tiny">3×5 @ RIR 3 · 3 × 5 · 32.5 kg</span></div><span class="link">调整</span><span class="x">×</span></div>
+          <div class="li"><span class="handle">≡</span><div class="stack" style="flex:1;gap:1px"><b style="font-size:13px">#2 Incline Dumbbell Press</b><span class="tiny">3×8 @ RIR 2–3 · 3 × 8 · 重量待定</span></div><span class="link">调整</span><span class="x">×</span></div>
+          <div class="li"><span class="handle">≡</span><div class="stack" style="flex:1;gap:1px"><b style="font-size:13px">#3 超级组 · Fly + Scap</b><span class="tiny">3 轮 · A1 Cable Fly · A2 Scap Push-up</span></div><span class="link">调整</span><span class="x">×</span></div>
+          <div class="li"><span class="handle">≡</span><div class="stack" style="flex:1;gap:1px"><b style="font-size:13px">#4 Triceps Pushdown</b><span class="tiny">3×12 · 3 × 12 · 15 kg</span></div><span class="link">调整</span><span class="x">×</span></div>
+        </div>
+        <div class="nw"><span class="tag">6</span><div class="btn ghost block">＋ 添加动作</div></div>
+        <div class="nw" style="align-self:flex-start"><span class="tag">7</span><span class="btn danger">删除这次训练</span></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">＋ 添加动作 · 从动作库选</div>
+    <div class="phone">
+      <div class="status"><span>09:14</span><span>●●● ▮</span></div>
+      <div class="page under"><b>编辑训练</b><div class="card" style="height:600px"></div></div>
+      <div class="dimmed">
+        <div class="dialog nw"><span class="tag">6</span>
+          <div class="row"><h2>添加动作</h2><span class="link">取消</span></div>
+          <div class="input ph">搜索动作或部位</div>
+          <div class="sub">只列力量类（这次训练的类型）</div>
+          <div class="list">
+            <div class="li"><div class="stack" style="flex:1;gap:2px"><b style="font-size:13px">Cable Fly</b><span class="chip on" style="margin:2px 0 0">3×15 · 10 kg ✓</span><span class="chip" style="margin:0">2×12 · 7.5 kg</span></div></div>
+            <div class="li"><div class="stack" style="flex:1;gap:2px"><b style="font-size:13px">Dips</b><span class="chip on" style="margin:2px 0 0">3×8–12 · 自重 ✓</span></div></div>
+            <div class="li"><div class="stack" style="flex:1;gap:2px"><b style="font-size:13px">超级组</b><span class="chip" style="margin:2px 0 0">Fly + Scap · 3 轮</span></div></div>
+          </div>
+          <div class="row"><span class="link">＋ 新建超级组</span><span class="link">＋ 新动作</span></div>
+          <div class="btn block">加入 · 2</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">调整 · 两个操作分开</div>
+    <div class="phone">
+      <div class="status"><span>09:15</span><span>●●● ▮</span></div>
+      <div class="page under"><b>编辑训练</b><div class="card" style="height:600px"></div></div>
+      <div class="dimmed">
+        <div class="dialog nw"><span class="tag">8</span>
+          <div class="row"><h2>Barbell Bench Press</h2><span class="link">取消</span></div>
+          <div class="sub">变体「3×5 @ RIR 3」· 还有 5 次安排在用</div>
+          <div class="grid2">
+            <div class="field"><label>组数</label><div class="input">4</div></div><div class="field"><label>次数</label><div class="input">5</div></div>
+            <div class="field"><label>重量 · kg</label><div class="input">35</div></div><div class="field"><label>RIR</label><div class="input">2</div></div>
+            <div class="field"><label>建议休息 s</label><div class="input">180</div></div>
+          </div>
+          <div class="choice primary"><b>只改这次</b><span class="sub">复制成新变体「3×5 @ RIR 3 · 11/26」，只给这次训练用；其他安排不变</span><span class="btn small" style="align-self:flex-start;margin-top:4px">只改这次</span></div>
+          <div class="choice"><b>改动作库里的变体</b><span class="sub">这 5 次安排都跟着变；已完成的记录不变</span><span class="btn ghost small" style="align-self:flex-start;margin-top:4px">改动作库里的变体</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">Mine · 动作库 · 新建超级组</div>
+    <div class="phone">
+      <div class="status"><span>09:16</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Mine</h1></div>
+        <div class="seg"><div class="on">动作</div><div>训练</div><div>饮食</div><div>食物</div><div>目标</div></div>
+        <div class="row"><div class="input ph" style="flex:1">搜索动作或部位</div><span class="btn ghost small">＋ 动作</span>
+          <span class="nw"><span class="tag">9</span><span class="btn ghost small">＋ 超级组</span></span></div>
+        <div class="dialog nw" style="box-shadow:none;border:1px solid var(--line)"><span class="tag">9</span>
+          <h2 style="font-size:17px">新建超级组</h2>
+          <div class="field"><label>名称</label><div class="input">Fly + Scap</div></div>
+          <div class="field"><label>变体（2–6 个，同一类型）</label>
+            <div class="list"><div class="li"><span class="pill" style="background:var(--lime);color:var(--accent)">A1</span><span style="flex:1;font-size:13px">Cable Fly · 3×15 · 10 kg</span><span class="x">×</span></div>
+            <div class="li"><span class="pill" style="background:var(--lime);color:var(--accent)">A2</span><span style="flex:1;font-size:13px">Scap Push-up · 3×12 · 自重</span><span class="x">×</span></div></div>
+            <span class="link">＋ 选变体</span></div>
+          <div class="grid2"><div class="field"><label>轮数</label><div class="input">3</div></div><div class="field"><label>每轮休息 s（可写区间）</label><div class="input">75–90</div></div></div>
+          <div class="btn block">保存</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 「＋ 训练」在选中的那天新建 session：类型、标题、开始时间、计划时长；排在当天最后。只能建在今天及以后（过去的日子不显示按钮）。</li>
+        <li><b class="num">2</b> Planned 的 session 显示「编辑」。进行中、已完成的不显示。</li>
+        <li><b class="num">3</b> 手动改过的 session 带「✎ 手动修改过」，导入预览会据此提示（见第 5 部分）。</li>
+        <li><b class="num">4</b> 可改日期（挪到另一天，排在那天最后）、标题、开始时间、时长。已有动作时类型不能改。</li>
+        <li><b class="num">5</b> 动作列表：拖动调整顺序、× 移除、点「调整」改设置。</li>
+        <li><b class="num">6</b> 「＋ 添加动作」从动作库选变体或超级组，只列同类型；没有合适的可以当场「＋ 新动作」「＋ 新建超级组」。</li>
+        <li><b class="num">7</b> 删除这次训练：点两次确认。</li>
+        <li><b class="num">8</b> 调整组数 / 次数 / 重量 / RIR / 休息，两个操作分开：<br>· <b>只改这次</b>：复制出新变体（名称后加日期），只换掉这个 workout 的引用；<br>· <b>改动作库里的变体</b>：写回原变体，所有用到它的 Planned 安排都变，已完成记录不受影响。超级组的「调整」改轮数和休息，同样两个选项。</li>
+        <li><b class="num">9</b> 动作库新增「＋ 超级组」：名称、2–6 个同类型变体（A1、A2…）、轮数、每轮休息（可写区间）。已有变体也可编辑（点开变体 → 编辑，同样受「被使用」提示）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 DAY PLAN ============ -->
+<section id="day">
+  <h2>3 · 整天的饮食计划：新建、调整、删除</h2>
+  <p class="lead">「整天计划」= 那一天所有餐次的计划食材，一次编辑完。已 Log 的餐只读，不在这里改。单餐仍可以像现在一样 Edit；新增「删除这餐」。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Diet · Meals</div>
+    <div class="phone">
+      <div class="status"><span>09:20</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Diet</h1><span class="nw"><span class="tag">5</span><span class="btn ghost small">餐次 ⚙</span></span></div>
+        <div class="seg"><div class="on">Meals</div><div>Prep</div></div>
+        <div class="days"><div>一<b>23</b>3/6</div><div>二<b>24</b>6/6</div><div>三<b>25</b>6/6</div><div class="on">四<b>26</b>1/7</div><div>五<b>27</b>0/6</div><div>六<b>28</b>0/6</div><div>日<b>29</b>—</div></div>
+        <div class="card"><div class="row"><span class="sub">今天 · 已摄入</span><span class="sub">11/26</span></div>
+          <div class="row" style="justify-content:flex-start;gap:6px;align-items:baseline"><b style="font-size:30px">520</b><span class="sub">/ 2,650 kcal · 当日设定</span></div></div>
+        <div class="nw row" style="padding:2px"><span class="tag">1</span><b>这一天的计划</b><span><span class="btn light small">编辑整天 ↗</span> <span class="btn ghost small warn">清空</span></span></div>
+        <div class="card soft stack" style="gap:6px">
+          <div class="row"><b style="font-size:17px">Breakfast</b><span class="pill done">✓ Logged · 08:10</span></div>
+          <div class="meal-row"><span>Oats 燕麦（干）</span><b>60 g</b></div><div class="meal-row"><span>Whole Egg 鸡蛋</span><b>2 个</b></div>
+        </div>
+        <div class="card stack" style="gap:6px">
+          <div class="row"><b style="font-size:17px">Lunch</b><span class="row" style="gap:8px"><span class="pill">Planned</span><span class="link">不吃</span><span class="link">Edit ↗</span>
+            <span class="nw"><span class="tag">2</span><span class="link warn">删除</span></span></span></div>
+          <div class="meal-row"><span>Ground Chicken Breast 鸡胸肉碎（生）</span><b>250 g</b></div><div class="meal-row"><span>White Rice 白米（干）</span><b>120 g</b></div>
+          <div class="row" style="border-top:1px solid var(--line);padding-top:8px"><span><b style="font-size:19px">812</b> <span class="sub">kcal · P 68 C 96 F 14</span></span><span class="btn light small">Log</span></div>
+        </div>
+        <div class="card dash row nw"><span class="tag">3</span><div class="stack" style="gap:2px"><b>夜宵</b><span class="sub">没有 · 这餐不进食</span></div><span class="btn ghost small">＋ 安排</span></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">编辑整天（整页）</div>
+    <div class="phone">
+      <div class="status"><span>09:21</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:8px">
+        <div class="row"><span class="link">取消</span><b>11/26 周四 · 整天计划</b><span class="btn small">保存</span></div>
+        <div class="card dark stack nw" style="gap:6px;padding:16px"><span class="tag">4</span>
+          <div class="row"><span style="font-size:12px;color:var(--lime)">计划合计 / 当日目标</span><span class="link" style="color:var(--lime)">改当天目标 ›</span></div>
+          <div><b style="font-size:24px">2,610</b> <span style="font-size:12px;color:var(--lime)">/ 2,650 kcal</span></div>
+          <div style="font-size:11px;color:var(--lime)">P 196 / 200 · C 280 / 283 · F 78 / 80</div>
+        </div>
+        <div class="card soft stack" style="gap:4px;padding:14px"><div class="row"><b>Breakfast</b><span class="pill done">✓ Logged</span></div><span class="tiny">已 Log 的餐在这里只读；要改先在 Diet 页 Undo</span></div>
+        <div class="card stack nw" style="gap:6px;padding:14px"><span class="tag">2</span>
+          <div class="row"><b>Lunch</b><span class="link warn">删除这餐</span></div>
+          <div class="row" style="font-size:13px"><span style="flex:1">鸡胸肉碎（生）</span><span class="input" style="min-height:30px;padding:5px 8px;width:64px;text-align:right">250</span><span class="tiny">g</span><span class="x">×</span></div>
+          <div class="row" style="font-size:13px"><span style="flex:1">白米（干）</span><span class="input" style="min-height:30px;padding:5px 8px;width:64px;text-align:right">120</span><span class="tiny">g</span><span class="x">×</span></div>
+          <div class="row" style="font-size:13px"><span style="flex:1">蔬菜</span><span class="input ph" style="min-height:30px;padding:5px 8px;width:64px;text-align:right">适量</span><span class="tiny">g</span><span class="x">×</span></div>
+          <span class="link">＋ 食材</span>
+        </div>
+        <div class="card stack" style="gap:6px;padding:14px"><div class="row"><b>Pre-workout</b><span class="tiny">没有</span></div><span class="link">＋ 食材</span></div>
+        <div class="card stack" style="gap:6px;padding:14px"><div class="row"><b>Dinner</b><span class="link warn">删除这餐</span></div>
+          <div class="row" style="font-size:13px"><span style="flex:1">牛肉碎（生）</span><span class="input" style="min-height:30px;padding:5px 8px;width:64px;text-align:right">250</span><span class="tiny">g</span><span class="x">×</span></div><span class="link">＋ 食材</span></div>
+        <div class="card stack" style="gap:6px;padding:14px"><div class="row"><b>夜宵</b><span class="tiny">没有</span></div><span class="link">＋ 食材</span></div>
+        <div class="nw" style="align-self:flex-start"><span class="tag">1</span><span class="btn danger">清空这一天的计划</span></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">清空 / 删除确认</div>
+    <div class="phone">
+      <div class="status"><span>09:22</span><span>●●● ▮</span></div>
+      <div class="page under"><div class="title"><h1>Diet</h1></div><div class="card" style="height:600px"></div></div>
+      <div class="dimmed">
+        <div class="dialog">
+          <h2>清空 11/26 的计划？</h2>
+          <div class="sub">删除这天所有没 Log 的餐（Lunch、Dinner 等 4 餐）。已 Log 的 Breakfast 保留；当天 macro 目标不变。</div>
+          <div class="row" style="justify-content:flex-end;gap:8px"><span class="btn ghost">取消</span><span class="btn" style="background:var(--warn)">清空</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> Meals 页新增「这一天的计划」一行：<b>编辑整天</b>（没有计划的日子也能用，相当于新建这天的计划）和<b>清空</b>（删除这天所有没 Log 的餐，确认一次）。</li>
+        <li><b class="num">2</b> 单餐新增「删除」：这餐回到「没有」。已 Log 的不能删（先 Undo）。</li>
+        <li><b class="num">3</b> 自定义餐次（如「夜宵」）和内置餐次一样显示；隐藏的不显示。</li>
+        <li><b class="num">4</b> 编辑整天：顶部实时显示计划合计和当日目标（P / C / F），可跳去改当天目标；每个餐次一块，增删食材、改数量（留空 = 适量），已 Log 的只读。保存时一次写入；什么都没填的餐不建。</li>
+        <li><b class="num">5</b> 「餐次 ⚙」入口见第 4 部分。</li>
+      </ol>
+      <div class="q">规则沿用现有：g 必须 &gt; 0、个是整数、scoop 是 0.5 的倍数。手动改过的日子同样会在导入预览里提示。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 MEAL TYPES ============ -->
+<section id="meal-types">
+  <h2>4 · 餐次：新增、改名、隐藏、排序（含内置 6 个）</h2>
+  <p class="lead">餐次从固定 6 个改为可设置的列表。内置的 6 个不能删除，但可以改名、隐藏、调整顺序；自定义的没有用过可以删除，用过的只能隐藏。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Diet · 餐次 ⚙</div>
+    <div class="phone">
+      <div class="status"><span>09:25</span><span>●●● ▮</span></div>
+      <div class="page under"><div class="title"><h1>Diet</h1></div><div class="card" style="height:620px"></div></div>
+      <div class="dimmed" style="align-items:flex-start;padding-top:60px">
+        <div class="dialog nw"><span class="tag">1</span>
+          <div class="row"><h2>餐次</h2><span class="link">完成</span></div>
+          <div class="sub">拖动 ≡ 排序；点名称改名。隐藏的餐次不在 Diet 页和整天计划里出现，已有记录在历史里照常显示。</div>
+          <div class="list">
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">起床</span><span class="pill">内置</span><span class="toggle"></span></div>
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">Breakfast</span><span class="pill">内置</span><span class="toggle"></span></div>
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">Lunch</span><span class="pill">内置</span><span class="toggle"></span></div>
+            <div class="li" style="opacity:.6"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">Pre-workout</span><span class="pill">内置</span><span class="toggle off"></span></div>
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">Post-workout</span><span class="pill">内置</span><span class="toggle"></span></div>
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">Dinner</span><span class="pill">内置</span><span class="toggle"></span></div>
+            <div class="li"><span class="handle">≡</span><span class="input" style="flex:1;min-height:32px;padding:6px 9px">夜宵</span><span class="link warn">删除</span><span class="toggle"></span></div>
+          </div>
+          <div class="row"><div class="input ph" style="flex:1">新餐次，例如 下午茶</div><span class="btn small">添加</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">影响到的其他地方</div>
+    <div class="phone">
+      <div class="status"><span>09:26</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="kind">MINE · 饮食历史</div>
+        <div class="card stack" style="gap:4px"><div class="row"><b>11/25 周三 · 7 餐</b><span><b>2,640</b> <span class="sub">kcal · 100%</span></span></div>
+          <div class="sub nw"><span class="tag">2</span>起床 · Breakfast · Lunch · Pre-workout · Post-workout · Dinner · 夜宵</div></div>
+        <div class="kind">主屏小组件 · DIET</div>
+        <div class="card soft row nw" style="padding:12px 14px"><span class="tag">3</span><span class="kind">DIET · 今天</span><span class="sub">起 · 早 · 夜 已记</span><span><b>1,420</b> <span class="tiny">/ 2,650 kcal</span></span></div>
+        <div class="kind">EXPORT / IMPORT</div>
+        <div class="card stack nw" style="gap:4px"><span class="tag">4</span>
+          <div class="sub" style="font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.6">"mealTypes": [{ "id": "wakeup", "name": "起床", "order": 0, "hidden": false, "builtIn": true }, …, { "id": "mt_1764311000", "name": "夜宵", "order": 6 }]<br>"meals": [{ "date": "2026-11-25", "mealSession": "mt_1764311000", … }]</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 餐次设置：内置 6 个（id 不变：wakeup / breakfast / lunch / preWorkout / postWorkout / dinner）可改名、隐藏、排序，不能删；自定义餐次可新增，没用过可删除，用过的只能隐藏。名称 1–12 字，不能重名。</li>
+        <li><b class="num">2</b> Diet 页、整天计划、饮食历史都按这个顺序和名称显示。隐藏的餐次：Diet 页和整天计划里不出现；那天已有的记录在历史里照常显示。</li>
+        <li><b class="num">3</b> 主屏小组件「早 · 午 已记」改用餐次名称的第一个字（内置的保留现有缩写 起 / 早 / 午 / 练前 / 练后 / 晚，改过名的用新名字第一个字）。</li>
+        <li><b class="num">4</b> 导出带上餐次列表；导入时文件里出现 App 没有的餐次，按文件里的名称新建成自定义餐次。Finance 结算只看已 Log 的食材，不受影响。</li>
+      </ol>
+      <div class="q">这是对 Spec「每天固定 6 个」的修改：Health Spec 和导入 / 导出契约会一起更新。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 IMPORT ============ -->
+<section id="import">
+  <h2>5 · 导入预览：标出手动修改过的日期</h2>
+  <p class="lead">覆盖规则不变：文件里出现的日期，替换 App 里这些日期还没开始的训练、没 Log 的餐和每日 macro 设定。只是预览里提示哪些日期有手动修改。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Import · 预览</div>
+    <div class="phone">
+      <div class="status"><span>21:00</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>PRP</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Import</h1></div>
+        <div class="card stack" style="gap:8px">
+          <b style="font-size:17px">预览</b>
+          <div class="sub">prp_plan · 11/30 — 12/06</div>
+          <div class="row"><span class="sub">训练</span><b>12 次 · 45 项</b></div>
+          <div class="row"><span class="sub">餐食</span><b>42 餐</b></div>
+          <div class="row"><span class="sub">会覆盖的日期</span><b>11/30 — 12/06</b></div>
+          <div class="callout nw"><span class="tag">1</span>⚠ 12/01、12/03 有手动修改的安排（训练 2 次、整天饮食 1 天），导入会和其他日期一样被覆盖。</div>
+        </div>
+        <div class="btn block">确认导入</div>
+      </div>
+    </div></div>
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 手动新建、编辑过的 session，以及用「编辑整天」或单餐编辑改过的日子，会记一个「手动修改」标记。导入预览列出被覆盖范围里有标记的日期和数量；默认照常覆盖（已定）。导入写入后标记清掉。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:60px">
+  <div class="notes" style="max-width:none">
+    <h3>开发顺序（确认 mock 后）</h3>
+    <ol>
+      <li>跑步：km/h 默认 + 坡度（数据、训练页、Finish、历史、动作库、导入导出）。</li>
+      <li>整天饮食计划：编辑整天、清空、删除单餐。</li>
+      <li>训练计划：新建 / 编辑 / 删除 session，添加动作，调整的两个操作，新建超级组，编辑已有变体。</li>
+      <li>餐次：设置列表（含内置 6 个），Diet / 历史 / 小组件 / 导入导出跟着改。</li>
+      <li>导入预览的手动修改提示。</li>
+    </ol>
+    <p class="sub">每一步先写规则的单元测试，再做界面和 UI 测试，做完报告、等确认再进下一步；Health Spec 和契约文档同步更新。</p>
+  </div>
+</section>
+
+</body>
+</html>

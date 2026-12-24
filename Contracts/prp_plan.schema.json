@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prp.local/contracts/prp_plan.schema.json",
+  "title": "prp_plan",
+  "$defs": {
+    "nutrition": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的千卡；null 表示未知"
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    },
+    "mass": {
+      "type": "object",
+      "properties": {
+        "milligrams": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "milligrams"
+      ],
+      "additionalProperties": false,
+      "description": "整数毫克；1000000 mg=1 kg；最大1000 kg。"
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "milli": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "ml",
+            "piece"
+          ]
+        }
+      },
+      "required": [
+        "milli",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "数量以 unit 的千分之一表示；1000=1 g、1 ml 或1个。计划中的 basis 和 quantity 必须大于0。"
+    },
+    "food": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "raw",
+            "cooked",
+            "readyToEat"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/quantity"
+        },
+        "nutrition": {
+          "$ref": "#/$defs/nutrition"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "estimated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "basis",
+        "nutrition",
+        "source",
+        "estimated"
+      ],
+      "additionalProperties": false
+    },
+    "ingredient": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "food": {
+          "$ref": "#/$defs/food"
+        },
+        "quantity": {
+          "$ref": "#/$defs/quantity"
+        },
+        "source": {
+          "enum": [
+            "inventory",
+            "external"
+          ]
+        },
+        "batch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "food",
+        "quantity",
+        "source",
+        "batch_ids"
+      ],
+      "additionalProperties": false
+    },
+    "target_set": {
+      "type": "object",
+      "properties": {
+        "reps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "weight": {
+          "$ref": "#/$defs/mass"
+        },
+        "rest_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1800
+        }
+      },
+      "required": [
+        "reps",
+        "weight",
+        "rest_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "equipment": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "load_basis": {
+          "enum": [
+            "total",
+            "one_dumbbell",
+            "bodyweight",
+            "other"
+          ]
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target_set"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "equipment",
+        "load_basis",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "cycle_day": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "minutes",
+        "exercises"
+      ],
+      "additionalProperties": false
+    },
+    "training": {
+      "type": "object",
+      "properties": {
+        "anchor_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "cycle_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cycle_day"
+          },
+          "minItems": 1,
+          "maxItems": 31
+        }
+      },
+      "required": [
+        "anchor_date",
+        "cycle_length",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "meal_template": {
+      "type": "object",
+      "properties": {
+        "slot_id": {
+          "enum": [
+            "breakfast",
+            "lunch",
+            "pre_workout",
+            "post_workout"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "slot_id",
+        "title",
+        "time",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "每日千卡目标"
+        },
+        "protein": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "每日克数目标"
+        },
+        "carbs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "每日克数目标"
+        },
+        "fat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "每日克数目标"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "type": {
+      "const": "prp_plan"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "app_version": {
+      "type": "string",
+      "maxLength": 50,
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "base_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effective_to": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "必须被 Foundation TimeZone(identifier:) 识别；推荐 IANA 标识，如 Asia/Shanghai。"
+    },
+    "mode": {
+      "const": "replace_future_window"
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "training_weight": {
+          "const": "mg"
+        },
+        "food_quantity": {
+          "const": "milli"
+        },
+        "nutrients": {
+          "const": "decimal"
+        }
+      },
+      "required": [
+        "training_weight",
+        "food_quantity",
+        "nutrients"
+      ],
+      "additionalProperties": false
+    },
+    "training": {
+      "$ref": "#/$defs/training"
+    },
+    "diet": {
+      "type": "object",
+      "properties": {
+        "targets": {
+          "$ref": "#/$defs/targets"
+        },
+        "food_definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/food"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "meal_templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/meal_template"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "targets",
+        "food_definitions",
+        "meal_templates"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "exported_at",
+    "app_version",
+    "plan_id",
+    "revision",
+    "base_revision",
+    "effective_from",
+    "effective_to",
+    "timezone",
+    "mode",
+    "units",
+    "training",
+    "diet"
+  ],
+  "additionalProperties": false,
+  "$comment": "从当前 Swift 解析和验证代码提取。需启用 format 校验；日期窗口、引用一致性、修订关系等还须执行 prp_plan.import_rules.md 中的业务校验。App 不运行通用 JSON Schema 引擎。Swift 字符长度按 Character 计数，与 JSON Schema Unicode 码点长度在组合字符上有差异。"
+}

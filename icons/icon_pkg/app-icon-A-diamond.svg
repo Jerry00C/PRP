@@ -1,0 +1,5 @@
+<svg viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="方案 A：墨绿底上的双层菱形">
+        <rect width="1024" height="1024" rx="228" fill="#536b4c"></rect>
+        <path d="M512 200 L824 512 L512 824 L200 512 Z" fill="none" stroke="#e0e8ce" stroke-width="64" stroke-linejoin="round"></path>
+        <path d="M512 384 L640 512 L512 640 L384 512 Z" fill="#fffefa"></path>
+      </svg>

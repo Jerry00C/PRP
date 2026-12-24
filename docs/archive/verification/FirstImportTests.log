@@ -1,0 +1,30 @@
+Test Suite 'Selected tests' started at 2026-11-18 16:40:31.874.
+Test Suite 'PRPTests.xctest' started at 2026-11-18 16:40:31.874.
+Test Suite 'ExchangeTests' started at 2026-11-18 16:40:31.874.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' started.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' passed (0.123 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' started.
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' passed (0.048 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' started.
+FIRST_IMPORT_PASS: empty temporary SQLite; counts=[1, 1, 1, 2, 7, 35, 0, 0, 0]; foreign_keys=OK; duplicate=no-op; clock=2026-11-18 Asia/Shanghai
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' passed (0.037 seconds).
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' started.
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' passed (0.062 seconds).
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' started.
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' passed (0.050 seconds).
+Test Suite 'ExchangeTests' passed at 2026-11-18 16:40:32.196.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.320 (0.322) seconds
+Test Suite 'PRPTests.xctest' passed at 2026-11-18 16:40:32.196.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.320 (0.322) seconds
+Test Suite 'Selected tests' passed at 2026-11-18 16:40:32.197.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.320 (0.323) seconds
+2026-11-18 16:40:32.492 xcodebuild[43331:4940868] [MT] IDETestOperationsObserverDebug: 15.206 elapsed -- Testing started completed.
+2026-11-18 16:40:32.492 xcodebuild[43331:4940868] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-18 16:40:32.492 xcodebuild[43331:4940868] [MT] IDETestOperationsObserverDebug: 15.206 sec, +15.206 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/tot/Documents/Dev/PRP/.build-contract/Logs/Test/Test-PRP-2026.11.18_16-40-15-+0800.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

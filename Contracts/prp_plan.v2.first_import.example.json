@@ -1,0 +1,1123 @@
+{
+  "schema_version": 2,
+  "type": "prp_plan",
+  "exported_at": "2026-11-20T00:00:00Z",
+  "app_version": "1.0",
+  "plan_id": "cc45d2e0-ff6f-5baf-946a-fce1c7b1eb2f",
+  "revision": 1,
+  "base_revision": 0,
+  "effective_from": "2026-11-20",
+  "effective_to": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "mode": "replace_future_window",
+  "units": {
+    "training_weight": "mg",
+    "food_quantity": "milli",
+    "nutrients": "decimal"
+  },
+  "training": {
+    "anchor_date": "2026-11-20",
+    "cycle_length": 3,
+    "days": [
+      {
+        "sessions": [
+          {
+            "id": "47c015b6-c6c1-5a42-b5d4-61284ddba390",
+            "name": "TEST ONLY · Morning run",
+            "planned_start": "07:00",
+            "items": [
+              {
+                "id": "ad7c7c7e-9d9f-55fb-b017-d655e0a905ea",
+                "phase": "main",
+                "type": "cardio",
+                "cardio": {
+                  "name": "TEST · Run",
+                  "duration_seconds": {
+                    "min": 3000,
+                    "max": 3600
+                  },
+                  "distance_meters": null,
+                  "intensity": "Test description only; choose suitable intensity",
+                  "intervals": null
+                }
+              }
+            ]
+          },
+          {
+            "id": "a049095b-1187-593a-8752-315e99bdf779",
+            "name": "TEST ONLY · Afternoon mixed",
+            "planned_start": "16:00",
+            "items": [
+              {
+                "id": "b27755da-44f4-5073-919e-97fadd1415d5",
+                "phase": "warmup",
+                "type": "yoga",
+                "yoga": {
+                  "name": "TEST · Yoga flow",
+                  "duration_seconds": {
+                    "min": 600,
+                    "max": 600
+                  },
+                  "steps": [
+                    {
+                      "name": "Flow A (example)",
+                      "seconds": null
+                    },
+                    {
+                      "name": "Flow B (example)",
+                      "seconds": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "21823577-3416-5307-9951-84f632a465d1",
+                "phase": "main",
+                "type": "strength",
+                "strength": {
+                  "exercise_id": "e2a4d532-89ec-503b-9d81-c6fa0ba8b90d",
+                  "name": "TEST · Squat",
+                  "equipment": "bodyweight / optional load",
+                  "load_basis": "total",
+                  "sets": [
+                    {
+                      "reps": {
+                        "min": 8,
+                        "max": 12
+                      },
+                      "weight": null,
+                      "rir": 3,
+                      "rest_seconds": 90
+                    },
+                    {
+                      "reps": {
+                        "min": 8,
+                        "max": 12
+                      },
+                      "weight": {
+                        "milligrams": 0
+                      },
+                      "rir": null,
+                      "rest_seconds": 90
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "6d945087-30f2-548f-87c5-b53112054082",
+                "phase": "main",
+                "type": "cardio",
+                "cardio": {
+                  "name": "TEST · Intervals",
+                  "duration_seconds": {
+                    "min": 900,
+                    "max": 900
+                  },
+                  "distance_meters": null,
+                  "intensity": "Illustrative only",
+                  "intervals": {
+                    "repeats": 3,
+                    "stages": [
+                      {
+                        "name": "Easy",
+                        "seconds": 180,
+                        "intensity": "easy test stage"
+                      },
+                      {
+                        "name": "Brisk",
+                        "seconds": 120,
+                        "intensity": "brisk test stage"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "86aba312-6b60-5fec-9aa5-2136af4c022d",
+                "phase": "cooldown",
+                "type": "meditation",
+                "meditation": {
+                  "name": "TEST · Meditation",
+                  "duration_seconds": {
+                    "min": 300,
+                    "max": 300
+                  },
+                  "method": "Illustrative breathing awareness"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sessions": [
+          {
+            "id": "768b4d86-3616-5313-bf4f-fd39f8e43861",
+            "name": "TEST ONLY · Recovery",
+            "planned_start": null,
+            "items": [
+              {
+                "id": "b27755da-44f4-5073-919e-97fadd1415d5",
+                "phase": "warmup",
+                "type": "yoga",
+                "yoga": {
+                  "name": "TEST · Yoga flow",
+                  "duration_seconds": {
+                    "min": 600,
+                    "max": 600
+                  },
+                  "steps": [
+                    {
+                      "name": "Flow A (example)",
+                      "seconds": null
+                    },
+                    {
+                      "name": "Flow B (example)",
+                      "seconds": null
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "86aba312-6b60-5fec-9aa5-2136af4c022d",
+                "phase": "cooldown",
+                "type": "meditation",
+                "meditation": {
+                  "name": "TEST · Meditation",
+                  "duration_seconds": {
+                    "min": 300,
+                    "max": 300
+                  },
+                  "method": "Illustrative breathing awareness"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sessions": []
+      }
+    ]
+  },
+  "diet": {
+    "food_definitions": [
+      {
+        "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "name": "TEST ONLY · Egg",
+        "state": "cooked",
+        "basis": {
+          "milli": 1000,
+          "unit": "piece"
+        },
+        "nutrition": {
+          "kcal": 72,
+          "protein": 6.3,
+          "carbs": 0.4,
+          "fat": 4.8
+        },
+        "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+        "estimated": true
+      },
+      {
+        "id": "c16b84d2-de7b-55ee-8a1d-634d04061ba8",
+        "name": "TEST ONLY · Unknown nutrition",
+        "state": "readyToEat",
+        "basis": {
+          "milli": 1000,
+          "unit": "piece"
+        },
+        "nutrition": {
+          "kcal": null,
+          "protein": null,
+          "carbs": null,
+          "fat": null
+        },
+        "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+        "estimated": true
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-11-20",
+        "targets": {
+          "kcal": 2000,
+          "protein": 100,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "5c553143-691c-5f40-bfa4-65980ba510d2",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 1000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "ab4428fa-4b89-5ed2-869f-e0e30a1e7b6a",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [
+              {
+                "id": "eeb18d4a-70ce-57dc-807c-072e98d95030",
+                "title": "TEST · Option A",
+                "items": [
+                  {
+                    "id": "7a709fa0-b3e3-5a64-991b-9d0eff5c9ba1",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 1000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              },
+              {
+                "id": "c1c9da5d-d1c4-5d68-935b-a5448db52fbc",
+                "title": "TEST · Option B",
+                "items": [
+                  {
+                    "id": "a47eaf46-4fce-51bd-b208-27bd45a09218",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 3000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              }
+            ],
+            "selected_alternative_id": "eeb18d4a-70ce-57dc-807c-072e98d95030"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-21",
+        "targets": {
+          "kcal": 2100,
+          "protein": 101,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "b200fdb2-8432-5db5-8a07-ad0e3fc1d7a5",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "d2db888e-a134-5c5a-933d-4edac0c87c35",
+                "food": {
+                  "id": "c16b84d2-de7b-55ee-8a1d-634d04061ba8",
+                  "name": "TEST ONLY · Unknown nutrition",
+                  "state": "readyToEat",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": null,
+                    "protein": null,
+                    "carbs": null,
+                    "fat": null
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": null,
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [],
+            "selected_alternative_id": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-22",
+        "targets": {
+          "kcal": 2200,
+          "protein": 102,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "53a9b8bb-0084-5fd2-8dbd-7757ac89057a",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 1000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "e71839bc-5318-5657-9b3c-b7ebb02ab67c",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [
+              {
+                "id": "8144ff3b-7101-5bcd-a438-1e5cb333dbbd",
+                "title": "TEST · Option A",
+                "items": [
+                  {
+                    "id": "60c49efb-cc82-5d63-893b-89ca85a2d25b",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 1000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              },
+              {
+                "id": "ca33f07d-55d9-5e88-b94c-a4e1d006d6ba",
+                "title": "TEST · Option B",
+                "items": [
+                  {
+                    "id": "4a443984-5e37-52dc-90bc-6f74560174cc",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 3000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              }
+            ],
+            "selected_alternative_id": "8144ff3b-7101-5bcd-a438-1e5cb333dbbd"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "targets": {
+          "kcal": 2300,
+          "protein": 103,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "3e696310-2523-561b-8a0e-85400b3310ee",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "3a5e912b-ab4c-5ce7-92d2-e13c4c3d7329",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [],
+            "selected_alternative_id": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-24",
+        "targets": {
+          "kcal": 2400,
+          "protein": 104,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "e30094db-04ab-5b2b-8850-91b503f74546",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 1000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "9534b247-089c-5d1b-a3de-563fe1453654",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [
+              {
+                "id": "9f0343e1-6e89-5ca9-9d38-63018ab8c2f0",
+                "title": "TEST · Option A",
+                "items": [
+                  {
+                    "id": "111b9dd0-5d4c-515a-b7d4-8ac921ac36fe",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 1000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              },
+              {
+                "id": "793c4b13-4d09-523d-883c-be5b2808c1dd",
+                "title": "TEST · Option B",
+                "items": [
+                  {
+                    "id": "71b97ab9-53be-56d8-9649-81974388a7ef",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 3000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              }
+            ],
+            "selected_alternative_id": "9f0343e1-6e89-5ca9-9d38-63018ab8c2f0"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-25",
+        "targets": {
+          "kcal": 2500,
+          "protein": 105,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "116b7e69-79e5-543c-9008-74b19471cd27",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "434718f2-f2a8-54fd-9cb7-01ff5f61c6b6",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [],
+            "selected_alternative_id": null
+          }
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "targets": {
+          "kcal": 2600,
+          "protein": 106,
+          "carbs": 250,
+          "fat": 60
+        },
+        "meals": [
+          {
+            "slot_id": "breakfast",
+            "title": "TEST · Breakfast",
+            "time": "08:30",
+            "items": [
+              {
+                "id": "3047763e-a5cb-5604-bf77-001406a8ea3c",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 1000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "lunch",
+            "title": "TEST · Lunch",
+            "time": "12:30",
+            "items": [
+              {
+                "id": "994349af-39a1-57c4-8bb5-7f32a9322c23",
+                "food": {
+                  "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                  "name": "TEST ONLY · Egg",
+                  "state": "cooked",
+                  "basis": {
+                    "milli": 1000,
+                    "unit": "piece"
+                  },
+                  "nutrition": {
+                    "kcal": 72,
+                    "protein": 6.3,
+                    "carbs": 0.4,
+                    "fat": 4.8
+                  },
+                  "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                  "estimated": true
+                },
+                "quantity": {
+                  "milli": 2000,
+                  "unit": "piece"
+                },
+                "source": "external",
+                "batch_ids": []
+              }
+            ],
+            "alternatives": [],
+            "selected_alternative_id": null
+          },
+          {
+            "slot_id": "dinner",
+            "title": "TEST · Dinner",
+            "time": "19:00",
+            "items": [],
+            "alternatives": [
+              {
+                "id": "34f74daf-6f41-57da-bd22-83673cdb7b3d",
+                "title": "TEST · Option A",
+                "items": [
+                  {
+                    "id": "6e8adb4d-4190-502f-992e-74518254b7ff",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 1000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              },
+              {
+                "id": "c4aaaffb-e473-5feb-957a-d1a7cb787e6f",
+                "title": "TEST · Option B",
+                "items": [
+                  {
+                    "id": "fd8d9318-63f2-5ba1-8a58-2080463f6524",
+                    "food": {
+                      "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+                      "name": "TEST ONLY · Egg",
+                      "state": "cooked",
+                      "basis": {
+                        "milli": 1000,
+                        "unit": "piece"
+                      },
+                      "nutrition": {
+                        "kcal": 72,
+                        "protein": 6.3,
+                        "carbs": 0.4,
+                        "fat": 4.8
+                      },
+                      "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+                      "estimated": true
+                    },
+                    "quantity": {
+                      "milli": 3000,
+                      "unit": "piece"
+                    },
+                    "source": "external",
+                    "batch_ids": []
+                  }
+                ]
+              }
+            ],
+            "selected_alternative_id": "34f74daf-6f41-57da-bd22-83673cdb7b3d"
+          }
+        ]
+      }
+    ]
+  }
+}

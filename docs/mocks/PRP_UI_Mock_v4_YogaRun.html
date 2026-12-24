@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v4 · 瑜伽和跑步</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:14px;border:2px dashed var(--new);border-radius:5px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+/* phone */
+.phone{width:375px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.nav .l{display:flex;gap:10px;align-items:center;font-size:12px}
+.nav .l a{color:var(--accent)}.nav .l b{letter-spacing:2px;font-size:12px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.page{padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h1{font-size:28px;font-weight:600;letter-spacing:-1px;margin:0}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+
+/* components */
+.card{background:var(--paper);border-radius:20px;padding:18px}
+.card.soft{background:var(--soft)}
+.card.dash{background:none;border:1px dashed var(--line);padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper)}
+.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tiny{font-size:10px;color:var(--muted)}
+.kind{font-size:10px;letter-spacing:1.4px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--accent);color:var(--paper)}
+.pill.edit{background:#fbf3df;color:#8a6a2a}
+.btn{display:inline-block;font-size:13px;font-weight:600;padding:10px 15px;border-radius:10px;background:var(--accent);color:var(--paper);text-align:center;white-space:nowrap}
+.btn.light{background:var(--lime);color:var(--ink);font-weight:500}
+.btn.ghost{background:var(--soft);color:var(--ink);font-weight:500}
+.btn.small{font-size:12px;padding:8px 12px}
+.btn.block{display:block;width:100%}
+.btn.danger{background:none;color:var(--warn);padding-left:0;font-weight:500}
+.link{color:var(--accent);font-size:12px}
+.warn{color:var(--warn)}
+.chip{display:inline-block;font-size:11px;padding:7px 11px;border-radius:999px;background:var(--soft);margin:0 4px 6px 0}
+.chip.on{background:var(--accent);color:var(--paper)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg div{flex:1;text-align:center;font-size:12px;padding:9px 0;border-radius:9px;color:var(--muted)}
+.seg div.on{background:var(--paper);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:11px;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:10px;font-size:14px}
+.input.big{font-size:17px;font-weight:500}
+.input.ph{color:#a4ab9f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days{display:flex;gap:6px}
+.days div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}
+.days div b{display:block;font-size:20px;font-weight:500;margin:4px 0}
+.days div.on{background:var(--accent);color:var(--paper)}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-left:10px;position:relative}
+.wk:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.wk h4{margin:4px 0 2px;font-size:15px}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .li:last-child{border-bottom:0}
+.handle{color:#a4ab9f;font-size:14px;width:14px}
+.x{color:var(--warn);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--accent);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.toggle.off{background:#cfd4c8}.toggle.off:after{right:auto;left:3px}
+.meal-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.meal-row.sup{color:var(--muted)}
+.dimmed{position:absolute;inset:0;background:rgba(19,43,35,.33);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--paper);border-radius:20px;padding:22px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:20px;margin:0}
+.under{opacity:.55}
+/* new / changed marker */
+.nw{outline:2px dashed var(--new);outline-offset:3px;border-radius:12px;position:relative}
+.nw>.tag{position:absolute;top:-11px;right:-8px;background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;z-index:2}
+.choice{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.choice.primary{border-color:var(--accent)}
+.choice b{font-size:14px}
+.callout{background:#fbf3df;border-radius:12px;padding:10px 12px;font-size:12px;color:#6e5525;line-height:1.55}
+/* v4 additions */
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.vid .th{width:64px;height:40px;border-radius:8px;background:#2d3a33;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.vid b{font-size:13px;display:block;line-height:1.35}
+.seglist{display:flex;flex-direction:column;gap:4px}
+.seglist div{display:flex;justify-content:space-between;font-size:12px;padding:7px 10px;border-radius:10px;color:var(--muted)}
+.seglist div.on{background:var(--lime);color:var(--ink);font-weight:600}
+.seglist div.past{text-decoration:line-through;text-decoration-color:#c9cec3}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.log div:last-child{border-bottom:0}
+.log div span:first-child{color:var(--muted);width:48px}
+.log div.new{font-weight:600}
+.ta{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:10px;font-size:13px;line-height:1.5}
+.datagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:18px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dcard h3{margin:0;font-size:15px}
+.dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard .two>div{min-width:0}
+.dcard .lbl{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.dcard .lbl.new{color:#8a6a2a}
+pre.code{margin:0;background:#f3f4ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#2f3d35}
+pre.code.new{background:#fdf8ea;border-color:#ecdcae}
+pre.code del{color:var(--warn);text-decoration:line-through}
+pre.code ins{text-decoration:none;background:#f4e3b5;border-radius:3px}
+.rules{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.rules li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>PRP UI Mock v4 · 瑜伽和跑步重新设计</h1>
+  <p>只画这次要改的界面，其余界面不变（以 App 现状为准）。配色和组件按 App 当前的 calm 主题。日期示例：今天 11/29 周日，Week 1 计划。</p>
+  <p>已定（2026-11-29）：视频标题和时长自己填，App 不联网；视频直接挂在当天的瑜伽 session 上；跑步计划保留多段；距离手动填，不自动算；跑步不要 RPE；旧的瑜伽和跑步数据都不要了；当天的训练不分先后；过去的记录可以改。</p>
+  <div class="toc">
+    <a href="#yoga">1 瑜伽：一个视频 + 记录</a><a href="#run">2 跑步：正计时 + 随时记录</a><a href="#order">3 当天不分先后</a><a href="#edit-records">4 改过去的记录</a><a href="#data">5 数据：现在 vs 改成</a>
+  </div>
+  <div class="legend"><span><i></i>新增或改动的部分</span><span><b class="num">1</b>对应右侧说明</span></div>
+</header>
+
+<!-- ============ 1 YOGA ============ -->
+<section id="yoga">
+  <h2>1 · 瑜伽：一个 YouTube 视频，做完记一下</h2>
+  <p class="lead">瑜伽不再进全屏训练，没有体式、计时和组。卡片上点「在 YouTube 打开」跳到 YouTube App（没装就用 Safari）；回来点「记录」填完成没有、感受和备注。App 不播放、不下载、不联网查视频信息。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">Train · 今天的瑜伽</div>
+    <div class="phone">
+      <div class="status"><span>07:58</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Train</h1><span class="btn light small">＋ 训练</span></div>
+        <div class="days"><div>一<b>23</b>✓</div><div>二<b>24</b>✓</div><div>三<b>25</b>✓</div><div>四<b>26</b>✓</div><div>五<b>27</b>✓</div><div>六<b>28</b>✓</div><div class="on">日<b>29</b>瑜伽</div></div>
+        <div class="card stack" style="gap:12px">
+          <div class="row top">
+            <div class="stack" style="gap:3px"><span class="kind">SESSION 1 · YOGA</span><b style="font-size:17px">Recovery Yoga</b><span class="sub">08:00 · 40 min</span></div>
+            <span class="pill">Planned</span>
+          </div>
+          <div class="vid nw"><span class="tag">1</span>
+            <div class="th">▶</div>
+            <div><b>40 Min Gentle Yoga for Recovery</b><span class="tiny">YouTube · 40 min</span></div>
+          </div>
+          <div class="grid2 nw"><span class="tag">2</span>
+            <span class="btn ghost">在 YouTube 打开 ↗</span><span class="btn">记录</span>
+          </div>
+          <div class="row"><span class="link">编辑</span><span class="tiny">打开视频不改状态，记录了才算做过</span></div>
+        </div>
+      </div>
+      <div class="tabbar"><div><b>⌂</b>Home</div><div class="on"><b>◷</b>Train</div><div><b>◍</b>Diet</div><div><b>◎</b>Mine</div></div>
+    </div></div>
+
+    <div class="col"><div class="cap">点「记录」</div>
+    <div class="phone">
+      <div class="status"><span>08:46</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px">
+        <div class="title"><h1>Train</h1></div>
+        <div class="card" style="height:560px"></div>
+      </div>
+      <div class="dimmed">
+        <div class="dialog">
+          <div class="row"><h2>Recovery Yoga</h2><span class="pill">11/29</span></div>
+          <div class="vid"><div class="th">▶</div><div><b>40 Min Gentle Yoga for Recovery</b><span class="tiny">40 min</span></div></div>
+          <div class="field nw"><span class="tag">3</span><label>完成了吗</label><div class="seg"><div class="on">✓ 完成</div><div>没做完</div></div></div>
+          <div class="field nw"><span class="tag">4</span><label>感受</label><div><span class="chip on">轻松</span><span class="chip">适中</span><span class="chip">吃力</span></div></div>
+          <div class="field nw"><span class="tag">5</span><label>备注（可选，最多 500 字）</label>
+            <div class="ta">髋还是有点紧，鸽子式左边比右边差很多。下次早点开始，不要赶。</div></div>
+          <div class="row"><span class="btn ghost">取消</span><span class="btn">保存</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">记录之后 · 卡片和历史</div>
+    <div class="phone">
+      <div class="status"><span>09:10</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="kind">TRAIN 页 · 已记录</div>
+        <div class="card stack nw" style="gap:10px"><span class="tag">6</span>
+          <div class="row top">
+            <div class="stack" style="gap:3px"><span class="kind">SESSION 1 · YOGA</span><b style="font-size:17px">Recovery Yoga</b><span class="sub">40 min · 记录于 08:46</span></div>
+            <span class="pill done">Done</span>
+          </div>
+          <div class="sub">✓ 完成 · 轻松</div>
+          <div class="sub" style="color:var(--ink)">“髋还是有点紧，鸽子式左边比右边差很多。下次早点开始，不要赶。”</div>
+          <div class="row"><span class="link">在 YouTube 打开 ↗</span><span class="link">改记录</span></div>
+        </div>
+        <div class="kind">MINE · 训练历史</div>
+        <div class="card soft stack nw" style="gap:8px"><span class="tag">7</span>
+          <div class="row"><b>11/29 周日</b><span class="sub">1 次</span></div>
+          <div class="sub">S1 · 瑜伽 · Recovery Yoga · 40 min</div>
+          <div><span class="chip on">✓ 完成</span><span class="chip">轻松</span></div>
+          <div class="row"><b>11/26 周四</b><span class="sub">1 次</span></div>
+          <div class="sub">S1 · 瑜伽 · Morning Flow · 35 min</div>
+          <div><span class="chip" style="background:var(--skipbg);color:var(--warn)">没做完</span><span class="chip">吃力</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">编辑页 · 瑜伽</div>
+    <div class="phone">
+      <div class="status"><span>21:30</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">取消</span><b>编辑训练</b><span class="btn small">保存</span></div>
+        <div class="field"><label>类型</label><div class="seg"><div>力量</div><div class="on">瑜伽</div><div>跑步</div></div></div>
+        <div class="field"><label>标题</label><div class="input">Recovery Yoga</div></div>
+        <div class="grid2">
+          <div class="field"><label>日期</label><div class="input">11/29 周日</div></div>
+          <div class="field"><label>开始时间</label><div class="input">08:00</div></div>
+        </div>
+        <div class="card stack nw" style="gap:10px"><span class="tag">8</span>
+          <b>视频</b>
+          <div class="field"><label>YouTube 链接</label><div class="input" style="font-size:12px">https://www.youtube.com/watch?v=Xx1yZ2aB3cD</div></div>
+          <div class="field"><label>视频标题（自己填）</label><div class="input">40 Min Gentle Yoga for Recovery</div></div>
+          <div class="field" style="max-width:140px"><label>时长 · 分钟</label><div class="input">40</div></div>
+          <div class="tiny">有视频时计划时长 = 视频时长。视频可不放：三项都空着，计划时长自己填；「不放视频」一键清空。链接要是 YouTube 的（youtube.com / youtu.be）</div>
+          <b>用过的视频 · 点一下填入</b>
+          <div class="tiny">以前瑜伽用过的视频，从新到旧，同一个视频只列一次：「Evening Stretch · YouTube · 20 min ✓」「40 Min Gentle Yoga · YouTube · 40 min」…</div>
+        </div>
+        <span class="btn danger">删除这次训练</span>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 卡片显示视频标题和时长，都是自己填的（编辑页或计划文件）。没有缩略图（缩略图要联网）。也可以不放视频（2026-11-29 补充）：卡片写「没有视频」，只有「记录」；完成按计划时长算。编辑页有「用过的视频」，点一下填入。</li>
+        <li><b class="num">2</b>「在 YouTube 打开」只是打开链接，不改状态。没有 Start / 进行中，也不计时。</li>
+        <li><b class="num">3</b> 完成 / 没做完，必选，默认「完成」。</li>
+        <li><b class="num">4</b> 感受沿用现在的三档：轻松 / 适中 / 吃力（可不选）。</li>
+        <li><b class="num">5</b> 备注是自由文字，可空，最多 500 字。</li>
+        <li><b class="num">6</b> 记录后卡片变 Done，显示完成状态、感受和备注；「改记录」重新打开同一个弹窗。</li>
+        <li><b class="num">7</b> 历史：完成的绿标，没做完的橙标；时长按视频时长算进训练总时长（没做完的不算）。点开详情能看到完整备注，也可以删除记录。</li>
+        <li><b class="num">8</b> 编辑页里，瑜伽的「动作列表」换成这三个框。今天之前的日子也可以补记录（卡片上直接「记录」）。</li>
+      </ol>
+      <div class="q">我自己定的，要你确认：没做完的不计时长（不问做了几分钟）；过去日子的瑜伽也能补记录；Mine 动作库去掉「瑜伽」筛选。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 RUN ============ -->
+<section id="run">
+  <h2>2 · 跑步（跑步机）：从 0 开始计时，随时记速度 / 坡度和心率</h2>
+  <p class="lead">一个跑步 session 只有一个跑步计划（多段）。页面上从上往下：计划目标（各段时长、速度、坡度）→ 大计时器 → 两个记录按钮 → 两列记录。计时器只往上走，不倒计时、不自动换段；按已跑时间高亮「现在应该在的那一段」，只是提示。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">训练中 · 跑步页</div>
+    <div class="phone">
+      <div class="status"><span>07:34</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · Zone 2 Easy Run</span>
+          <span class="nw"><span class="tag">1</span><span class="pill" style="background:var(--lime);color:var(--ink)">km/h ⇄</span></span></div>
+        <div class="stack nw" style="gap:6px"><span class="tag">2</span>
+          <span class="kind">计划 · 30 min</span>
+          <div class="seglist">
+            <div class="past"><span>Warm-up · 0–5′</span><span>6.0 km/h · 1%</span></div>
+            <div class="on"><span>▶ Zone 2 · 5–25′</span><span>11.5 km/h · 2%</span></div>
+            <div><span>Cooldown · 25–30′</span><span>5.5 km/h · 0%</span></div>
+          </div>
+          <span class="tiny">Zone 2：能完整说话的强度</span>
+        </div>
+        <div class="card stack nw" style="gap:6px;align-items:center;padding:16px"><span class="tag">3</span>
+          <div class="timer" style="font-size:52px">14:12</div>
+          <div class="row" style="gap:8px"><span class="pill">❚❚ 暂停</span><span class="pill">■ 结束</span></div>
+        </div>
+        <div class="grid2 nw"><span class="tag">4</span>
+          <span class="btn">＋ 速度 / 坡度</span><span class="btn light">＋ 心率</span>
+        </div>
+        <div class="grid2 nw" style="align-items:start"><span class="tag">5</span>
+          <div class="card" style="padding:10px 12px">
+            <div class="kind" style="margin-bottom:2px">速度 · 坡度</div>
+            <div class="log">
+              <div class="new"><span>14:05</span><span>11.8 · 2.5%</span></div>
+              <div><span>09:40</span><span>11.5 · 2%</span></div>
+              <div><span>05:02</span><span>11.0 · 2%</span></div>
+              <div><span>00:00</span><span>6.0 · 1%</span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:10px 12px">
+            <div class="kind" style="margin-bottom:2px">心率 · bpm</div>
+            <div class="log">
+              <div class="new"><span>14:00</span><span>♥ 149</span></div>
+              <div><span>10:15</span><span>♥ 141</span></div>
+              <div><span>04:30</span><span>♥ 118</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">＋ 速度 / 坡度</div>
+    <div class="phone">
+      <div class="status"><span>07:34</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · Zone 2 Easy Run</span><span class="pill">km/h ⇄</span></div>
+        <div class="card" style="height:600px"></div>
+      </div>
+      <div class="dimmed">
+        <div class="dialog">
+          <div class="row"><h2>速度 / 坡度</h2><span class="pill nw"><span class="tag">6</span>记在 14:12</span></div>
+          <div class="nw" style="display:flex;gap:8px"><span class="tag">7</span>
+            <div class="field"><label>速度 · km/h</label><div class="input big">11.8</div></div>
+            <div class="field"><label>坡度 · %（可空）</label><div class="input big">2.5</div></div>
+          </div>
+          <div class="tiny">预填上一条；还没有记录时预填当前段的目标。速度 1–25，坡度 0–15。计时器不停。</div>
+          <div class="row"><span class="btn ghost">取消</span><span class="btn">记录</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">＋ 心率 · 点一条记录改 / 删</div>
+    <div class="phone">
+      <div class="status"><span>07:34</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · Zone 2 Easy Run</span><span class="pill">km/h ⇄</span></div>
+        <div class="card" style="height:600px"></div>
+      </div>
+      <div class="dimmed" style="flex-direction:column;gap:16px">
+        <div class="dialog">
+          <div class="row"><h2>心率</h2><span class="pill">记在 14:12</span></div>
+          <div class="field"><label>bpm</label><div class="input big">149</div></div>
+          <div class="tiny">30–250。预填上一条。</div>
+          <div class="row"><span class="btn ghost">取消</span><span class="btn">记录</span></div>
+        </div>
+        <div class="dialog nw"><span class="tag">8</span>
+          <div class="row"><h2 style="font-size:17px">09:40 的记录</h2><span class="tiny">时间不能改</span></div>
+          <div style="display:flex;gap:8px">
+            <div class="field"><label>速度 · km/h</label><div class="input">11.5</div></div>
+            <div class="field"><label>坡度 · %</label><div class="input">2</div></div>
+          </div>
+          <div class="row"><span class="btn danger">删除这条</span><span><span class="btn ghost">取消</span> <span class="btn">保存</span></span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">■ 结束 → Finish</div>
+    <div class="phone">
+      <div class="status"><span>07:52</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px">
+        <div class="row"><span class="link">‹ Exit</span><span class="sub">S1 · Zone 2 Easy Run</span><span class="pill">km/h ⇄</span></div>
+        <div class="card" style="height:600px"></div>
+      </div>
+      <div class="dimmed">
+        <div class="dialog">
+          <div class="kind">FINISH · 跑步</div>
+          <div class="row"><h2>30:12</h2><span class="sub">计时器总时长</span></div>
+          <div class="sub nw"><span class="tag">9</span>速度 / 坡度 5 条 · 心率 5 条（都会保存）</div>
+          <div class="field nw"><span class="tag">10</span><label>距离 km（可选，看跑步机上的数）</label><div class="input">5.2</div></div>
+          <div class="field"><label>感受</label><div><span class="chip">轻松</span><span class="chip on">适中</span><span class="chip">吃力</span></div></div>
+          <div class="row"><span class="btn ghost">← 回去</span><span class="btn">保存</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">Train 卡片 · 历史详情</div>
+    <div class="phone">
+      <div class="status"><span>09:10</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="kind">TRAIN 页 · 计划</div>
+        <div class="wk"><div class="row"><span class="kind">#1</span><span class="pill">Planned</span></div>
+          <h4>Zone 2 Easy Run</h4><div class="sub">30 min · 3 段</div>
+          <div class="nw" style="margin-top:6px"><span class="tag">11</span>
+            <div class="tiny">Warm-up 5′ · 6.0 km/h · 1%</div><div class="tiny">Zone 2 20′ · 11.5 km/h · 2%</div><div class="tiny">Cooldown 5′ · 5.5 km/h · 0%</div></div>
+        </div>
+        <div class="kind">MINE · 训练历史详情</div>
+        <div class="card soft stack nw" style="gap:8px"><span class="tag">12</span>
+          <div class="row"><b>Zone 2 Easy Run</b><span class="sub">11/27 07:20–07:52</span></div>
+          <div class="sub" style="color:var(--ink)">30:12 · 5.2 km · 适中</div>
+          <div class="sub">♥ 平均 142 · 最高 158（5 条记录）</div>
+          <div class="grid2" style="align-items:start">
+            <div class="log" style="font-size:12px">
+              <div><span>00:00</span><span>6.0 · 1%</span></div><div><span>05:02</span><span>11.0 · 2%</span></div>
+              <div><span>09:40</span><span>11.5 · 2%</span></div><div><span>14:05</span><span>11.8 · 2.5%</span></div>
+              <div><span>25:10</span><span>5.5 · 0%</span></div>
+            </div>
+            <div class="log" style="font-size:12px">
+              <div><span>04:30</span><span>♥ 118</span></div><div><span>10:15</span><span>♥ 141</span></div>
+              <div><span>14:00</span><span>♥ 149</span></div><div><span>22:40</span><span>♥ 158</span></div>
+              <div><span>29:50</span><span>♥ 144</span></div>
+            </div>
+          </div>
+          <span class="btn danger">删除记录</span>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 单位只剩 km/h ⇄ mph（只影响显示，按 km/h 存）。min/km、min/mi 配速去掉。</li>
+        <li><b class="num">2</b> 计划目标：每段名称、时间范围、速度、坡度，下方显示当前段的备注。按计时器时间高亮当前段，过了的划掉；超过计划总时长后都不高亮，顶部写「已超过计划 +2:10」。</li>
+        <li><b class="num">3</b> 计时器从 0:00 开始，进页面后按「▶ Start」才走；可以暂停 / 继续。「■ 结束」打开 Finish。切到别的 App 照常走；App 被关掉时照旧在切后台那一刻暂停。</li>
+        <li><b class="num">4</b> 两个按钮随时可点（计时中或暂停时都行；还没 Start 时不能点）。</li>
+        <li><b class="num">5</b> 两列记录，最新的在最上面，左边是当时计时器的时间。记录太多时整页往下滚。</li>
+        <li><b class="num">6</b> 时间取<b>按下按钮那一刻</b>的计时器时间，不是填完保存的时间。</li>
+        <li><b class="num">7</b> 速度必填，坡度可空。</li>
+        <li><b class="num">8</b> 点任意一条可以改数值或删除，时间不能改。</li>
+        <li><b class="num">9</b> Finish 不再有「几段没计时 / 没速度」这些提示，所有记录原样保存。</li>
+        <li><b class="num">10</b> 距离只手填，可空，不自动算。没有 RPE、没有平均心率输入框（平均心率从记录里算）。</li>
+        <li><b class="num">11</b> Train 卡片的计划分段改成「分钟 · 速度 · 坡度」。完成后卡片显示「30:12 · 5.2 km · ♥ 142」。</li>
+        <li><b class="num">12</b> 历史：时长、距离、感受，心率平均 / 最高，下面两列完整记录。不显示平均速度（不自动算）。</li>
+      </ol>
+      <div class="q">我自己定的，要你确认：一个跑步 session 只能放一个跑步计划；平均心率 = 心率记录的简单平均；还没 Start 不能记录。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ORDER ============ -->
+<section id="order">
+  <h2>3 · 当天的训练不分先后</h2>
+  <p class="lead">当天有几个 session 都可以自己选先做哪个。同一时间仍只能有一个跑步 / 力量在进行中（瑜伽没有「进行中」，随时可以记录）。S1、S2 只是计划里的编号，不代表必须的顺序。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">Train · 今天两个 session，都没开始</div>
+    <div class="phone">
+      <div class="status"><span>07:10</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Train</h1><span class="btn light small">＋ 训练</span></div>
+        <div class="card dark stack nw" style="gap:10px"><span class="tag">1</span>
+          <div class="row"><span class="kind" style="color:#c9d3c0">TODAY · 11/26</span><span style="font-size:12px;color:#c9d3c0">0/2 done</span></div>
+          <div class="row"><span>S1 Zone 2 Easy Run</span><span class="btn light small">▶ Start</span></div>
+          <div class="row"><span>S2 Back</span><span class="btn light small">▶ Start</span></div>
+        </div>
+        <div class="card stack" style="gap:8px">
+          <div class="row top"><div class="stack" style="gap:3px"><span class="kind">SESSION 1 · RUN</span><b style="font-size:17px">Zone 2 Easy Run</b><span class="sub">07:20 · 30 min</span></div><span class="pill">Planned</span></div>
+          <div class="row"><span class="link">编辑</span><span class="btn small">▶ Start</span></div>
+        </div>
+        <div class="card stack" style="gap:8px">
+          <div class="row top"><div class="stack" style="gap:3px"><span class="kind">SESSION 2 · WEIGHT</span><b style="font-size:17px">Back</b><span class="sub">18:30 · 50 min</span></div><span class="pill">Planned</span></div>
+          <div class="row"><span class="link">编辑</span><span class="btn small">▶ Start</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">先开始了 S2</div>
+    <div class="phone">
+      <div class="status"><span>07:40</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Train</h1><span class="btn light small">＋ 训练</span></div>
+        <div class="card dark stack nw" style="gap:10px"><span class="tag">2</span>
+          <div class="row"><span class="kind" style="color:#c9d3c0">TODAY · 11/26</span><span style="font-size:12px;color:#c9d3c0">0/2 done</span></div>
+          <div class="row"><span>S1 Zone 2 Easy Run</span><span style="font-size:12px;color:#c9d3c0">等 S2 结束</span></div>
+          <div class="row"><span>S2 Back ●</span><span class="btn light small">Resume</span></div>
+        </div>
+        <div class="card stack" style="gap:8px">
+          <div class="row top"><div class="stack" style="gap:3px"><span class="kind">SESSION 1 · RUN</span><b style="font-size:17px">Zone 2 Easy Run</b><span class="sub">07:20 · 30 min</span></div><span class="pill">Planned</span></div>
+          <div class="row"><span class="link">编辑</span><span class="tiny">S2 进行中</span></div>
+        </div>
+        <div class="card stack" style="gap:8px">
+          <div class="row top"><div class="stack" style="gap:3px"><span class="kind">SESSION 2 · WEIGHT</span><b style="font-size:17px">Back</b><span class="sub">Started 07:32 · 1/5 done</span></div><span class="pill" style="background:var(--lime);color:var(--ink)">● In progress</span></div>
+          <div class="row"><span></span><span class="btn small">Resume</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> Today 卡片原来只有一个「Start S1」（第一个没完成的）。改成每个没完成的 session 各占一行、各有一个 Start；瑜伽那一行是「记录」。session 卡片上的 Start 现在就有，不变。</li>
+        <li><b class="num">2</b> 有一个在进行中时，其他跑步 / 力量的 Start 换成「等 S2 结束」；瑜伽的「记录」不受影响。</li>
+        <li>编号 S1 / S2 和卡片顺序不变（还是按计划的 order），不会因为先做了 S2 就调换。历史里按实际开始时间排。</li>
+      </ol>
+      <div class="q">数据不用改。只改 Today 卡片和 Train 页按钮的规则。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 EDIT RECORDS ============ -->
+<section id="edit-records">
+  <h2>4 · 过去的记录可以改</h2>
+  <p class="lead">Mine → 训练历史 → 点开一次训练 → 「编辑记录」。现在只能「删除记录」，这次三种类型都可以改。改的是记录本身（actual），不改计划。保存后立即生效，Train 卡片、历史、统计和小组件都按新的显示。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">历史详情 · 多一个「编辑记录」</div>
+    <div class="phone">
+      <div class="status"><span>21:05</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">‹ 训练历史</span><b>11/24 周二</b><span></span></div>
+        <div class="card stack" style="gap:8px">
+          <div class="row"><b>S2 · 力量 · Back</b><span class="sub">18:30–19:24</span></div>
+          <div class="sub">4/5 项 · 跳过 1 · 52 min · 适中</div>
+          <div class="list">
+            <div class="li"><span style="flex:1">✓ Lat Pulldown</span><span class="sub">3 × 50 kg × 12</span></div>
+            <div class="li"><span style="flex:1">✓ Seated Row</span><span class="sub">3 × 45 kg × 10</span></div>
+            <div class="li"><span style="flex:1;color:var(--warn)">✕ Face Pull · Equipment busy</span></div>
+          </div>
+        </div>
+        <div class="row nw"><span class="tag">1</span><span class="btn danger">删除记录</span><span class="btn">编辑记录</span></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">编辑记录 · 力量</div>
+    <div class="phone">
+      <div class="status"><span>21:06</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">取消</span><b>编辑记录</b><span class="btn small">保存</span></div>
+        <div class="grid2 nw"><span class="tag">2</span>
+          <div class="field"><label>时长 · 分钟</label><div class="input">52</div></div>
+          <div class="field"><label>感受</label><div class="seg" style="padding:3px"><div>轻松</div><div class="on">适中</div><div>吃力</div></div></div>
+        </div>
+        <div class="card stack nw" style="gap:6px"><span class="tag">3</span>
+          <div class="row"><b>Lat Pulldown</b><span class="pill done">Done</span></div>
+          <div class="row tiny"><span style="width:30px">组</span><span style="flex:1">kg</span><span style="flex:1">reps</span><span style="flex:1">RIR</span><span style="width:14px"></span></div>
+          <div class="row"><span class="sub" style="width:30px">1</span><div class="input" style="flex:1;min-height:34px;padding:7px">50</div><div class="input" style="flex:1;min-height:34px;padding:7px">12</div><div class="input" style="flex:1;min-height:34px;padding:7px">2</div><span class="x">✕</span></div>
+          <div class="row"><span class="sub" style="width:30px">2</span><div class="input" style="flex:1;min-height:34px;padding:7px">50</div><div class="input" style="flex:1;min-height:34px;padding:7px">12</div><div class="input" style="flex:1;min-height:34px;padding:7px">2</div><span class="x">✕</span></div>
+          <div class="row"><span class="sub" style="width:30px">3</span><div class="input" style="flex:1;min-height:34px;padding:7px">52.5</div><div class="input" style="flex:1;min-height:34px;padding:7px">10</div><div class="input ph" style="flex:1;min-height:34px;padding:7px">—</div><span class="x">✕</span></div>
+          <span class="link">＋ 加一组</span>
+        </div>
+        <div class="card stack nw" style="gap:6px"><span class="tag">4</span>
+          <div class="row"><b>Face Pull</b><span class="pill" style="background:var(--skipbg);color:var(--warn)">Skipped</span></div>
+          <div class="field"><label>原因</label><div class="input">Equipment busy</div></div>
+          <span class="link">＋ 补一组（变成 Done）</span>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">编辑记录 · 跑步</div>
+    <div class="phone">
+      <div class="status"><span>21:08</span><span>●●● ▮</span></div>
+      <div class="page" style="padding-top:6px">
+        <div class="row"><span class="link">取消</span><b>编辑记录</b><span class="btn small">保存</span></div>
+        <b>Zone 2 Easy Run · 11/27</b>
+        <div class="grid2 nw"><span class="tag">5</span>
+          <div class="field"><label>时长 · mm:ss</label><div class="input">30:12</div></div>
+          <div class="field"><label>距离 km</label><div class="input">5.2</div></div>
+        </div>
+        <div class="field"><label>感受</label><div class="seg"><div>轻松</div><div class="on">适中</div><div>吃力</div></div></div>
+        <div class="card stack nw" style="gap:4px"><span class="tag">6</span>
+          <div class="kind">速度 · 坡度</div>
+          <div class="row"><div class="input" style="width:66px;min-height:32px;padding:6px">00:00</div><div class="input" style="flex:1;min-height:32px;padding:6px">6.0</div><div class="input" style="flex:1;min-height:32px;padding:6px">1</div><span class="x">✕</span></div>
+          <div class="row"><div class="input" style="width:66px;min-height:32px;padding:6px">05:02</div><div class="input" style="flex:1;min-height:32px;padding:6px">11.0</div><div class="input" style="flex:1;min-height:32px;padding:6px">2</div><span class="x">✕</span></div>
+          <div class="row"><div class="input" style="width:66px;min-height:32px;padding:6px">09:40</div><div class="input" style="flex:1;min-height:32px;padding:6px">11.5</div><div class="input" style="flex:1;min-height:32px;padding:6px">2</div><span class="x">✕</span></div>
+          <span class="link">＋ 加一条</span>
+          <div class="kind" style="margin-top:6px">心率</div>
+          <div class="row"><div class="input" style="width:66px;min-height:32px;padding:6px">04:30</div><div class="input" style="flex:1;min-height:32px;padding:6px">118</div><span class="x">✕</span></div>
+          <div class="row"><div class="input" style="width:66px;min-height:32px;padding:6px">10:15</div><div class="input" style="flex:1;min-height:32px;padding:6px">141</div><span class="x">✕</span></div>
+          <span class="link">＋ 加一条</span>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 所有已完成的训练（历史里能看到的，最多 6 周前）都有「编辑记录」。瑜伽就是「记录」那个弹窗（完成、感受、备注）；Train 卡片上的「改记录」也打开它。</li>
+        <li><b class="num">2</b> 三种类型都能改时长和感受。开始 / 结束时间不改。</li>
+        <li><b class="num">3</b> 力量：每组的 kg、reps、RIR 可改；✕ 删一组；「＋ 加一组」预填上一组。超级组按「A1 第 2 轮」列出。</li>
+        <li><b class="num">4</b> 组都删光了 → 这一项变 Skipped（可填原因）；Skipped 的项补一组 → 变 Done。</li>
+        <li><b class="num">5</b> 跑步：时长、距离可改（距离可清空）。</li>
+        <li><b class="num">6</b> 跑步记录这里<b>时间也能改</b>（训练中不能改），保存时按时间重新排序；可加、可删。</li>
+        <li>保存前按和训练中一样的范围校验（kg 0–500、reps 1–100、RIR 0–10、速度 1–25、坡度 0–15、bpm 30–250、时间不超过时长）。</li>
+        <li>改记录不会自动改 PR（PR 在动作库里可以手动改），也不会改计划和「✎ 手动修改过」标记。</li>
+      </ol>
+      <div class="q">数据结构不用改，只是允许改已有的字段。要你确认：改记录要不要留痕（比如历史里显示「✎ 改过」，需要加一个 <code>recordEditedAt</code> 字段）？我先按「不留痕」画的。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 DATA ============ -->
+<section id="data">
+  <h2>5 · 数据：现在是什么样，要改成什么样</h2>
+  <p class="lead">左边是现在（schemaVersion 4，取自 <code>docs/PRP_plan_week1.json</code>、<code>docs/PRP_library.json</code> 和现在的记录格式），右边是改成的样子（schemaVersion 5）。<del style="color:var(--warn)">红色删除线</del> = 去掉，<span style="background:#f4e3b5;border-radius:3px">黄底</span> = 新加。力量（weight）完全不变。</p>
+  <div class="datagrid">
+
+    <div class="dcard">
+      <h3>A · 瑜伽计划（prp_plan）</h3>
+      <div class="two">
+        <div><div class="lbl">现在：session + 9 个 workout，每个指向一个体式变体</div>
+<pre class="code">"sessions": [{
+  "id": "s_1129_0", "date": "2026-11-29",
+  "order": 0, "type": "yoga",
+  "status": "planned",
+  "title": "Recovery Yoga",
+  "plannedStart": "08:00",
+  "plannedMin": 40
+}],
+"workouts": [
+  { "id": "s_1129_0_w0",
+    "sessionId": "s_1129_0", "order": 0,
+    "status": "planned",
+    "exerciseId": "yx_warmup_5" },
+  { … "exerciseId": "yx_catcow_2x10" },
+  … 一共 9 个
+]</pre></div>
+        <div><div class="lbl new">改成：session 上挂一个 video，没有 workout</div>
+<pre class="code new">"sessions": [{
+  "id": "s_1129_0", "date": "2026-11-29",
+  "order": 0, "type": "yoga",
+  "status": "planned",
+  "title": "Recovery Yoga",
+  "plannedStart": "08:00",
+  "plannedMin": 40,      // = video.durationMin，可省略
+  <ins>"video": {</ins>
+    <ins>"url": "https://www.youtube.com/watch?v=Xx1yZ2aB3cD",</ins>
+    <ins>"title": "40 Min Gentle Yoga for Recovery",</ins>
+    <ins>"durationMin": 40</ins>
+  <ins>}</ins>
+}],
+"workouts": [ <del>瑜伽不再有 workout</del> ]</pre></div>
+      </div>
+    </div>
+
+    <div class="dcard">
+      <h3>B · 瑜伽记录（prp_records）</h3>
+      <div class="two">
+        <div><div class="lbl">现在：每个体式的每组秒数 + session 感受</div>
+<pre class="code">// session
+"status": "done",
+"startedAt": "…T08:00:10+08:00",
+"finishedAt": "…T08:44:02+08:00",
+"activeSec": 2412,
+"feel": "easy"
+
+// workout.actual（每个体式一条）
+{ "exerciseId": "yx_dog_2x45",
+  "type": "timed",
+  "sets": [{ "setIndex": 0, "seconds": 45 },
+           { "setIndex": 1, "seconds": 40 }] }</pre></div>
+        <div><div class="lbl new">改成：全在 session 上</div>
+<pre class="code new">// session
+"status": "done",
+"finishedAt": "…T08:46:00+08:00",  // 保存时间
+"activeSec": 2400,   // 完成 = 视频时长；没做完不写
+"feel": "easy",      // 可空
+<ins>"completed": true,   // 完成 / 没做完</ins>
+<ins>"note": "髋还是有点紧……"   // 可空，≤500 字</ins>
+
+<del>startedAt</del>（没有开始这一步）
+<del>workout.actual 的 timed 组</del></pre></div>
+      </div>
+    </div>
+
+    <div class="dcard">
+      <h3>C · 动作库（prp_library）</h3>
+      <div class="two">
+        <div><div class="lbl">现在：17 个瑜伽动作 + 变体；跑步变体按配速存</div>
+<pre class="code">{ "id": "cat_dog", "type": "yoga",
+  "name": "Downward-Facing Dog", … }
+{ "id": "yx_dog_2x45", "categoryId": "cat_dog",
+  "setting": { "type": "timed", "sets": [...] } }
+
+{ "id": "rx_z2_30", "categoryId": "cat_easy",
+  "name": "30 min · Z2",
+  "setting": { "type": "run", "segments": [
+    { "name": "Warm-up", "minutes": 5,
+      "note": "快走、轻松慢跑" },
+    { "name": "Zone 2 Easy Run", "minutes": 20,
+      "hrZoneMin": 2, "hrZoneMax": 2,
+      "rpeMin": 3, "rpeMax": 4,
+      "paceMinSec": null, "paceMaxSec": null },
+    { "name": "Cooldown", "minutes": 5 } ] } }</pre></div>
+        <div><div class="lbl new">改成：没有瑜伽动作；每段直接写 km/h 和坡度</div>
+<pre class="code new"><del>type: "yoga" 的动作和变体（导入时报错）</del>
+
+{ "id": "rx_z2_30", "categoryId": "cat_easy",
+  "name": "30 min · Z2",
+  "setting": { "type": "run", "segments": [
+    { "name": "Warm-up", "minutes": 5,
+      <ins>"speedKmh": 6.0, "inclinePct": 1,</ins>
+      "note": "快走、轻松慢跑" },
+    { "name": "Zone 2", "minutes": 20,
+      <ins>"speedKmh": 11.5, "inclinePct": 2,</ins>
+      "note": "能完整说话的强度" },
+    { "name": "Cooldown", "minutes": 5,
+      <ins>"speedKmh": 5.5, "inclinePct": 0</ins> } ] } }
+
+<del>hrZoneMin/Max · rpeMin/Max · paceMinSec/MaxSec</del>
+保留：name · minutes · minutesMax · note · inclinePct</pre></div>
+      </div>
+    </div>
+
+    <div class="dcard">
+      <h3>D · 跑步记录（prp_records）</h3>
+      <div class="two">
+        <div><div class="lbl">现在：每段一个计时 + 配速（秒/公里）</div>
+<pre class="code">// session
+"activeSec": 1812, "feel": "steady",
+"avgHeartRate": 148, "rpe": 4
+
+// workout.actual
+{ "exerciseId": "rx_z2_30", "type": "run",
+  "segments": [
+    { "segmentIndex": 0, "actualSec": 300,
+      "actualPaceSec": 600, "inclinePct": 1 },
+    { "segmentIndex": 1, "actualSec": 1200,
+      "actualPaceSec": 313, "inclinePct": 2 },
+    { "segmentIndex": 2, "skipped": true } ],
+  "distanceKm": 5.2,
+  "avgPaceSec": 346,
+  "displayUnit": "km/h" }</pre></div>
+        <div><div class="lbl new">改成：总时长 + 两串带时间的记录</div>
+<pre class="code new">// session
+"activeSec": 1812, "feel": "steady",
+<del>"avgHeartRate"</del>（从 heartLog 算）  <del>"rpe"</del>
+
+// workout.actual
+{ "exerciseId": "rx_z2_30", "type": "run",
+  <ins>"durationSec": 1812,</ins>
+  "distanceKm": 5.2,          // 手填，可空
+  <ins>"speedLog": [</ins>
+    <ins>{ "atSec": 0,   "speedKmh": 6.0,  "inclinePct": 1 },</ins>
+    <ins>{ "atSec": 302, "speedKmh": 11.0, "inclinePct": 2 },</ins>
+    <ins>{ "atSec": 845, "speedKmh": 11.8 }  // 坡度可空</ins>
+  <ins>],</ins>
+  <ins>"heartLog": [</ins>
+    <ins>{ "atSec": 270, "bpm": 118 },</ins>
+    <ins>{ "atSec": 840, "bpm": 149 }</ins>
+  <ins>] }</ins>
+
+<del>segments · avgPaceSec · displayUnit</del></pre></div>
+      </div>
+    </div>
+
+    <div class="dcard">
+      <h3>E · 校验规则（导入和 App 里一样）</h3>
+      <ol class="rules">
+        <li>文件 <code>schemaVersion</code> 4 → <b>5</b>；4 的文件报「需要 schemaVersion: 5」。</li>
+        <li>瑜伽 session：必须有 <code>video</code>；<code>url</code> 必须是 YouTube 链接；<code>title</code> 1–100 字；<code>durationMin</code> 1–600 的整数；不能有 workout。</li>
+        <li><code>completed</code>、<code>note</code> 只出现在瑜伽 session 上；<code>note</code> ≤ 500 字。</li>
+        <li>跑步 session：正好 1 个跑步 workout。</li>
+        <li>跑步分段：<code>minutes</code> &gt; 0；<code>speedKmh</code> 1–25（可空 = 速度待定）；<code>inclinePct</code> 0–15（可空）。</li>
+        <li>跑步记录：<code>atSec</code> 0 到 <code>durationSec</code>，按时间排序；<code>speedKmh</code> 1–25；<code>bpm</code> 30–250；<code>distanceKm</code> 0–100（可空）。</li>
+        <li>动作库里不能有 <code>type: "yoga"</code> 的动作。<code>CategoryType</code> 里的 yoga 只用在 session 上。</li>
+      </ol>
+    </div>
+
+    <div class="dcard">
+      <h3>F · App 里已有的旧数据怎么处理</h3>
+      <ol class="rules">
+        <li>升级后第一次打开时一次性清理（App 数据库 schema 4 → 5）：
+          <br>· 删除所有瑜伽和跑步 session，以及它们的 workout、记录和进行中的草稿；
+          <br>· 删除 17 个瑜伽动作和它们的变体；
+          <br>· 跑步动作和变体保留：旧的心率区间、RPE、配速字段读取时忽略（现在库里的跑步变体本来就没写配速），显示「速度待定」，重新导入新库文件就有了。</li>
+        <li>力量的 session、workout、记录和动作库都不动。饮食、Finance 都不动。</li>
+        <li>清理不可撤销。升级前可以先在 Mine 导出一份记录做备份（旧文件不能再导回新版本）。</li>
+        <li>示例文件 <code>docs/PRP_plan_week1.json</code>、<code>docs/PRP_library.json</code> 改成新格式：3 天瑜伽各一个视频，跑步各段写速度和坡度。</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1817 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project PRP.xcodeproj -scheme PRP -destination "platform=iOS Simulator,id=1B0745DC-83EC-4F2B-A54D-34F1CE79DA63" -derivedDataPath .build-contract -parallel-testing-enabled NO test
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'PRPUITests' in project 'PRP'
+        ➜ Explicit dependency on target 'PRP' in project 'PRP'
+    Target 'PRPTests' in project 'PRP'
+        ➜ Explicit dependency on target 'PRP' in project 'PRP'
+    Target 'PRP' in project 'PRP' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache
+    cd /Users/tot/Documents/Dev/PRP/PRP.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache
+
+SwiftDriver PRP normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver PRP normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+CpResource /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/prp_plan.v2.first_import.example.json /Users/tot/Documents/Dev/PRP/Contracts/prp_plan.v2.first_import.example.json (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/tot/Documents/Dev/PRP/Contracts/prp_plan.v2.first_import.example.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ PRP (in target 'PRP' from project 'PRP')
+
+EmitSwiftModule normal x86_64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+
+SwiftCompile normal x86_64 Compiling\ ExchangeView.swift /Users/tot/Documents/Dev/PRP/PRP/Features/Exchange/ExchangeView.swift (in target 'PRP' from project 'PRP')
+SwiftCompile normal x86_64 /Users/tot/Documents/Dev/PRP/PRP/Features/Exchange/ExchangeView.swift (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ PRP (in target 'PRP' from project 'PRP')
+
+EmitSwiftModule normal arm64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+
+SwiftCompile normal arm64 Compiling\ ExchangeView.swift /Users/tot/Documents/Dev/PRP/PRP/Features/Exchange/ExchangeView.swift (in target 'PRP' from project 'PRP')
+
+SwiftCompile normal arm64 /Users/tot/Documents/Dev/PRP/PRP/Features/Exchange/ExchangeView.swift (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for PRP (in target 'PRP' from project 'PRP')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PRP (in target 'PRP' from project 'PRP')
+
+SwiftDriver\ Compilation\ Requirements PRP normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements PRP normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftsourceinfo (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftsourceinfo /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.abi.json (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.abi.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.abi.json (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.abi.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftsourceinfo (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftsourceinfo /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ExchangeView.swift (in target 'PRP' from project 'PRP')
+
+SwiftDriver\ Compilation PRP normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/arm64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP.debug.dylib normal arm64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -filelist /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.LinkFileList -install_name @rpath/PRP.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.swiftmodule @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP-linker-args.resp -lsqlite3 -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP.debug.dylib
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ExchangeView.swift (in target 'PRP' from project 'PRP')
+
+SwiftDriver\ Compilation PRP normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PRP -Onone @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/tot/Documents/Dev/PRP/.build-contract/Index.noindex/DataStore -swift-version 5 -I /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache -output-file-map /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -sdk-module-cache-path /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/tot/Documents/Dev/PRP/.build-contract/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_const_extract_protocols.json -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-generated-files.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-own-target-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-all-target-headers.hmap -Xcc -iquote -Xcc /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-project-headers.hmap -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources-normal/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources/x86_64 -Xcc -I/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-Swift.h -working-directory /Users/tot/Documents/Dev/PRP -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP.debug.dylib normal x86_64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -filelist /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.LinkFileList -install_name @rpath/PRP.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.swiftmodule @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP-linker-args.resp -lsqlite3 -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP.debug.dylib
+
+CreateUniversalBinary /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib normal arm64\ x86_64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP.debug.dylib /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP.debug.dylib -output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-x86_64.txt (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    construct-stub-executor-link-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'PRP' from project 'PRP')
+
+ConstructStubExecutorLinkFileList /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-arm64.txt (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    construct-stub-executor-link-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'PRP' from project 'PRP')
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP normal x86_64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.app-Simulated.xcent.der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP normal arm64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.app-Simulated.xcent.der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP
+
+GenerateDSYMFile /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app.dSYM /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app.dSYM
+
+CreateUniversalBinary /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP normal arm64\ x86_64 (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/Binary/PRP /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/Binary/PRP -output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP
+
+GenerateDSYMFile /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app.dSYM /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil -q /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name PRP --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.personal.prp --output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app --target-triple arm64-apple-ios16.0-simulator --target-triple x86_64-apple-ios16.0-simulator --binary-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP --dependency-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP_dependency_info.dat --dependency-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP_dependency_info.dat --stringsdata-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.SwiftFileList --source-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.SwiftFileList --metadata-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.DependencyMetadataFileList --static-metadata-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/PRP.DependencyStaticMetadataFileList --swift-const-vals-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/arm64/PRP.SwiftConstValuesFileList --swift-const-vals-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/Objects-normal/x86_64/PRP.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-20 08:17:59.748 appintentsmetadataprocessor[17659:468076] Starting appintentsmetadataprocessor export
+2026-11-20 08:17:59.751 appintentsmetadataprocessor[17659:468076] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/Frameworks --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/SystemExtensions --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRP.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CpResource /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/prp_plan.v2.first_import.example.json /Users/tot/Documents/Dev/PRP/Contracts/prp_plan.v2.first_import.example.json (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/tot/Documents/Dev/PRP/Contracts/prp_plan.v2.first_import.example.json /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/Binary/PRPTests normal x86_64 (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP -Xlinker -object_path_lto -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests.swiftmodule @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests-linker-args.resp -lsqlite3 -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/Binary/PRPTests
+
+Ld /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/Binary/PRPTests normal arm64 (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -Os -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP -Xlinker -object_path_lto -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests.swiftmodule @/Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests-linker-args.resp -lsqlite3 -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/Binary/PRPTests
+
+CreateUniversalBinary /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests normal arm64\ x86_64 (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/Binary/PRPTests /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/Binary/PRPTests -output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests
+
+GenerateDSYMFile /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest.dSYM /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests -o /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest.dSYM
+
+CopySwiftLibs /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/Frameworks --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PlugIns --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/SystemExtensions --scan-folder /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name PRPTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.personal.prp.PRPTests --output /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest --target-triple arm64-apple-ios16.0-simulator --target-triple x86_64-apple-ios16.0-simulator --binary-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest/PRPTests --dependency-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests_dependency_info.dat --dependency-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests_dependency_info.dat --stringsdata-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests.SwiftFileList --source-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests.SwiftFileList --metadata-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/PRPTests.DependencyMetadataFileList --static-metadata-file-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/PRPTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/arm64/PRPTests.SwiftConstValuesFileList --swift-const-vals-list /Users/tot/Documents/Dev/PRP/.build-contract/Build/Intermediates.noindex/PRP.build/Debug-iphonesimulator/PRPTests.build/Objects-normal/x86_64/PRPTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-20 08:18:00.099 appintentsmetadataprocessor[17668:468126] Starting appintentsmetadataprocessor export
+2026-11-20 08:18:00.101 appintentsmetadataprocessor[17668:468126] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CodeSign /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest (in target 'PRPTests' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PlugIns/PRPTests.xctest
+
+CodeSign /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/PRP.debug.dylib
+
+CodeSign /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/__preview.dylib (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/__preview.dylib
+/Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app
+
+Validate /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app (in target 'PRP' from project 'PRP')
+    cd /Users/tot/Documents/Dev/PRP
+    builtin-validationUtility /Users/tot/Documents/Dev/PRP/.build-contract/Build/Products/Debug-iphonesimulator/PRP.app -shallow-bundle -infoplist-subpath Info.plist
+
+Test Suite 'All tests' started at 2026-11-20 08:18:14.208.
+Test Suite 'PRPTests.xctest' started at 2026-11-20 08:18:14.208.
+Test Suite 'BackupTests' started at 2026-11-20 08:18:14.208.
+Test Case '-[PRPTests.BackupTests testBackupRestoreEquivalenceAndFailedReplacementRollback]' started.
+Test Case '-[PRPTests.BackupTests testBackupRestoreEquivalenceAndFailedReplacementRollback]' passed (0.136 seconds).
+Test Case '-[PRPTests.BackupTests testInterruptedRestoreMarkerRecoversOriginalAtStartup]' started.
+Test Case '-[PRPTests.BackupTests testInterruptedRestoreMarkerRecoversOriginalAtStartup]' passed (0.032 seconds).
+Test Case '-[PRPTests.BackupTests testInvalidRestoreAndFutureSchemaLeaveOriginalUntouched]' started.
+Test Case '-[PRPTests.BackupTests testInvalidRestoreAndFutureSchemaLeaveOriginalUntouched]' passed (0.038 seconds).
+Test Case '-[PRPTests.BackupTests testRealPriorSchemaUpgradePreservesTrainingMealsBatchesAndBody]' started.
+Test Case '-[PRPTests.BackupTests testRealPriorSchemaUpgradePreservesTrainingMealsBatchesAndBody]' passed (0.026 seconds).
+Test Suite 'BackupTests' passed at 2026-11-20 08:18:14.441.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.232 (0.233) seconds
+Test Suite 'BodyTests' started at 2026-11-20 08:18:14.442.
+Test Case '-[PRPTests.BodyTests testDatedUpsertDeletionRelaunchAndCanonicalUnits]' started.
+Test Case '-[PRPTests.BodyTests testDatedUpsertDeletionRelaunchAndCanonicalUnits]' passed (0.013 seconds).
+Test Suite 'BodyTests' passed at 2026-11-20 08:18:14.455.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.013 (0.013) seconds
+Test Suite 'DietTests' started at 2026-11-20 08:18:14.455.
+Test Case '-[PRPTests.DietTests testDraftDinnerBudgetAndUnknownNutrition]' started.
+Test Case '-[PRPTests.DietTests testDraftDinnerBudgetAndUnknownNutrition]' passed (0.010 seconds).
+Test Case '-[PRPTests.DietTests testExplicitExternalSourceNeverConsumesStock]' started.
+Test Case '-[PRPTests.DietTests testExplicitExternalSourceNeverConsumesStock]' passed (0.008 seconds).
+Test Case '-[PRPTests.DietTests testHistoricalBatchReferenceSurvivesCatalogNutritionUpdate]' started.
+Test Case '-[PRPTests.DietTests testHistoricalBatchReferenceSurvivesCatalogNutritionUpdate]' passed (0.009 seconds).
+Test Case '-[PRPTests.DietTests testLogUpdateUndoAreAtomicIdempotentAndKeepProvenance]' started.
+Test Case '-[PRPTests.DietTests testLogUpdateUndoAreAtomicIdempotentAndKeepProvenance]' passed (0.013 seconds).
+Test Suite 'DietTests' passed at 2026-11-20 08:18:14.496.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.041 (0.041) seconds
+Test Suite 'ExchangeTests' started at 2026-11-20 08:18:14.496.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' started.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' passed (0.037 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' started.
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' passed (0.030 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' started.
+FIRST_IMPORT_PASS: empty temporary SQLite; counts=[1, 1, 1, 2, 7, 35, 0, 0, 0]; foreign_keys=OK; duplicate=no-op; clock=2026-11-18 Asia/Shanghai
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' passed (0.022 seconds).
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' started.
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' passed (0.033 seconds).
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' started.
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' passed (0.028 seconds).
+Test Suite 'ExchangeTests' passed at 2026-11-20 08:18:14.647.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.150 (0.151) seconds
+Test Suite 'FoundationTests' started at 2026-11-20 08:18:14.647.
+Test Case '-[PRPTests.FoundationTests testCorruptDatabaseIsNotDeletedOrReseeded]' started.
+2026-11-20 08:18:14.648369+0800 PRP[17879:470425] [logging] file is not a database in "PRAGMA journal_mode = WAL"
+Test Case '-[PRPTests.FoundationTests testCorruptDatabaseIsNotDeletedOrReseeded]' passed (0.001 seconds).
+Test Case '-[PRPTests.FoundationTests testDatesKeepBusinessDateAcrossTimezoneChanges]' started.
+Test Case '-[PRPTests.FoundationTests testDatesKeepBusinessDateAcrossTimezoneChanges]' passed (0.001 seconds).
+Test Case '-[PRPTests.FoundationTests testMassRoundTripAndDisplayDoesNotMutateStorage]' started.
+Test Case '-[PRPTests.FoundationTests testMassRoundTripAndDisplayDoesNotMutateStorage]' passed (0.022 seconds).
+Test Case '-[PRPTests.FoundationTests testMigrationFailurePreservesOriginalAndBacksUp]' started.
+2026-11-20 08:18:14.677474+0800 PRP[17879:470683] [logging] near "INVALID": syntax error in "INVALID SQL"
+Test Case '-[PRPTests.FoundationTests testMigrationFailurePreservesOriginalAndBacksUp]' passed (0.010 seconds).
+Test Case '-[PRPTests.FoundationTests testPersistenceConstraintsRollbackAndSnapshot]' started.
+Test Case '-[PRPTests.FoundationTests testPersistenceConstraintsRollbackAndSnapshot]' passed (0.011 seconds).
+Test Case '-[PRPTests.FoundationTests testUnknownNutritionAndFractionalQuantities]' started.
+Test Case '-[PRPTests.FoundationTests testUnknownNutritionAndFractionalQuantities]' passed (0.000 seconds).
+Test Suite 'FoundationTests' passed at 2026-11-20 08:18:14.694.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.046 (0.047) seconds
+Test Suite 'HomeTests' started at 2026-11-20 08:18:14.695.
+Test Case '-[PRPTests.HomeTests testMoodAndTabPersistAndNewDayIsEmpty]' started.
+Test Case '-[PRPTests.HomeTests testMoodAndTabPersistAndNewDayIsEmpty]' passed (0.009 seconds).
+Test Case '-[PRPTests.HomeTests testPINSetupVerificationAndCannotOverwrite]' started.
+Test Case '-[PRPTests.HomeTests testPINSetupVerificationAndCannotOverwrite]' passed (0.035 seconds).
+Test Suite 'HomeTests' passed at 2026-11-20 08:18:14.740.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.045 (0.045) seconds
+Test Suite 'PlanV2Tests' started at 2026-11-20 08:18:14.740.
+Test Case '-[PRPTests.PlanV2Tests testDailyDietUnknownPortionsDinnerSelectionAndInventoryIdempotence]' started.
+Test Case '-[PRPTests.PlanV2Tests testDailyDietUnknownPortionsDinnerSelectionAndInventoryIdempotence]' passed (0.098 seconds).
+Test Case '-[PRPTests.PlanV2Tests testDateRangeImportOverwritesRecordsOnlyAfterConfirmation]' started.
+Test Case '-[PRPTests.PlanV2Tests testDateRangeImportOverwritesRecordsOnlyAfterConfirmation]' passed (0.257 seconds).
+Test Case '-[PRPTests.PlanV2Tests testHealthClearAllRemovesTrainDietAndBodyButKeepsMoodProfileAndSnapshot]' started.
+Test Case '-[PRPTests.PlanV2Tests testHealthClearAllRemovesTrainDietAndBodyButKeepsMoodProfileAndSnapshot]' passed (0.090 seconds).
+Test Case '-[PRPTests.PlanV2Tests testIndependentSessionsMixedNavigationTimingRestartAndFinish]' started.
+Test Case '-[PRPTests.PlanV2Tests testIndependentSessionsMixedNavigationTimingRestartAndFinish]' passed (0.054 seconds).
+Test Case '-[PRPTests.PlanV2Tests testPastFileImportsOnlySelectedDatesAndReportUsesAnyRange]' started.
+Test Case '-[PRPTests.PlanV2Tests testPastFileImportsOnlySelectedDatesAndReportUsesAnyRange]' passed (0.061 seconds).
+Test Case '-[PRPTests.PlanV2Tests testSchema6UpgradeAndFailedMigrationPreserveRecords]' started.
+2026-11-20 08:18:15.371636+0800 PRP[17879:470685] [logging] near "THIS": syntax error in "THIS IS NOT SQL"
+Test Case '-[PRPTests.PlanV2Tests testSchema6UpgradeAndFailedMigrationPreserveRecords]' passed (0.074 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV1AdaptationHashDuplicateAndStableIDs]' started.
+Test Case '-[PRPTests.PlanV2Tests testV1AdaptationHashDuplicateAndStableIDs]' passed (0.071 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV2NullZeroRangesIntervalsYogaAndExactParser]' started.
+Test Case '-[PRPTests.PlanV2Tests testV2NullZeroRangesIntervalsYogaAndExactParser]' passed (0.130 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV2ReportBackupRestoreAndFailureRollback]' started.
+Test Case '-[PRPTests.PlanV2Tests testV2ReportBackupRestoreAndFailureRollback]' passed (0.148 seconds).
+Test Suite 'PlanV2Tests' passed at 2026-11-20 08:18:15.725.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.983 (0.986) seconds
+Test Suite 'SessionStepsTests' started at 2026-11-20 08:18:15.726.
+Test Case '-[PRPTests.SessionStepsTests testClearImportedOnlyKeepsRecordsInventoryAndWeight]' started.
+Test Case '-[PRPTests.SessionStepsTests testClearImportedOnlyKeepsRecordsInventoryAndWeight]' passed (0.119 seconds).
+Test Case '-[PRPTests.SessionStepsTests testDinnerSuggestionFillsBudgetFromChosenFoodsOnly]' started.
+Test Case '-[PRPTests.SessionStepsTests testDinnerSuggestionFillsBudgetFromChosenFoodsOnly]' passed (0.001 seconds).
+Test Case '-[PRPTests.SessionStepsTests testOptionalPlanFieldsAreAdditiveAndKeepHashes]' started.
+Test Case '-[PRPTests.SessionStepsTests testOptionalPlanFieldsAreAdditiveAndKeepHashes]' passed (0.098 seconds).
+Test Case '-[PRPTests.SessionStepsTests testPaceUnitsParseAndDisplayWithoutDrift]' started.
+Test Case '-[PRPTests.SessionStepsTests testPaceUnitsParseAndDisplayWithoutDrift]' passed (0.001 seconds).
+Test Case '-[PRPTests.SessionStepsTests testSegmentPagesSplitsPausePacesAndFeel]' started.
+Test Case '-[PRPTests.SessionStepsTests testSegmentPagesSplitsPausePacesAndFeel]' passed (0.099 seconds).
+Test Suite 'SessionStepsTests' passed at 2026-11-20 08:18:16.044.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.318 (0.319) seconds
+Test Suite 'ShoppingTests' started at 2026-11-20 08:18:16.045.
+Test Case '-[PRPTests.ShoppingTests testManualRawQuantitiesRemainSeparateAndCorrectable]' started.
+Test Case '-[PRPTests.ShoppingTests testManualRawQuantitiesRemainSeparateAndCorrectable]' passed (0.007 seconds).
+Test Suite 'ShoppingTests' passed at 2026-11-20 08:18:16.052.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'SmokeTests' started at 2026-11-20 08:18:16.052.
+Test Case '-[PRPTests.SmokeTests testAppModuleLoads]' started.
+Test Case '-[PRPTests.SmokeTests testAppModuleLoads]' passed (0.002 seconds).
+Test Suite 'SmokeTests' passed at 2026-11-20 08:18:16.054.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TrainingTests' started at 2026-11-20 08:18:16.054.
+Test Case '-[PRPTests.TrainingTests testCycleIsDateDrivenAcrossMissedDays]' started.
+Test Case '-[PRPTests.TrainingTests testCycleIsDateDrivenAcrossMissedDays]' passed (0.002 seconds).
+Test Case '-[PRPTests.TrainingTests testRelaunchRestDeadlineAndClockReview]' started.
+Test Case '-[PRPTests.TrainingTests testRelaunchRestDeadlineAndClockReview]' passed (0.015 seconds).
+Test Case '-[PRPTests.TrainingTests testSessionLifecycleIdempotencyHistoryAndSnapshots]' started.
+Test Case '-[PRPTests.TrainingTests testSessionLifecycleIdempotencyHistoryAndSnapshots]' passed (0.019 seconds).
+Test Suite 'TrainingTests' passed at 2026-11-20 08:18:16.091.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.036 (0.037) seconds
+Test Suite 'PRPTests.xctest' passed at 2026-11-20 08:18:16.091.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 1.872 (1.883) seconds
+Test Suite 'All tests' passed at 2026-11-20 08:18:16.091.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 1.872 (1.883) seconds
+2026-11-20 08:18:16.835497+0800 PRPUITests-Runner[17912:470905] [Default] Running tests...
+2026-11-20 08:18:16.862940+0800 PRPUITests-Runner[17912:470911] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-20 08:18:17.235088+0800 PRPUITests-Runner[17912:470920] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[17912]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1037b4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106618398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-20 08:18:18.971.
+Test Suite 'PRPUITests.xctest' started at 2026-11-20 08:18:18.971.
+Test Suite 'LaunchTests' started at 2026-11-20 08:18:18.971.
+Test Case '-[PRPUITests.LaunchTests testImportByDatesOverwriteConfirmationAndClear]' started.
+    t =     0.00s Start Test at 2026-11-20 08:18:18.972
+    t =     0.20s Set Up
+    t =     0.21s Open com.personal.prp
+    t =     0.21s     Launch com.personal.prp
+2026-11-20 08:18:19.375 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:18:19.375 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.62s         Setting up automation session
+    t =     1.12s         Wait for com.personal.prp to idle
+    t =     2.26s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.33s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.33s         Checking existence of `"pin.input" SecureTextField`
+    t =     3.40s Tap "pin.input" SecureTextField
+    t =     3.40s     Wait for com.personal.prp to idle
+    t =     3.40s     Find the "pin.input" SecureTextField
+    t =     3.41s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     3.42s     Synthesize event
+    t =     3.83s     Wait for com.personal.prp to idle
+    t =     3.84s Type '<redacted>' into "pin.input" SecureTextField
+    t =     3.84s     Wait for com.personal.prp to idle
+    t =     4.23s     Find the "pin.input" SecureTextField
+    t =     4.24s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.25s     Synthesize event
+    t =     4.52s     Wait for com.personal.prp to idle
+    t =     4.52s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     5.59s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     5.60s         Checking existence of `"再次输入" StaticText`
+    t =     5.62s Tap "pin.input" SecureTextField
+    t =     5.62s     Wait for com.personal.prp to idle
+    t =     5.62s     Find the "pin.input" SecureTextField
+    t =     5.64s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     5.65s     Synthesize event
+    t =     5.94s     Wait for com.personal.prp to idle
+    t =     5.95s Type '<redacted>' into "pin.input" SecureTextField
+    t =     5.95s     Wait for com.personal.prp to idle
+    t =     5.95s     Find the "pin.input" SecureTextField
+    t =     6.07s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.08s     Synthesize event
+    t =     6.35s     Wait for com.personal.prp to idle
+    t =     6.55s Waiting 5.0s for "health.import" Button to exist
+    t =     7.64s     Checking `Expect predicate `existsNoRetry == 1` for object "health.import" Button`
+    t =     7.64s         Checking existence of `"health.import" Button`
+    t =     7.66s Find the "mind.import" Button
+    t =     7.68s Find the "connect.clear" Button
+    t =     7.69s Find the Target Application 'com.personal.prp'
+    t =     7.76s Added attachment named 'Home tiles'
+    t =     7.76s Find the "health.import" Button
+    t =     7.78s Tap "health.import" Button
+    t =     7.78s     Wait for com.personal.prp to idle
+    t =     7.78s     Find the "health.import" Button
+    t =     7.79s     Check for interrupting elements affecting "health.import" Button
+    t =     7.81s     Synthesize event
+    t =     8.10s     Wait for com.personal.prp to idle
+    t =     8.12s Waiting 5.0s for "import.next" Button to exist
+    t =     9.19s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =     9.20s         Checking existence of `"import.next" Button`
+    t =     9.23s Tap "import.next" Button
+    t =     9.23s     Wait for com.personal.prp to idle
+    t =     9.23s     Find the "import.next" Button
+    t =     9.25s     Check for interrupting elements affecting "import.next" Button
+    t =     9.26s     Synthesize event
+    t =     9.56s     Wait for com.personal.prp to idle
+    t =     9.56s Waiting 10.0s for "import.apply" Button to exist
+    t =    10.64s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    10.64s         Checking existence of `"import.apply" Button`
+    t =    10.66s Find the Target Application 'com.personal.prp'
+    t =    10.74s Added attachment named 'Import page'
+    t =    10.74s Tap "import.apply" Button
+    t =    10.74s     Wait for com.personal.prp to idle
+    t =    10.74s     Find the "import.apply" Button
+    t =    10.75s     Check for interrupting elements affecting "import.apply" Button
+    t =    10.77s     Synthesize event
+    t =    10.77s         Scroll element to visible
+    t =    10.77s         Find the "import.apply" Button
+    t =    10.79s         Computed hit point {201, 728} after scrolling to visible
+    t =    11.07s     Wait for com.personal.prp to idle
+    t =    11.08s Waiting 5.0s for StaticText (First Match) to exist
+    t =    12.14s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.14s         Checking existence of `StaticText (First Match)`
+    t =    12.19s Tap "import.done" Button
+    t =    12.19s     Wait for com.personal.prp to idle
+    t =    12.19s     Find the "import.done" Button
+    t =    12.21s     Check for interrupting elements affecting "import.done" Button
+    t =    12.22s     Synthesize event
+    t =    12.51s     Wait for com.personal.prp to idle
+    t =    12.52s Tap "tab.Train" Button
+    t =    12.52s     Wait for com.personal.prp to idle
+    t =    12.52s     Find the "tab.Train" Button
+    t =    12.54s     Check for interrupting elements affecting "tab.Train" Button
+    t =    12.56s     Synthesize event
+    t =    12.85s     Wait for com.personal.prp to idle
+    t =    12.85s Waiting 5.0s for Button (First Match) to exist
+    t =    13.92s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.92s         Checking existence of `Button (First Match)`
+    t =    13.95s Tap "tab.Diet" Button
+    t =    13.95s     Wait for com.personal.prp to idle
+    t =    13.95s     Find the "tab.Diet" Button
+    t =    13.98s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    14.00s     Synthesize event
+    t =    14.28s     Wait for com.personal.prp to idle
+    t =    14.29s Waiting 5.0s for "Breakfast" StaticText to exist
+    t =    15.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Breakfast" StaticText`
+    t =    15.37s         Checking existence of `"Breakfast" StaticText`
+    t =    15.42s Tap "tab.Home" Button
+    t =    15.42s     Wait for com.personal.prp to idle
+    t =    15.42s     Find the "tab.Home" Button
+    t =    15.45s     Check for interrupting elements affecting "tab.Home" Button
+    t =    15.48s     Synthesize event
+    t =    15.77s     Wait for com.personal.prp to idle
+    t =    15.77s Tap "health.import" Button
+    t =    15.77s     Wait for com.personal.prp to idle
+    t =    15.77s     Find the "health.import" Button
+    t =    15.80s     Check for interrupting elements affecting "health.import" Button
+    t =    15.81s     Synthesize event
+    t =    16.10s     Wait for com.personal.prp to idle
+    t =    16.11s Waiting 5.0s for "import.next" Button to exist
+    t =    17.19s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =    17.19s         Checking existence of `"import.next" Button`
+    t =    17.22s Tap "import.next" Button
+    t =    17.22s     Wait for com.personal.prp to idle
+    t =    17.22s     Find the "import.next" Button
+    t =    17.24s     Check for interrupting elements affecting "import.next" Button
+    t =    17.25s     Synthesize event
+    t =    17.55s     Wait for com.personal.prp to idle
+    t =    17.55s Waiting 10.0s for "import.apply" Button to exist
+    t =    18.61s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    18.61s         Checking existence of `"import.apply" Button`
+    t =    18.62s Find the Target Application 'com.personal.prp'
+    t =    18.69s Added attachment named 'Import page'
+    t =    18.69s Tap "import.apply" Button
+    t =    18.69s     Wait for com.personal.prp to idle
+    t =    18.69s     Find the "import.apply" Button
+    t =    18.70s     Check for interrupting elements affecting "import.apply" Button
+    t =    18.71s     Synthesize event
+    t =    18.72s         Scroll element to visible
+    t =    18.72s         Find the "import.apply" Button
+    t =    18.73s         Computed hit point {201, 728} after scrolling to visible
+    t =    19.02s     Wait for com.personal.prp to idle
+    t =    19.02s Waiting 5.0s for "覆盖并导入" Button to exist
+    t =    20.09s     Checking `Expect predicate `existsNoRetry == 1` for object "覆盖并导入" Button`
+    t =    20.09s         Checking existence of `"覆盖并导入" Button`
+    t =    20.11s Tap "覆盖并导入" Button
+    t =    20.11s     Wait for com.personal.prp to idle
+    t =    20.11s     Find the "覆盖并导入" Button
+    t =    20.14s     Check for interrupting elements affecting "import.overwrite" Button
+    t =    20.15s     Synthesize event
+    t =    20.44s     Wait for com.personal.prp to idle
+    t =    20.44s Waiting 5.0s for StaticText (First Match) to exist
+    t =    21.51s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.51s         Checking existence of `StaticText (First Match)`
+    t =    21.54s Tap "import.done" Button
+    t =    21.54s     Wait for com.personal.prp to idle
+    t =    21.54s     Find the "import.done" Button
+    t =    21.56s     Check for interrupting elements affecting "import.done" Button
+    t =    21.57s     Synthesize event
+    t =    21.87s     Wait for com.personal.prp to idle
+    t =    21.87s Tap "tab.Home" Button
+    t =    21.87s     Wait for com.personal.prp to idle
+    t =    21.88s     Find the "tab.Home" Button
+    t =    21.90s     Check for interrupting elements affecting "tab.Home" Button
+    t =    21.92s     Synthesize event
+    t =    22.21s     Wait for com.personal.prp to idle
+    t =    22.22s Tap "health.clear" Button
+    t =    22.22s     Wait for com.personal.prp to idle
+    t =    22.22s     Find the "health.clear" Button
+    t =    22.26s     Check for interrupting elements affecting "health.clear" Button
+    t =    22.28s     Synthesize event
+    t =    22.57s     Wait for com.personal.prp to idle
+    t =    22.57s Waiting 5.0s for "Clear Health data?" StaticText to exist
+    t =    23.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Clear Health data?" StaticText`
+    t =    23.64s         Checking existence of `"Clear Health data?" StaticText`
+    t =    23.69s Checking existence of `"clear.records" Button`
+    t =    23.71s Find the Target Application 'com.personal.prp'
+    t =    23.79s Added attachment named 'Clear dialog'
+    t =    23.79s Tap "health.clear.confirm" Button
+    t =    23.79s     Wait for com.personal.prp to idle
+    t =    23.79s     Find the "health.clear.confirm" Button
+    t =    23.81s     Check for interrupting elements affecting "health.clear.confirm" Button
+    t =    23.83s     Synthesize event
+    t =    24.12s     Wait for com.personal.prp to idle
+    t =    24.12s Tap "tab.Diet" Button
+    t =    24.12s     Wait for com.personal.prp to idle
+    t =    24.13s     Find the "tab.Diet" Button
+    t =    24.16s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    24.18s     Synthesize event
+    t =    24.47s     Wait for com.personal.prp to idle
+    t =    24.48s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    25.55s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    25.55s         Checking existence of `"No meal plan" StaticText`
+    t =    25.58s Tear Down
+Test Case '-[PRPUITests.LaunchTests testImportByDatesOverwriteConfirmationAndClear]' passed (25.853 seconds).
+Test Case '-[PRPUITests.LaunchTests testLaunch]' started.
+    t =     0.00s Start Test at 2026-11-20 08:18:44.826
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:17919
+2026-11-20 08:18:45.871 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:18:45.871 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.26s         Setting up automation session
+    t =     1.78s         Wait for com.personal.prp to idle
+    t =     2.93s Waiting 10.0s for "prp.wordmark" StaticText to exist
+    t =     4.00s     Checking `Expect predicate `existsNoRetry == 1` for object "prp.wordmark" StaticText`
+    t =     4.00s         Checking existence of `"prp.wordmark" StaticText`
+    t =     4.08s Tear Down
+Test Case '-[PRPUITests.LaunchTests testLaunch]' passed (4.319 seconds).
+Test Case '-[PRPUITests.LaunchTests testMealDraftLogUndo]' started.
+    t =     0.00s Start Test at 2026-11-20 08:18:49.145
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.02s         Terminate com.personal.prp:17958
+2026-11-20 08:18:50.245 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:18:50.245 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.32s         Setting up automation session
+    t =     1.81s         Wait for com.personal.prp to idle
+    t =     2.95s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.01s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.01s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.07s Tap "pin.input" SecureTextField
+    t =     4.07s     Wait for com.personal.prp to idle
+    t =     4.07s     Find the "pin.input" SecureTextField
+    t =     4.08s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.09s     Synthesize event
+    t =     4.38s     Wait for com.personal.prp to idle
+    t =     4.73s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.73s     Wait for com.personal.prp to idle
+    t =     4.73s     Find the "pin.input" SecureTextField
+    t =     4.75s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.76s     Synthesize event
+    t =     5.03s     Wait for com.personal.prp to idle
+    t =     5.03s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.08s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.08s         Checking existence of `"再次输入" StaticText`
+    t =     6.10s Tap "pin.input" SecureTextField
+    t =     6.10s     Wait for com.personal.prp to idle
+    t =     6.11s     Find the "pin.input" SecureTextField
+    t =     6.12s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.13s     Synthesize event
+    t =     6.42s     Wait for com.personal.prp to idle
+    t =     6.43s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.48s     Find the "pin.input" SecureTextField
+    t =     6.50s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.51s     Synthesize event
+    t =     6.78s     Wait for com.personal.prp to idle
+    t =     6.98s Waiting 5.0s for "tab.Diet" Button to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Diet" Button`
+    t =     8.02s         Checking existence of `"tab.Diet" Button`
+    t =     8.06s Tap "tab.Diet" Button
+    t =     8.06s     Wait for com.personal.prp to idle
+    t =     8.07s     Find the "tab.Diet" Button
+    t =     8.09s     Check for interrupting elements affecting "tab.Diet" Button
+    t =     8.10s     Synthesize event
+    t =     8.39s     Wait for com.personal.prp to idle
+    t =     8.40s Waiting 5.0s for "meal.edit.breakfast" Button to exist
+    t =     9.45s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.edit.breakfast" Button`
+    t =     9.46s         Checking existence of `"meal.edit.breakfast" Button`
+    t =     9.50s Tap "meal.edit.breakfast" Button
+    t =     9.50s     Wait for com.personal.prp to idle
+    t =     9.50s     Find the "meal.edit.breakfast" Button
+    t =     9.52s     Check for interrupting elements affecting "meal.edit.breakfast" Button
+    t =     9.54s     Synthesize event
+    t =     9.83s     Wait for com.personal.prp to idle
+    t =     9.83s Waiting 5.0s for "ingredient.Egg" TextField to exist
+    t =    10.89s     Checking `Expect predicate `existsNoRetry == 1` for object "ingredient.Egg" TextField`
+    t =    10.89s         Checking existence of `"ingredient.Egg" TextField`
+    t =    10.93s Tap "ingredient.Egg" TextField[0.95, 0.50]
+    t =    10.93s     Wait for com.personal.prp to idle
+    t =    10.93s     Find the "ingredient.Egg" TextField
+    t =    10.95s     Check for interrupting elements affecting "ingredient.Egg" TextField
+    t =    10.97s     Synthesize event
+    t =    10.97s         Find the "ingredient.Egg" TextField
+    t =    11.00s         Find the "ingredient.Egg" TextField
+    t =    11.02s         Find the "ingredient.Egg" TextField
+    t =    11.32s     Wait for com.personal.prp to idle
+    t =    11.53s Type '3' into "ingredient.Egg" TextField
+    t =    11.53s     Wait for com.personal.prp to idle
+    t =    11.91s     Find the "ingredient.Egg" TextField
+    t =    11.94s     Check for interrupting elements affecting "ingredient.Egg" TextField
+    t =    11.96s     Synthesize event
+    t =    12.19s     Wait for com.personal.prp to idle
+    t =    12.20s Tap "Save draft" Button
+    t =    12.20s     Wait for com.personal.prp to idle
+    t =    12.20s     Find the "Save draft" Button
+    t =    12.24s     Check for interrupting elements affecting "Save draft" Button
+    t =    12.26s     Synthesize event
+    t =    12.55s     Wait for com.personal.prp to idle
+    t =    12.56s Waiting 5.0s for "216 kcal" StaticText to exist
+    t =    13.60s     Checking `Expect predicate `existsNoRetry == 1` for object "216 kcal" StaticText`
+    t =    13.60s         Checking existence of `"216 kcal" StaticText`
+    t =    13.64s Tap "meal.log.breakfast" Button
+    t =    13.64s     Wait for com.personal.prp to idle
+    t =    13.65s     Find the "meal.log.breakfast" Button
+    t =    13.66s     Check for interrupting elements affecting "meal.log.breakfast" Button
+    t =    13.68s     Synthesize event
+    t =    13.97s     Wait for com.personal.prp to idle
+    t =    13.98s Waiting 5.0s for "✓ Logged" StaticText to exist
+    t =    15.03s     Checking `Expect predicate `existsNoRetry == 1` for object "✓ Logged" StaticText`
+    t =    15.03s         Checking existence of `"✓ Logged" StaticText`
+    t =    15.06s Tap "Undo" Button
+    t =    15.06s     Wait for com.personal.prp to idle
+    t =    15.06s     Find the "Undo" Button
+    t =    15.08s     Check for interrupting elements affecting "Undo" Button
+    t =    15.10s     Synthesize event
+    t =    15.39s     Wait for com.personal.prp to idle
+    t =    15.39s Waiting 5.0s for "meal.log.breakfast" Button to exist
+    t =    16.42s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.log.breakfast" Button`
+    t =    16.42s         Checking existence of `"meal.log.breakfast" Button`
+    t =    16.46s Checking existence of `"216 kcal" StaticText`
+    t =    16.49s Tear Down
+Test Case '-[PRPUITests.LaunchTests testMealDraftLogUndo]' passed (16.738 seconds).
+Test Case '-[PRPUITests.LaunchTests testMockScreensTour]' started.
+    t =     0.00s Start Test at 2026-11-20 08:19:05.883
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.02s         Terminate com.personal.prp:17963
+2026-11-20 08:19:06.984 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:19:06.984 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.31s         Setting up automation session
+    t =     1.81s         Wait for com.personal.prp to idle
+    t =     2.95s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.01s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.01s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.08s Tap "pin.input" SecureTextField
+    t =     4.08s     Wait for com.personal.prp to idle
+    t =     4.08s     Find the "pin.input" SecureTextField
+    t =     4.09s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.09s     Synthesize event
+    t =     4.38s     Wait for com.personal.prp to idle
+    t =     4.73s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.74s     Wait for com.personal.prp to idle
+    t =     4.74s     Find the "pin.input" SecureTextField
+    t =     4.76s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.78s     Synthesize event
+    t =     5.04s     Wait for com.personal.prp to idle
+    t =     5.05s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.07s         Checking existence of `"再次输入" StaticText`
+    t =     6.09s Tap "pin.input" SecureTextField
+    t =     6.09s     Wait for com.personal.prp to idle
+    t =     6.10s     Find the "pin.input" SecureTextField
+    t =     6.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.13s     Synthesize event
+    t =     6.42s     Wait for com.personal.prp to idle
+    t =     6.42s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.42s     Wait for com.personal.prp to idle
+    t =     6.42s     Find the "pin.input" SecureTextField
+    t =     6.46s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.48s     Synthesize event
+    t =     6.74s     Wait for com.personal.prp to idle
+    t =     6.95s Waiting 5.0s for "health.import" Button to exist
+    t =     7.97s     Checking `Expect predicate `existsNoRetry == 1` for object "health.import" Button`
+    t =     7.97s         Checking existence of `"health.import" Button`
+    t =     8.01s Find the Target Application 'com.personal.prp'
+    t =     8.08s Added attachment named '01 Home'
+    t =     8.08s Tap "tab.Train" Button
+    t =     8.08s     Wait for com.personal.prp to idle
+    t =     8.09s     Find the "tab.Train" Button
+    t =     8.10s     Check for interrupting elements affecting "tab.Train" Button
+    t =     8.11s     Synthesize event
+    t =     8.40s     Wait for com.personal.prp to idle
+    t =     8.41s Waiting 5.0s for "v2.day.status" StaticText to exist
+    t =     9.46s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.day.status" StaticText`
+    t =     9.47s         Checking existence of `"v2.day.status" StaticText`
+    t =     9.51s Find the Target Application 'com.personal.prp'
+    t =     9.59s Added attachment named '02 Train'
+    t =     9.59s Swipe up Target Application 'com.personal.prp'
+    t =     9.59s     Wait for com.personal.prp to idle
+    t =     9.59s     Find the Target Application 'com.personal.prp'
+    t =     9.61s     Check for interrupting elements affecting "PRP" Application
+    t =     9.62s     Synthesize event
+    t =    10.05s     Wait for com.personal.prp to idle
+    t =    12.14s Find the Target Application 'com.personal.prp'
+    t =    12.24s Added attachment named '03 Train week'
+    t =    12.24s Swipe down Target Application 'com.personal.prp'
+    t =    12.24s     Wait for com.personal.prp to idle
+    t =    12.24s     Find the Target Application 'com.personal.prp'
+    t =    12.25s     Check for interrupting elements affecting "PRP" Application
+    t =    12.27s     Synthesize event
+    t =    12.69s     Wait for com.personal.prp to idle
+    t =    14.78s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    14.78s     Wait for com.personal.prp to idle
+    t =    14.79s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    14.83s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    14.85s     Synthesize event
+    t =    15.14s     Wait for com.personal.prp to idle
+    t =    15.55s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    16.62s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    16.62s         Checking existence of `"v2.step.title" StaticText`
+    t =    16.68s Find the Target Application 'com.personal.prp'
+    t =    16.75s Added attachment named '04 Session yoga'
+    t =    16.75s Tap "v2.next" Button
+    t =    16.75s     Wait for com.personal.prp to idle
+    t =    16.76s     Find the "v2.next" Button
+    t =    16.78s     Check for interrupting elements affecting "v2.next" Button
+    t =    16.80s     Synthesize event
+    t =    17.09s     Wait for com.personal.prp to idle
+    t =    17.09s Waiting 5.0s for "2 / 10" StaticText to exist
+    t =    18.14s     Checking `Expect predicate `existsNoRetry == 1` for object "2 / 10" StaticText`
+    t =    18.14s         Checking existence of `"2 / 10" StaticText`
+    t =    18.19s Tap "v2.next" Button
+    t =    18.19s     Wait for com.personal.prp to idle
+    t =    18.20s     Find the "v2.next" Button
+    t =    18.23s     Check for interrupting elements affecting "v2.next" Button
+    t =    18.25s     Synthesize event
+    t =    18.54s     Wait for com.personal.prp to idle
+    t =    18.54s Waiting 5.0s for "3 / 10" StaticText to exist
+    t =    19.57s     Checking `Expect predicate `existsNoRetry == 1` for object "3 / 10" StaticText`
+    t =    19.57s         Checking existence of `"3 / 10" StaticText`
+    t =    19.63s Find the Target Application 'com.personal.prp'
+    t =    19.71s Added attachment named '05 Session strength'
+    t =    19.71s Tap "v2.next" Button
+    t =    19.71s     Wait for com.personal.prp to idle
+    t =    19.71s     Find the "v2.next" Button
+    t =    19.74s     Check for interrupting elements affecting "v2.next" Button
+    t =    19.76s     Synthesize event
+    t =    20.05s     Wait for com.personal.prp to idle
+    t =    20.05s Waiting 5.0s for "4 / 10" StaticText to exist
+    t =    21.11s     Checking `Expect predicate `existsNoRetry == 1` for object "4 / 10" StaticText`
+    t =    21.11s         Checking existence of `"4 / 10" StaticText`
+    t =    21.17s Find the Target Application 'com.personal.prp'
+    t =    21.24s Added attachment named '06 Session run segment'
+    t =    21.24s Tap "‹ Exit" Button
+    t =    21.24s     Wait for com.personal.prp to idle
+    t =    21.25s     Find the "‹ Exit" Button
+    t =    21.27s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    21.30s     Synthesize event
+    t =    21.59s     Wait for com.personal.prp to idle
+    t =    21.59s Waiting 5.0s for "Save & exit" Button to exist
+    t =    22.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Save & exit" Button`
+    t =    22.65s         Checking existence of `"Save & exit" Button`
+    t =    23.71s Find the Target Application 'com.personal.prp'
+    t =    23.84s Added attachment named '07 Exit dialog'
+    t =    23.84s Tap "Save & exit" Button
+    t =    23.84s     Wait for com.personal.prp to idle
+    t =    23.84s     Find the "Save & exit" Button
+    t =    23.87s     Check for interrupting elements affecting "Save & exit" Button
+    t =    23.89s     Synthesize event
+    t =    24.18s     Wait for com.personal.prp to idle
+    t =    25.53s Tap "tab.Diet" Button
+    t =    25.54s     Wait for com.personal.prp to idle
+    t =    25.54s     Find the "tab.Diet" Button
+    t =    25.58s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    25.60s     Synthesize event
+    t =    25.90s     Wait for com.personal.prp to idle
+    t =    25.90s Waiting 5.0s for "meal.edit.breakfast" Button to exist
+    t =    26.95s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.edit.breakfast" Button`
+    t =    26.95s         Checking existence of `"meal.edit.breakfast" Button`
+    t =    27.00s Find the Target Application 'com.personal.prp'
+    t =    27.08s Added attachment named '08 Diet'
+    t =    27.08s Swipe up Target Application 'com.personal.prp'
+    t =    27.08s     Wait for com.personal.prp to idle
+    t =    27.08s     Find the Target Application 'com.personal.prp'
+    t =    27.10s     Check for interrupting elements affecting "PRP" Application
+    t =    27.12s     Synthesize event
+    t =    27.54s     Wait for com.personal.prp to idle
+    t =    29.63s Swipe up Target Application 'com.personal.prp'
+    t =    29.63s     Wait for com.personal.prp to idle
+    t =    29.64s     Find the Target Application 'com.personal.prp'
+    t =    29.67s     Check for interrupting elements affecting "PRP" Application
+    t =    29.69s     Synthesize event
+    t =    30.11s     Wait for com.personal.prp to idle
+    t =    30.58s Find the Target Application 'com.personal.prp'
+    t =    30.69s Added attachment named '09 Diet dinner'
+    t =    30.69s Tap "meal.edit.breakfast" Button
+    t =    30.69s     Wait for com.personal.prp to idle
+    t =    30.69s     Find the "meal.edit.breakfast" Button
+    t =    30.71s     Check for interrupting elements affecting "meal.edit.breakfast" Button
+    t =    30.73s     Synthesize event
+    t =    30.73s         Scroll element to visible
+    t =    30.73s         Find the "meal.edit.breakfast" Button
+    t =    30.76s         Computed hit point {338.66666666666663, 165.16666666666666} after scrolling to visible
+    t =    31.04s     Wait for com.personal.prp to idle
+    t =    32.05s Find the Target Application 'com.personal.prp'
+    t =    32.14s Added attachment named '10 Meal editor'
+    t =    32.14s Tap "Cancel" Button
+    t =    32.14s     Wait for com.personal.prp to idle
+    t =    32.15s     Find the "Cancel" Button
+    t =    32.18s     Check for interrupting elements affecting "Cancel" Button
+    t =    32.20s     Synthesize event
+    t =    32.49s     Wait for com.personal.prp to idle
+    t =    33.50s Tap "Prep" Button
+    t =    33.50s     Wait for com.personal.prp to idle
+    t =    33.50s     Find the "Prep" Button
+    t =    33.55s     Check for interrupting elements affecting "Prep" Button
+    t =    33.57s     Synthesize event
+    t =    33.58s         Scroll element to visible
+    t =    33.58s         Find the "Prep" Button
+    t =    33.60s         Computed hit point {288.5, 175.99999999999997} after scrolling to visible
+    t =    33.89s     Wait for com.personal.prp to idle
+    t =    33.89s Find the Target Application 'com.personal.prp'
+    t =    33.98s Added attachment named '11 Prep'
+    t =    33.98s Tap "tab.Body" Button
+    t =    33.98s     Wait for com.personal.prp to idle
+    t =    33.98s     Find the "tab.Body" Button
+    t =    33.99s     Check for interrupting elements affecting "tab.Body" Button
+    t =    34.00s     Synthesize event
+    t =    34.29s     Wait for com.personal.prp to idle
+    t =    34.29s Waiting 5.0s for "body.add" Button to exist
+    t =    35.33s     Checking `Expect predicate `existsNoRetry == 1` for object "body.add" Button`
+    t =    35.33s         Checking existence of `"body.add" Button`
+    t =    35.36s Tap "body.add" Button
+    t =    35.36s     Wait for com.personal.prp to idle
+    t =    35.36s     Find the "body.add" Button
+    t =    35.38s     Check for interrupting elements affecting "body.add" Button
+    t =    35.39s     Synthesize event
+    t =    35.68s     Wait for com.personal.prp to idle
+    t =    36.69s Find the Target Application 'com.personal.prp'
+    t =    36.81s Added attachment named '12 Weight dialog'
+    t =    36.81s Tap "Cancel" Button
+    t =    36.81s     Wait for com.personal.prp to idle
+    t =    36.82s     Find the "Cancel" Button
+    t =    36.83s     Check for interrupting elements affecting "Cancel" Button
+    t =    36.85s     Synthesize event
+    t =    37.14s     Wait for com.personal.prp to idle
+    t =    38.15s Tap "tab.Home" Button
+    t =    38.15s     Wait for com.personal.prp to idle
+    t =    38.16s     Find the "tab.Home" Button
+    t =    38.18s     Check for interrupting elements affecting "tab.Home" Button
+    t =    38.20s     Synthesize event
+    t =    38.49s     Wait for com.personal.prp to idle
+    t =    38.50s Tap "health.import" Button
+    t =    38.50s     Wait for com.personal.prp to idle
+    t =    38.50s     Find the "health.import" Button
+    t =    38.54s     Check for interrupting elements affecting "health.import" Button
+    t =    38.56s     Synthesize event
+    t =    38.85s     Wait for com.personal.prp to idle
+    t =    38.85s Waiting 5.0s for "import.next" Button to exist
+    t =    39.90s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =    39.90s         Checking existence of `"import.next" Button`
+    t =    39.91s Find the Target Application 'com.personal.prp'
+    t =    39.97s Added attachment named '13 Import step 1'
+    t =    39.97s Tap "import.next" Button
+    t =    39.97s     Wait for com.personal.prp to idle
+    t =    39.98s     Find the "import.next" Button
+    t =    39.99s     Check for interrupting elements affecting "import.next" Button
+    t =    40.00s     Synthesize event
+    t =    40.29s     Wait for com.personal.prp to idle
+    t =    40.29s Tap "import.sample" Button
+    t =    40.29s     Wait for com.personal.prp to idle
+    t =    40.29s     Find the "import.sample" Button
+    t =    40.31s     Check for interrupting elements affecting "import.sample" Button
+    t =    40.33s     Synthesize event
+    t =    40.61s     Wait for com.personal.prp to idle
+    t =    40.62s Waiting 5.0s for "import.apply" Button to exist
+    t =    41.68s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    41.68s         Checking existence of `"import.apply" Button`
+    t =    42.71s Swipe up Target Application 'com.personal.prp'
+    t =    42.71s     Wait for com.personal.prp to idle
+    t =    42.72s     Find the Target Application 'com.personal.prp'
+    t =    42.74s     Check for interrupting elements affecting "PRP" Application
+    t =    42.76s     Synthesize event
+    t =    43.19s     Wait for com.personal.prp to idle
+    t =    43.71s Find the Target Application 'com.personal.prp'
+    t =    43.81s Added attachment named '14 Import step 2'
+    t =    43.81s Tap "import.apply" Button
+    t =    43.81s     Wait for com.personal.prp to idle
+    t =    43.81s     Find the "import.apply" Button
+    t =    43.82s     Check for interrupting elements affecting "import.apply" Button
+    t =    43.84s     Synthesize event
+    t =    44.13s     Wait for com.personal.prp to idle
+    t =    44.13s Waiting 5.0s for "import.overwrite" Button to exist
+    t =    45.18s     Checking `Expect predicate `existsNoRetry == 1` for object "import.overwrite" Button`
+    t =    45.19s         Checking existence of `"import.overwrite" Button`
+    t =    46.23s Find the Target Application 'com.personal.prp'
+    t =    46.35s Added attachment named '15 Overwrite dialog'
+    t =    46.35s Tap "Cancel" Button
+    t =    46.35s     Wait for com.personal.prp to idle
+    t =    46.35s     Find the "Cancel" Button
+    t =    46.38s     Check for interrupting elements affecting "Cancel" Button
+    t =    46.39s     Synthesize event
+    t =    46.69s     Wait for com.personal.prp to idle
+    t =    47.70s Tap "io.back" Button
+    t =    47.70s     Wait for com.personal.prp to idle
+    t =    47.70s     Find the "io.back" Button
+    t =    47.73s     Check for interrupting elements affecting "io.back" Button
+    t =    47.74s     Synthesize event
+    t =    47.74s         Scroll element to visible
+    t =    47.74s         Find the "io.back" Button
+    t =    47.76s         Computed hit point {42.333333333333329, 160.16666666666666} after scrolling to visible
+    t =    48.04s     Wait for com.personal.prp to idle
+    t =    48.05s Tap "io.back" Button
+    t =    48.05s     Wait for com.personal.prp to idle
+    t =    48.05s     Find the "io.back" Button
+    t =    48.07s     Check for interrupting elements affecting "io.back" Button
+    t =    48.08s     Synthesize event
+    t =    48.38s     Wait for com.personal.prp to idle
+    t =    48.38s Tap "health.export" Button
+    t =    48.38s     Wait for com.personal.prp to idle
+    t =    48.38s     Find the "health.export" Button
+    t =    48.41s     Check for interrupting elements affecting "health.export" Button
+    t =    48.43s     Synthesize event
+    t =    48.72s     Wait for com.personal.prp to idle
+    t =    48.72s Waiting 5.0s for "export.report" Button to exist
+    t =    49.77s     Checking `Expect predicate `existsNoRetry == 1` for object "export.report" Button`
+    t =    49.77s         Checking existence of `"export.report" Button`
+    t =    50.82s Find the Target Application 'com.personal.prp'
+    t =    50.93s Added attachment named '16 Export'
+    t =    50.93s Tap "io.back" Button
+    t =    50.93s     Wait for com.personal.prp to idle
+    t =    50.93s     Find the "io.back" Button
+    t =    50.94s     Check for interrupting elements affecting "io.back" Button
+    t =    50.96s     Synthesize event
+    t =    51.25s     Wait for com.personal.prp to idle
+    t =    51.25s Tap "health.clear" Button
+    t =    51.25s     Wait for com.personal.prp to idle
+    t =    51.26s     Find the "health.clear" Button
+    t =    51.29s     Check for interrupting elements affecting "health.clear" Button
+    t =    51.31s     Synthesize event
+    t =    51.60s     Wait for com.personal.prp to idle
+    t =    51.60s Waiting 5.0s for "health.clear.confirm" Button to exist
+    t =    52.67s     Checking `Expect predicate `existsNoRetry == 1` for object "health.clear.confirm" Button`
+    t =    52.67s         Checking existence of `"health.clear.confirm" Button`
+    t =    53.72s Find the Target Application 'com.personal.prp'
+    t =    53.84s Added attachment named '17 Clear dialog'
+    t =    53.84s Tear Down
+Test Case '-[PRPUITests.LaunchTests testMockScreensTour]' passed (54.087 seconds).
+Test Case '-[PRPUITests.LaunchTests testPINMoodTabsAndRelaunch]' started.
+    t =     0.00s Start Test at 2026-11-20 08:19:59.972
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:17983
+2026-11-20 08:20:01.085 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:20:01.085 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.33s         Setting up automation session
+    t =     1.82s         Wait for com.personal.prp to idle
+    t =     2.96s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.99s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.99s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.06s Tap "pin.input" SecureTextField
+    t =     4.06s     Wait for com.personal.prp to idle
+    t =     4.06s     Find the "pin.input" SecureTextField
+    t =     4.06s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.07s     Synthesize event
+    t =     4.36s     Wait for com.personal.prp to idle
+    t =     4.70s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.70s     Wait for com.personal.prp to idle
+    t =     4.71s     Find the "pin.input" SecureTextField
+    t =     4.73s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.75s     Synthesize event
+    t =     5.01s     Wait for com.personal.prp to idle
+    t =     5.01s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.07s         Checking existence of `"再次输入" StaticText`
+    t =     6.09s Tap "pin.input" SecureTextField
+    t =     6.09s     Wait for com.personal.prp to idle
+    t =     6.09s     Find the "pin.input" SecureTextField
+    t =     6.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.12s     Synthesize event
+    t =     6.41s     Wait for com.personal.prp to idle
+    t =     6.46s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.46s     Wait for com.personal.prp to idle
+    t =     6.85s     Find the "pin.input" SecureTextField
+    t =     6.88s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.90s     Synthesize event
+    t =     7.17s     Wait for com.personal.prp to idle
+    t =     7.38s Waiting 5.0s for "mood.bright" Button to exist
+    t =     8.42s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.bright" Button`
+    t =     8.42s         Checking existence of `"mood.bright" Button`
+    t =     8.46s Tap "mood.bright" Button
+    t =     8.46s     Wait for com.personal.prp to idle
+    t =     8.46s     Find the "mood.bright" Button
+    t =     8.48s     Check for interrupting elements affecting "mood.bright" Button
+    t =     8.50s     Synthesize event
+    t =     8.79s     Wait for com.personal.prp to idle
+    t =     8.79s Tap "tab.Diet" Button
+    t =     8.79s     Wait for com.personal.prp to idle
+    t =     8.79s     Find the "tab.Diet" Button
+    t =     8.81s     Check for interrupting elements affecting "tab.Diet" Button
+    t =     8.83s     Synthesize event
+    t =     9.11s     Wait for com.personal.prp to idle
+    t =     9.12s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    10.17s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    10.17s         Checking existence of `"No meal plan" StaticText`
+    t =    10.19s Terminate com.personal.prp:18027
+    t =    11.25s Open com.personal.prp
+    t =    11.25s     Launch com.personal.prp
+2026-11-20 08:20:11.226 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:20:11.227 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.46s         Setting up automation session
+    t =    11.92s         Wait for com.personal.prp to idle
+    t =    13.05s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    14.11s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    14.11s         Checking existence of `"pin.input" SecureTextField`
+    t =    14.16s Tap "pin.input" SecureTextField
+    t =    14.16s     Wait for com.personal.prp to idle
+    t =    14.17s     Find the "pin.input" SecureTextField
+    t =    14.17s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    14.18s     Synthesize event
+    t =    14.47s     Wait for com.personal.prp to idle
+    t =    14.80s Type '<redacted>' into "pin.input" SecureTextField
+    t =    14.80s     Wait for com.personal.prp to idle
+    t =    14.81s     Find the "pin.input" SecureTextField
+    t =    14.83s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    14.84s     Synthesize event
+    t =    15.11s     Wait for com.personal.prp to idle
+    t =    15.11s Waiting 5.0s for "Try again" StaticText to exist
+    t =    16.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Try again" StaticText`
+    t =    16.16s         Checking existence of `"Try again" StaticText`
+    t =    16.18s Tap "pin.input" SecureTextField
+    t =    16.18s     Wait for com.personal.prp to idle
+    t =    16.19s     Find the "pin.input" SecureTextField
+    t =    16.20s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    16.22s     Synthesize event
+    t =    16.51s     Wait for com.personal.prp to idle
+    t =    16.56s Type '<redacted>' into "pin.input" SecureTextField
+    t =    16.56s     Wait for com.personal.prp to idle
+    t =    16.95s     Find the "pin.input" SecureTextField
+    t =    16.98s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    17.00s     Synthesize event
+    t =    17.27s     Wait for com.personal.prp to idle
+    t =    17.48s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    18.53s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    18.53s         Checking existence of `"No meal plan" StaticText`
+    t =    18.56s Tap "tab.Home" Button
+    t =    18.56s     Wait for com.personal.prp to idle
+    t =    18.56s     Find the "tab.Home" Button
+    t =    18.58s     Check for interrupting elements affecting "tab.Home" Button
+    t =    18.59s     Synthesize event
+    t =    18.88s     Wait for com.personal.prp to idle
+    t =    18.88s Waiting 5.0s for "mood.bright" Button to exist
+    t =    19.93s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.bright" Button`
+    t =    19.93s         Checking existence of `"mood.bright" Button`
+    t =    19.97s Find the "mood.bright" Button
+    t =    19.99s Find the Target Application 'com.personal.prp'
+    t =    20.06s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    20.06s Tear Down
+Test Case '-[PRPUITests.LaunchTests testPINMoodTabsAndRelaunch]' passed (20.300 seconds).
+Test Case '-[PRPUITests.LaunchTests testRestorePreviewRequiresConfirmation]' started.
+    t =     0.00s Start Test at 2026-11-20 08:20:20.272
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:18037
+2026-11-20 08:20:21.356 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:20:21.356 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.29s         Setting up automation session
+    t =     1.79s         Wait for com.personal.prp to idle
+    t =     2.94s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.97s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.97s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.01s Tap "pin.input" SecureTextField
+    t =     4.01s     Wait for com.personal.prp to idle
+    t =     4.02s     Find the "pin.input" SecureTextField
+    t =     4.02s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.03s     Synthesize event
+    t =     4.32s     Wait for com.personal.prp to idle
+    t =     4.64s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.64s     Wait for com.personal.prp to idle
+    t =     4.64s     Find the "pin.input" SecureTextField
+    t =     4.67s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.68s     Synthesize event
+    t =     4.95s     Wait for com.personal.prp to idle
+    t =     4.95s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.00s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.00s         Checking existence of `"再次输入" StaticText`
+    t =     6.02s Tap "pin.input" SecureTextField
+    t =     6.02s     Wait for com.personal.prp to idle
+    t =     6.03s     Find the "pin.input" SecureTextField
+    t =     6.04s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.06s     Synthesize event
+    t =     6.35s     Wait for com.personal.prp to idle
+    t =     6.36s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.36s     Wait for com.personal.prp to idle
+    t =     6.41s     Find the "pin.input" SecureTextField
+    t =     6.43s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.44s     Synthesize event
+    t =     6.71s     Wait for com.personal.prp to idle
+    t =     6.92s Waiting 5.0s for "health.export" Button to exist
+    t =     7.95s     Checking `Expect predicate `existsNoRetry == 1` for object "health.export" Button`
+    t =     7.95s         Checking existence of `"health.export" Button`
+    t =     7.96s Tap "health.export" Button
+    t =     7.97s     Wait for com.personal.prp to idle
+    t =     7.97s     Find the "health.export" Button
+    t =     7.98s     Check for interrupting elements affecting "health.export" Button
+    t =     7.99s     Synthesize event
+    t =     8.28s     Wait for com.personal.prp to idle
+    t =     8.28s Swipe up Target Application 'com.personal.prp'
+    t =     8.28s     Wait for com.personal.prp to idle
+    t =     8.28s     Find the Target Application 'com.personal.prp'
+    t =     8.30s     Check for interrupting elements affecting "PRP" Application
+    t =     8.31s     Synthesize event
+    t =     8.74s     Wait for com.personal.prp to idle
+    t =     9.62s Waiting 10.0s for "Replace local data" Button to exist
+    t =    10.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Replace local data" Button`
+    t =    10.66s         Checking existence of `"Replace local data" Button`
+    t =    10.70s Tap "Replace local data" Button
+    t =    10.70s     Wait for com.personal.prp to idle
+    t =    10.88s     Find the "Replace local data" Button
+    t =    10.91s     Check for interrupting elements affecting "Replace local data" Button
+    t =    10.93s     Synthesize event
+    t =    11.23s     Wait for com.personal.prp to idle
+    t =    11.23s Waiting 5.0s for "Restore backup" Button to exist
+    t =    12.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore backup" Button`
+    t =    12.27s         Checking existence of `"Restore backup" Button`
+    t =    12.31s Tap "Restore backup" Button
+    t =    12.31s     Wait for com.personal.prp to idle
+    t =    12.31s     Find the "Restore backup" Button
+    t =    12.34s     Check for interrupting elements affecting "Restore backup" Button
+    t =    12.36s     Synthesize event
+    t =    12.64s     Wait for com.personal.prp to idle
+    t =    12.65s Waiting 5.0s for "Backup restored" StaticText to exist
+    t =    13.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Backup restored" StaticText`
+    t =    13.70s         Checking existence of `"Backup restored" StaticText`
+    t =    13.74s Tap "tab.Diet" Button
+    t =    13.74s     Wait for com.personal.prp to idle
+    t =    13.74s     Find the "tab.Diet" Button
+    t =    13.76s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    13.77s     Synthesize event
+    t =    14.06s     Wait for com.personal.prp to idle
+    t =    14.06s Waiting 5.0s for "Breakfast" StaticText to exist
+    t =    15.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Breakfast" StaticText`
+    t =    15.10s         Checking existence of `"Breakfast" StaticText`
+    t =    15.12s Tear Down
+Test Case '-[PRPUITests.LaunchTests testRestorePreviewRequiresConfirmation]' passed (15.344 seconds).
+Test Case '-[PRPUITests.LaunchTests testTrainingExitResumeBackgroundRelaunchAndFinish]' started.
+    t =     0.00s Start Test at 2026-11-20 08:20:35.617
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:18056
+2026-11-20 08:20:36.720 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:20:36.720 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.31s         Setting up automation session
+    t =     1.80s         Wait for com.personal.prp to idle
+    t =     2.95s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.97s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.97s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.04s Tap "pin.input" SecureTextField
+    t =     4.04s     Wait for com.personal.prp to idle
+    t =     4.04s     Find the "pin.input" SecureTextField
+    t =     4.05s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.06s     Synthesize event
+    t =     4.34s     Wait for com.personal.prp to idle
+    t =     4.70s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.70s     Wait for com.personal.prp to idle
+    t =     4.71s     Find the "pin.input" SecureTextField
+    t =     4.73s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.75s     Synthesize event
+    t =     5.02s     Wait for com.personal.prp to idle
+    t =     5.02s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.07s         Checking existence of `"再次输入" StaticText`
+    t =     6.10s Tap "pin.input" SecureTextField
+    t =     6.10s     Wait for com.personal.prp to idle
+    t =     6.10s     Find the "pin.input" SecureTextField
+    t =     6.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.12s     Synthesize event
+    t =     6.41s     Wait for com.personal.prp to idle
+    t =     6.44s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.44s     Wait for com.personal.prp to idle
+    t =     6.82s     Find the "pin.input" SecureTextField
+    t =     6.85s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.87s     Synthesize event
+    t =     7.14s     Wait for com.personal.prp to idle
+    t =     7.35s Waiting 5.0s for "tab.Train" Button to exist
+    t =     8.40s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =     8.40s         Checking existence of `"tab.Train" Button`
+    t =     8.44s Tap "tab.Train" Button
+    t =     8.44s     Wait for com.personal.prp to idle
+    t =     8.45s     Find the "tab.Train" Button
+    t =     8.47s     Check for interrupting elements affecting "tab.Train" Button
+    t =     8.48s     Synthesize event
+    t =     8.77s     Wait for com.personal.prp to idle
+    t =     8.77s Waiting 5.0s for "training.start" Button to exist
+    t =     9.80s     Checking `Expect predicate `existsNoRetry == 1` for object "training.start" Button`
+    t =     9.80s         Checking existence of `"training.start" Button`
+    t =     9.84s Tap "training.start" Button
+    t =     9.84s     Wait for com.personal.prp to idle
+    t =     9.84s     Find the "training.start" Button
+    t =     9.86s     Check for interrupting elements affecting "training.start" Button
+    t =     9.88s     Synthesize event
+    t =    10.17s     Wait for com.personal.prp to idle
+    t =    10.56s Waiting 5.0s for "session.next" Button to exist
+    t =    11.61s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    11.61s         Checking existence of `"session.next" Button`
+    t =    11.67s Checking existence of `"session.finish" Button`
+    t =    11.69s Find the "tab.Home" Button
+    t =    11.73s Tap "Complete set 1" Button
+    t =    11.73s     Wait for com.personal.prp to idle
+    t =    11.73s     Find the "Complete set 1" Button
+    t =    11.75s     Check for interrupting elements affecting "square" Button
+    t =    11.77s     Synthesize event
+    t =    12.06s     Wait for com.personal.prp to idle
+    t =    12.35s Waiting 5.0s for "Could not save" Alert to exist
+    t =    13.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Could not save" Alert`
+    t =    13.39s         Checking existence of `"Could not save" Alert`
+    t =    13.42s Tap "OK" Button
+    t =    13.42s     Wait for com.personal.prp to idle
+    t =    13.42s     Find the "OK" Button
+    t =    13.45s     Check for interrupting elements affecting "OK" Button
+    t =    13.48s     Synthesize event
+    t =    13.77s     Wait for com.personal.prp to idle
+    t =    14.00s Tap "set.weight.0" TextField
+    t =    14.00s     Wait for com.personal.prp to idle
+    t =    14.00s     Find the "set.weight.0" TextField
+    t =    14.03s     Check for interrupting elements affecting "set.weight.0" TextField
+    t =    14.05s     Synthesize event
+    t =    14.35s     Wait for com.personal.prp to idle
+    t =    14.64s Type '40' into "set.weight.0" TextField
+    t =    14.64s     Wait for com.personal.prp to idle
+    t =    14.64s     Find the "set.weight.0" TextField
+    t =    14.67s     Check for interrupting elements affecting "set.weight.0" TextField
+    t =    14.69s     Synthesize event
+    t =    14.93s     Wait for com.personal.prp to idle
+    t =    14.93s Tap "set.reps.0" TextField
+    t =    14.93s     Wait for com.personal.prp to idle
+    t =    14.93s     Find the "set.reps.0" TextField
+    t =    14.96s     Check for interrupting elements affecting "set.reps.0" TextField
+    t =    14.99s     Synthesize event
+    t =    15.28s     Wait for com.personal.prp to idle
+    t =    15.28s Type '10' into "set.reps.0" TextField
+    t =    15.28s     Wait for com.personal.prp to idle
+    t =    15.28s     Find the "set.reps.0" TextField
+    t =    15.31s     Check for interrupting elements affecting "set.reps.0" TextField
+    t =    15.34s     Synthesize event
+    t =    15.57s     Wait for com.personal.prp to idle
+    t =    15.57s Tap "Complete set 1" Button
+    t =    15.57s     Wait for com.personal.prp to idle
+    t =    15.58s     Find the "Complete set 1" Button
+    t =    15.61s     Check for interrupting elements affecting "square" Button
+    t =    15.64s     Synthesize event
+    t =    15.93s     Wait for com.personal.prp to idle
+    t =    15.94s Waiting 5.0s for "1 / 4 sets" StaticText to exist
+    t =    17.01s     Checking `Expect predicate `existsNoRetry == 1` for object "1 / 4 sets" StaticText`
+    t =    17.01s         Checking existence of `"1 / 4 sets" StaticText`
+    t =    17.07s Pressing Home button
+    t =    17.54s Open com.personal.prp
+    t =    17.54s     Activate com.personal.prp
+    t =    18.06s         Wait for com.personal.prp to idle
+    t =    18.18s Waiting 5.0s for "session.next" Button to exist
+    t =    19.21s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    19.21s         Checking existence of `"session.next" Button`
+    t =    19.26s Tap "‹ Exit" Button
+    t =    19.26s     Wait for com.personal.prp to idle
+    t =    19.27s     Find the "‹ Exit" Button
+    t =    19.30s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    19.32s     Synthesize event
+    t =    19.33s         Scroll element to visible
+    t =    19.33s         Find the "‹ Exit" Button
+    t =    19.36s         Computed hit point {39.666666666666664, 104.16666666666667} after scrolling to visible
+    t =    19.65s     Wait for com.personal.prp to idle
+    t =    19.78s Tap "Save & exit" Button
+    t =    19.78s     Wait for com.personal.prp to idle
+    t =    19.78s     Find the "Save & exit" Button
+    t =    19.83s     Check for interrupting elements affecting "Save & exit" Button
+    t =    19.86s     Synthesize event
+    t =    20.15s     Wait for com.personal.prp to idle
+    t =    20.35s Waiting 5.0s for "Resume · Fixture workout" Button to exist
+    t =    21.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Resume · Fixture workout" Button`
+    t =    21.44s         Checking existence of `"Resume · Fixture workout" Button`
+    t =    21.48s Tap "Resume · Fixture workout" Button
+    t =    21.48s     Wait for com.personal.prp to idle
+    t =    21.83s     Find the "Resume · Fixture workout" Button
+    t =    21.87s     Check for interrupting elements affecting "Resume · Fixture workout" Button
+    t =    21.89s     Synthesize event
+    t =    22.18s     Wait for com.personal.prp to idle
+    t =    22.53s Waiting 5.0s for "session.next" Button to exist
+    t =    23.57s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    23.57s         Checking existence of `"session.next" Button`
+    t =    23.63s Tap "session.next" Button
+    t =    23.63s     Wait for com.personal.prp to idle
+    t =    23.63s     Find the "session.next" Button
+    t =    23.66s     Check for interrupting elements affecting "session.next" Button
+    t =    23.68s     Synthesize event
+    t =    23.97s     Wait for com.personal.prp to idle
+    t =    23.97s Waiting 5.0s for "session.finish" Button to exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 1` for object "session.finish" Button`
+    t =    25.04s         Checking existence of `"session.finish" Button`
+    t =    25.09s Terminate com.personal.prp:18072
+    t =    26.16s Open com.personal.prp
+    t =    26.16s     Launch com.personal.prp
+2026-11-20 08:21:01.780 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:21:01.780 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    26.38s         Setting up automation session
+    t =    26.89s         Wait for com.personal.prp to idle
+    t =    28.03s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    29.08s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    29.08s         Checking existence of `"pin.input" SecureTextField`
+    t =    29.15s Tap "pin.input" SecureTextField
+    t =    29.15s     Wait for com.personal.prp to idle
+    t =    29.15s     Find the "pin.input" SecureTextField
+    t =    29.16s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    29.17s     Synthesize event
+    t =    29.46s     Wait for com.personal.prp to idle
+    t =    29.79s Type '<redacted>' into "pin.input" SecureTextField
+    t =    29.79s     Wait for com.personal.prp to idle
+    t =    29.79s     Find the "pin.input" SecureTextField
+    t =    29.82s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    29.83s     Synthesize event
+    t =    30.10s     Wait for com.personal.prp to idle
+    t =    30.10s Waiting 5.0s for "Resume · Fixture workout" Button to exist
+    t =    31.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Resume · Fixture workout" Button`
+    t =    31.15s         Checking existence of `"Resume · Fixture workout" Button`
+    t =    31.33s Tap "Resume · Fixture workout" Button
+    t =    31.33s     Wait for com.personal.prp to idle
+    t =    31.33s     Find the "Resume · Fixture workout" Button
+    t =    31.36s     Check for interrupting elements affecting "Resume · Fixture workout" Button
+    t =    31.38s     Synthesize event
+    t =    31.67s     Wait for com.personal.prp to idle
+    t =    32.06s Waiting 5.0s for "session.finish" Button to exist
+    t =    33.14s     Checking `Expect predicate `existsNoRetry == 1` for object "session.finish" Button`
+    t =    33.14s         Checking existence of `"session.finish" Button`
+    t =    33.17s Find the Target Application 'com.personal.prp'
+    t =    33.25s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    33.25s Tap "session.finish" Button
+    t =    33.25s     Wait for com.personal.prp to idle
+    t =    33.25s     Find the "session.finish" Button
+    t =    33.27s     Check for interrupting elements affecting "session.finish" Button
+    t =    33.29s     Synthesize event
+    t =    33.58s     Wait for com.personal.prp to idle
+    t =    33.66s Tap "Save" Button
+    t =    33.66s     Wait for com.personal.prp to idle
+    t =    33.66s     Find the "Save" Button
+    t =    33.70s     Check for interrupting elements affecting "Save" Button
+    t =    33.73s     Synthesize event
+    t =    34.01s     Wait for com.personal.prp to idle
+    t =    34.17s Waiting 5.0s for "✓ Finished" StaticText to exist
+    t =    35.19s     Checking `Expect predicate `existsNoRetry == 1` for object "✓ Finished" StaticText`
+    t =    35.19s         Checking existence of `"✓ Finished" StaticText`
+    t =    35.21s Checking existence of `"training.start" Button`
+    t =    35.22s Checking existence of `"tab.Home" Button`
+    t =    35.24s Find the Target Application 'com.personal.prp'
+    t =    35.30s Added attachment named 'Finished overview'
+    t =    35.30s Tear Down
+Test Case '-[PRPUITests.LaunchTests testTrainingExitResumeBackgroundRelaunchAndFinish]' passed (35.556 seconds).
+Test Case '-[PRPUITests.LaunchTests testV2MultipleSessionsMixedNavigationExitResumeRelaunchAndFinish]' started.
+    t =     0.00s Start Test at 2026-11-20 08:21:11.173
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.02s         Terminate com.personal.prp:18100
+2026-11-20 08:21:12.246 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:21:12.246 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.29s         Setting up automation session
+    t =     1.79s         Wait for com.personal.prp to idle
+    t =     2.93s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.98s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.98s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.04s Tap "pin.input" SecureTextField
+    t =     4.04s     Wait for com.personal.prp to idle
+    t =     4.05s     Find the "pin.input" SecureTextField
+    t =     4.05s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.06s     Synthesize event
+    t =     4.35s     Wait for com.personal.prp to idle
+    t =     4.70s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.70s     Wait for com.personal.prp to idle
+    t =     4.71s     Find the "pin.input" SecureTextField
+    t =     4.73s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.75s     Synthesize event
+    t =     5.01s     Wait for com.personal.prp to idle
+    t =     5.01s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.07s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.07s         Checking existence of `"再次输入" StaticText`
+    t =     6.09s Tap "pin.input" SecureTextField
+    t =     6.09s     Wait for com.personal.prp to idle
+    t =     6.10s     Find the "pin.input" SecureTextField
+    t =     6.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.13s     Synthesize event
+    t =     6.42s     Wait for com.personal.prp to idle
+    t =     6.48s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.48s     Wait for com.personal.prp to idle
+    t =     6.87s     Find the "pin.input" SecureTextField
+    t =     6.90s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.91s     Synthesize event
+    t =     7.18s     Wait for com.personal.prp to idle
+    t =     7.39s Waiting 5.0s for "tab.Train" Button to exist
+    t =     8.42s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =     8.43s         Checking existence of `"tab.Train" Button`
+    t =     8.47s Tap "tab.Train" Button
+    t =     8.47s     Wait for com.personal.prp to idle
+    t =     8.48s     Find the "tab.Train" Button
+    t =     8.49s     Check for interrupting elements affecting "tab.Train" Button
+    t =     8.52s     Synthesize event
+    t =     8.81s     Wait for com.personal.prp to idle
+    t =     8.81s Waiting 5.0s for "v2.day.status" StaticText to exist
+    t =     9.84s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.day.status" StaticText`
+    t =     9.84s         Checking existence of `"v2.day.status" StaticText`
+    t =    10.92s Checking `Expect predicate `label CONTAINS "0/2"` for object "v2.day.status" StaticText`
+    t =    10.92s     Find the "v2.day.status" StaticText
+    t =    10.97s Waiting 5.0s for "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button to exist
+    t =    12.01s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    12.01s         Checking existence of `"v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    12.06s Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    12.08s Tap "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    12.08s     Wait for com.personal.prp to idle
+    t =    12.08s     Find the "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    12.10s     Check for interrupting elements affecting "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    12.12s     Synthesize event
+    t =    12.41s     Wait for com.personal.prp to idle
+    t =    12.82s Waiting 5.0s for "v2.finish" Button to exist
+    t =    13.88s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.finish" Button`
+    t =    13.88s         Checking existence of `"v2.finish" Button`
+    t =    13.93s Checking existence of `"v2.next" Button`
+    t =    13.96s Find the "tab.Home" Button
+    t =    13.99s Checking existence of `"session.pause" Button`
+    t =    14.02s Tap "session.pause" Button
+    t =    14.02s     Wait for com.personal.prp to idle
+    t =    14.02s     Find the "session.pause" Button
+    t =    14.04s     Check for interrupting elements affecting "session.pause" Button
+    t =    14.06s     Synthesize event
+    t =    14.35s     Wait for com.personal.prp to idle
+    t =    14.36s Waiting 5.0s for "Paused" StaticText to exist
+    t =    15.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Paused" StaticText`
+    t =    15.40s         Checking existence of `"Paused" StaticText`
+    t =    15.43s Tap "session.pause" Button
+    t =    15.43s     Wait for com.personal.prp to idle
+    t =    15.44s     Find the "session.pause" Button
+    t =    15.46s     Check for interrupting elements affecting "session.pause" Button
+    t =    15.49s     Synthesize event
+    t =    15.78s     Wait for com.personal.prp to idle
+    t =    15.78s Waiting 5.0s for "● Live" StaticText to exist
+    t =    16.80s     Checking `Expect predicate `existsNoRetry == 1` for object "● Live" StaticText`
+    t =    16.81s         Checking existence of `"● Live" StaticText`
+    t =    16.86s Tap "v2.finish" Button
+    t =    16.86s     Wait for com.personal.prp to idle
+    t =    16.86s     Find the "v2.finish" Button
+    t =    16.89s     Check for interrupting elements affecting "v2.finish" Button
+    t =    16.91s     Synthesize event
+    t =    17.20s     Wait for com.personal.prp to idle
+    t =    17.20s Waiting 5.0s for "Finish run?" StaticText to exist
+    t =    18.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish run?" StaticText`
+    t =    18.26s         Checking existence of `"Finish run?" StaticText`
+    t =    18.32s Tap "Save" Button
+    t =    18.32s     Wait for com.personal.prp to idle
+    t =    18.32s     Find the "Save" Button
+    t =    18.36s     Check for interrupting elements affecting "Save" Button
+    t =    18.39s     Synthesize event
+    t =    18.68s     Wait for com.personal.prp to idle
+    t =    20.10s Checking `Expect predicate `label CONTAINS "1/2"` for object "v2.day.status" StaticText`
+    t =    20.11s     Find the "v2.day.status" StaticText
+    t =    20.15s Checking existence of `"v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    20.17s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    20.17s     Wait for com.personal.prp to idle
+    t =    20.17s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    20.19s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    20.21s     Synthesize event
+    t =    20.50s     Wait for com.personal.prp to idle
+    t =    20.84s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    21.89s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    21.89s         Checking existence of `"v2.step.title" StaticText`
+    t =    22.99s Checking `Expect predicate `label CONTAINS "Flow A (example)"` for object "v2.step.title" StaticText`
+    t =    22.99s     Find the "v2.step.title" StaticText
+    t =    23.04s Checking existence of `"pose.done" Button`
+    t =    23.07s Checking existence of `"v2.finish" Button`
+    t =    23.09s Tap "v2.next" Button
+    t =    23.10s     Wait for com.personal.prp to idle
+    t =    23.10s     Find the "v2.next" Button
+    t =    23.12s     Check for interrupting elements affecting "v2.next" Button
+    t =    23.14s     Synthesize event
+    t =    23.44s     Wait for com.personal.prp to idle
+    t =    24.49s Checking `Expect predicate `label CONTAINS "Flow B (example)"` for object "v2.step.title" StaticText`
+    t =    24.49s     Find the "v2.step.title" StaticText
+    t =    24.54s Tap "v2.next" Button
+    t =    24.54s     Wait for com.personal.prp to idle
+    t =    24.54s     Find the "v2.next" Button
+    t =    24.57s     Check for interrupting elements affecting "v2.next" Button
+    t =    24.60s     Synthesize event
+    t =    24.89s     Wait for com.personal.prp to idle
+    t =    25.94s Checking `Expect predicate `label CONTAINS "TEST · Squat"` for object "v2.step.title" StaticText`
+    t =    25.94s     Find the "v2.step.title" StaticText
+    t =    26.00s Checking existence of `StaticText (First Match)`
+    t =    26.03s Checking existence of `"session.pause" Button`
+    t =    26.06s Pressing Home button
+    t =    26.53s Open com.personal.prp
+    t =    26.53s     Activate com.personal.prp
+    t =    27.07s         Wait for com.personal.prp to idle
+    t =    27.10s Waiting 5.0s for "v2.next" Button to exist
+    t =    28.15s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.next" Button`
+    t =    28.15s         Checking existence of `"v2.next" Button`
+    t =    28.18s Tap "‹ Exit" Button
+    t =    28.18s     Wait for com.personal.prp to idle
+    t =    28.18s     Find the "‹ Exit" Button
+    t =    28.21s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    28.23s     Synthesize event
+    t =    28.52s     Wait for com.personal.prp to idle
+    t =    28.53s Tap "Save & exit" Button
+    t =    28.53s     Wait for com.personal.prp to idle
+    t =    28.53s     Find the "Save & exit" Button
+    t =    28.58s     Check for interrupting elements affecting "Save & exit" Button
+    t =    28.61s     Synthesize event
+    t =    28.90s     Wait for com.personal.prp to idle
+    t =    29.25s Waiting 5.0s for "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button to exist
+    t =    30.29s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    30.29s         Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    30.34s Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    31.42s Checking `Expect predicate `label CONTAINS "1/2"` for object "v2.day.status" StaticText`
+    t =    31.42s     Find the "v2.day.status" StaticText
+    t =    31.47s Terminate com.personal.prp:18122
+    t =    32.53s Open com.personal.prp
+    t =    32.53s     Launch com.personal.prp
+2026-11-20 08:21:43.713 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:21:43.713 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    32.75s         Setting up automation session
+    t =    33.26s         Wait for com.personal.prp to idle
+    t =    34.41s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    35.45s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    35.45s         Checking existence of `"pin.input" SecureTextField`
+    t =    35.49s Tap "pin.input" SecureTextField
+    t =    35.49s     Wait for com.personal.prp to idle
+    t =    35.49s     Find the "pin.input" SecureTextField
+    t =    35.50s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    35.51s     Synthesize event
+    t =    35.80s     Wait for com.personal.prp to idle
+    t =    36.13s Type '<redacted>' into "pin.input" SecureTextField
+    t =    36.13s     Wait for com.personal.prp to idle
+    t =    36.14s     Find the "pin.input" SecureTextField
+    t =    36.16s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    36.18s     Synthesize event
+    t =    36.44s     Wait for com.personal.prp to idle
+    t =    36.44s Waiting 5.0s for "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button to exist
+    t =    37.47s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    37.47s         Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    37.51s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    37.52s     Wait for com.personal.prp to idle
+    t =    37.52s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    37.54s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    37.56s     Synthesize event
+    t =    37.85s     Wait for com.personal.prp to idle
+    t =    38.25s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    39.30s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    39.30s         Checking existence of `"v2.step.title" StaticText`
+    t =    40.40s Checking `Expect predicate `label CONTAINS "TEST · Squat"` for object "v2.step.title" StaticText`
+    t =    40.40s     Find the "v2.step.title" StaticText
+    t =    40.46s Tap "v2.next" Button
+    t =    40.46s     Wait for com.personal.prp to idle
+    t =    40.46s     Find the "v2.next" Button
+    t =    40.49s     Check for interrupting elements affecting "v2.next" Button
+    t =    40.52s     Synthesize event
+    t =    40.81s     Wait for com.personal.prp to idle
+    t =    40.81s Waiting 5.0s for "4 / 10" StaticText to exist
+    t =    41.85s     Checking `Expect predicate `existsNoRetry == 1` for object "4 / 10" StaticText`
+    t =    41.85s         Checking existence of `"4 / 10" StaticText`
+    t =    41.91s Tap "v2.next" Button
+    t =    41.91s     Wait for com.personal.prp to idle
+    t =    41.91s     Find the "v2.next" Button
+    t =    41.94s     Check for interrupting elements affecting "v2.next" Button
+    t =    41.96s     Synthesize event
+    t =    42.26s     Wait for com.personal.prp to idle
+    t =    42.26s Waiting 5.0s for "5 / 10" StaticText to exist
+    t =    43.29s     Checking `Expect predicate `existsNoRetry == 1` for object "5 / 10" StaticText`
+    t =    43.29s         Checking existence of `"5 / 10" StaticText`
+    t =    43.34s Tap "v2.next" Button
+    t =    43.34s     Wait for com.personal.prp to idle
+    t =    43.35s     Find the "v2.next" Button
+    t =    43.38s     Check for interrupting elements affecting "v2.next" Button
+    t =    43.40s     Synthesize event
+    t =    43.69s     Wait for com.personal.prp to idle
+    t =    43.69s Waiting 5.0s for "6 / 10" StaticText to exist
+    t =    44.71s     Checking `Expect predicate `existsNoRetry == 1` for object "6 / 10" StaticText`
+    t =    44.71s         Checking existence of `"6 / 10" StaticText`
+    t =    44.77s Tap "v2.next" Button
+    t =    44.77s     Wait for com.personal.prp to idle
+    t =    44.77s     Find the "v2.next" Button
+    t =    44.80s     Check for interrupting elements affecting "v2.next" Button
+    t =    44.83s     Synthesize event
+    t =    45.12s     Wait for com.personal.prp to idle
+    t =    45.12s Waiting 5.0s for "7 / 10" StaticText to exist
+    t =    46.16s     Checking `Expect predicate `existsNoRetry == 1` for object "7 / 10" StaticText`
+    t =    46.16s         Checking existence of `"7 / 10" StaticText`
+    t =    46.22s Tap "v2.next" Button
+    t =    46.22s     Wait for com.personal.prp to idle
+    t =    46.22s     Find the "v2.next" Button
+    t =    46.26s     Check for interrupting elements affecting "v2.next" Button
+    t =    46.28s     Synthesize event
+    t =    46.57s     Wait for com.personal.prp to idle
+    t =    46.58s Waiting 5.0s for "8 / 10" StaticText to exist
+    t =    47.61s     Checking `Expect predicate `existsNoRetry == 1` for object "8 / 10" StaticText`
+    t =    47.61s         Checking existence of `"8 / 10" StaticText`
+    t =    47.67s Tap "v2.next" Button
+    t =    47.67s     Wait for com.personal.prp to idle
+    t =    47.68s     Find the "v2.next" Button
+    t =    47.71s     Check for interrupting elements affecting "v2.next" Button
+    t =    47.73s     Synthesize event
+    t =    48.02s     Wait for com.personal.prp to idle
+    t =    48.02s Waiting 5.0s for "9 / 10" StaticText to exist
+    t =    49.05s     Checking `Expect predicate `existsNoRetry == 1` for object "9 / 10" StaticText`
+    t =    49.05s         Checking existence of `"9 / 10" StaticText`
+    t =    49.11s Tap "v2.next" Button
+    t =    49.11s     Wait for com.personal.prp to idle
+    t =    49.11s     Find the "v2.next" Button
+    t =    49.14s     Check for interrupting elements affecting "v2.next" Button
+    t =    49.16s     Synthesize event
+    t =    49.45s     Wait for com.personal.prp to idle
+    t =    49.46s Waiting 5.0s for "10 / 10" StaticText to exist
+    t =    50.50s     Checking `Expect predicate `existsNoRetry == 1` for object "10 / 10" StaticText`
+    t =    50.51s         Checking existence of `"10 / 10" StaticText`
+    t =    50.56s Checking existence of `"v2.finish" Button`
+    t =    50.59s Checking existence of `"v2.next" Button`
+    t =    51.66s Checking `Expect predicate `label CONTAINS "TEST · Meditation"` for object "v2.step.title" StaticText`
+    t =    51.66s     Find the "v2.step.title" StaticText
+    t =    51.71s Find the Target Application 'com.personal.prp'
+    t =    51.79s Added attachment named 'V2 final item'
+    t =    51.79s Tap "v2.finish" Button
+    t =    51.79s     Wait for com.personal.prp to idle
+    t =    51.79s     Find the "v2.finish" Button
+    t =    51.82s     Check for interrupting elements affecting "v2.finish" Button
+    t =    51.84s     Synthesize event
+    t =    52.13s     Wait for com.personal.prp to idle
+    t =    52.13s Waiting 5.0s for "Finish run?" StaticText to exist
+    t =    53.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish run?" StaticText`
+    t =    53.21s         Checking existence of `"Finish run?" StaticText`
+    t =    53.27s Find the Target Application 'com.personal.prp'
+    t =    53.37s Added attachment named 'V2 finish dialog'
+    t =    53.37s Tap "Save" Button
+    t =    53.37s     Wait for com.personal.prp to idle
+    t =    53.37s     Find the "Save" Button
+    t =    53.41s     Check for interrupting elements affecting "Save" Button
+    t =    53.44s     Synthesize event
+    t =    53.73s     Wait for com.personal.prp to idle
+    t =    55.10s Checking `Expect predicate `label CONTAINS "All sessions finished · 2/2"` for object "v2.day.status" StaticText`
+    t =    55.10s     Find the "v2.day.status" StaticText
+    t =    55.14s Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    55.17s Find the Target Application 'com.personal.prp'
+    t =    55.24s Added attachment named 'V2 all finished'
+    t =    55.24s Tap "tab.Home" Button
+    t =    55.24s     Wait for com.personal.prp to idle
+    t =    55.24s     Find the "tab.Home" Button
+    t =    55.26s     Check for interrupting elements affecting "tab.Home" Button
+    t =    55.27s     Synthesize event
+    t =    55.56s     Wait for com.personal.prp to idle
+    t =    55.57s Waiting 5.0s for "health.today" StaticText to exist
+    t =    56.61s     Checking `Expect predicate `existsNoRetry == 1` for object "health.today" StaticText`
+    t =    56.61s         Checking existence of `"health.today" StaticText`
+    t =    57.71s Checking `Expect predicate `label CONTAINS "2/2"` for object "health.today" StaticText`
+    t =    57.71s     Find the "health.today" StaticText
+    t =    57.75s Tear Down
+Test Case '-[PRPUITests.LaunchTests testV2MultipleSessionsMixedNavigationExitResumeRelaunchAndFinish]' passed (58.029 seconds).
+Test Case '-[PRPUITests.LaunchTests testWeightEntryRelaunchAndUnitChange]' started.
+    t =     0.00s Start Test at 2026-11-20 08:22:09.203
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:18165
+2026-11-20 08:22:10.292 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:22:10.292 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.29s         Setting up automation session
+    t =     1.78s         Wait for com.personal.prp to idle
+    t =     2.92s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.96s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.96s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.03s Tap "pin.input" SecureTextField
+    t =     4.03s     Wait for com.personal.prp to idle
+    t =     4.03s     Find the "pin.input" SecureTextField
+    t =     4.03s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.04s     Synthesize event
+    t =     4.34s     Wait for com.personal.prp to idle
+    t =     4.67s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.67s     Wait for com.personal.prp to idle
+    t =     4.68s     Find the "pin.input" SecureTextField
+    t =     4.70s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.72s     Synthesize event
+    t =     4.98s     Wait for com.personal.prp to idle
+    t =     4.99s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.05s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.06s         Checking existence of `"再次输入" StaticText`
+    t =     6.08s Tap "pin.input" SecureTextField
+    t =     6.08s     Wait for com.personal.prp to idle
+    t =     6.08s     Find the "pin.input" SecureTextField
+    t =     6.10s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.11s     Synthesize event
+    t =     6.40s     Wait for com.personal.prp to idle
+    t =     6.41s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.41s     Wait for com.personal.prp to idle
+    t =     6.46s     Find the "pin.input" SecureTextField
+    t =     6.48s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.49s     Synthesize event
+    t =     6.76s     Wait for com.personal.prp to idle
+    t =     6.97s Waiting 5.0s for "tab.Body" Button to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Body" Button`
+    t =     8.02s         Checking existence of `"tab.Body" Button`
+    t =     8.06s Tap "tab.Body" Button
+    t =     8.06s     Wait for com.personal.prp to idle
+    t =     8.06s     Find the "tab.Body" Button
+    t =     8.08s     Check for interrupting elements affecting "tab.Body" Button
+    t =     8.09s     Synthesize event
+    t =     8.38s     Wait for com.personal.prp to idle
+    t =     8.38s Tap "body.add" Button
+    t =     8.38s     Wait for com.personal.prp to idle
+    t =     8.39s     Find the "body.add" Button
+    t =     8.40s     Check for interrupting elements affecting "body.add" Button
+    t =     8.41s     Synthesize event
+    t =     8.70s     Wait for com.personal.prp to idle
+    t =     8.70s Waiting 5.0s for "body.weight" TextField to exist
+    t =     9.76s     Checking `Expect predicate `existsNoRetry == 1` for object "body.weight" TextField`
+    t =     9.76s         Checking existence of `"body.weight" TextField`
+    t =     9.79s Tap "body.weight" TextField
+    t =     9.79s     Wait for com.personal.prp to idle
+    t =     9.79s     Find the "body.weight" TextField
+    t =     9.81s     Check for interrupting elements affecting "body.weight" TextField
+    t =     9.82s     Synthesize event
+    t =    10.11s     Wait for com.personal.prp to idle
+    t =    10.39s Type '72.5' into "body.weight" TextField
+    t =    10.39s     Wait for com.personal.prp to idle
+    t =    10.39s     Find the "body.weight" TextField
+    t =    10.42s     Check for interrupting elements affecting "body.weight" TextField
+    t =    10.44s     Synthesize event
+    t =    10.71s     Wait for com.personal.prp to idle
+    t =    10.71s Tap "body.save" Button
+    t =    10.71s     Wait for com.personal.prp to idle
+    t =    10.72s     Find the "body.save" Button
+    t =    10.73s     Check for interrupting elements affecting "body.save" Button
+    t =    10.75s     Synthesize event
+    t =    11.04s     Wait for com.personal.prp to idle
+    t =    11.04s Waiting 5.0s for "72.5 kg" StaticText to exist
+    t =    12.09s     Checking `Expect predicate `existsNoRetry == 1` for object "72.5 kg" StaticText`
+    t =    12.09s         Checking existence of `"72.5 kg" StaticText`
+    t =    12.13s Terminate com.personal.prp:18196
+    t =    13.18s Open com.personal.prp
+    t =    13.19s     Launch com.personal.prp
+2026-11-20 08:22:22.391 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 08:22:22.391 xcodebuild[17631:467826] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.39s         Setting up automation session
+    t =    13.91s         Wait for com.personal.prp to idle
+    t =    15.06s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    16.10s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    16.10s         Checking existence of `"pin.input" SecureTextField`
+    t =    16.17s Tap "pin.input" SecureTextField
+    t =    16.17s     Wait for com.personal.prp to idle
+    t =    16.17s     Find the "pin.input" SecureTextField
+    t =    16.18s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    16.18s     Synthesize event
+    t =    16.47s     Wait for com.personal.prp to idle
+    t =    16.83s Type '<redacted>' into "pin.input" SecureTextField
+    t =    16.83s     Wait for com.personal.prp to idle
+    t =    16.83s     Find the "pin.input" SecureTextField
+    t =    16.86s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    16.87s     Synthesize event
+    t =    17.14s     Wait for com.personal.prp to idle
+    t =    17.14s Waiting 5.0s for "72.5 kg" StaticText to exist
+    t =    18.18s     Checking `Expect predicate `existsNoRetry == 1` for object "72.5 kg" StaticText`
+    t =    18.18s         Checking existence of `"72.5 kg" StaticText`
+    t =    18.21s Tap "kg ⇄" Button
+    t =    18.21s     Wait for com.personal.prp to idle
+    t =    18.21s     Find the "kg ⇄" Button
+    t =    18.23s     Check for interrupting elements affecting "kg ⇄" Button
+    t =    18.24s     Synthesize event
+    t =    18.53s     Wait for com.personal.prp to idle
+    t =    18.53s Waiting 5.0s for "159.84 lb" StaticText to exist
+    t =    19.56s     Checking `Expect predicate `existsNoRetry == 1` for object "159.84 lb" StaticText`
+    t =    19.56s         Checking existence of `"159.84 lb" StaticText`
+    t =    19.60s Find the Target Application 'com.personal.prp'
+    t =    19.67s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    19.67s Tear Down
+Test Case '-[PRPUITests.LaunchTests testWeightEntryRelaunchAndUnitChange]' passed (19.912 seconds).
+Test Suite 'LaunchTests' passed at 2026-11-20 08:22:29.116.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 250.137 (250.145) seconds
+Test Suite 'PRPUITests.xctest' passed at 2026-11-20 08:22:29.117.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 250.137 (250.146) seconds
+Test Suite 'All tests' passed at 2026-11-20 08:22:29.117.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 250.137 (250.146) seconds
+2026-11-20 08:22:38.376 xcodebuild[17631:467826] [MT] IDETestOperationsObserverDebug: 278.038 elapsed -- Testing started completed.
+2026-11-20 08:22:38.376 xcodebuild[17631:467826] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-20 08:22:38.376 xcodebuild[17631:467826] [MT] IDETestOperationsObserverDebug: 278.038 sec, +278.038 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/tot/Documents/Dev/PRP/.build-contract/Logs/Test/Test-PRP-2026.11.20_08-17-56-+0800.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

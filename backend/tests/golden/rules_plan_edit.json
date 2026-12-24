@@ -1,0 +1,5663 @@
+[
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "t1"
+          },
+          {
+            "id" : "t2",
+            "supersetId" : "ss_fly_scap"
+          }
+        ],
+        "plannedMin" : " 45 ",
+        "plannedStart" : "7:05",
+        "title" : "  推 ",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedMin" : 45,
+                "plannedStart" : "07:05",
+                "status" : "planned",
+                "title" : "推",
+                "type" : "weight"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "new_workout0_2",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "ex_bench_3x5",
+                "id" : "new_workout0_2",
+                "order" : 0,
+                "sessionId" : "new_session_1",
+                "status" : "planned"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "new_workout1_3",
+              "kind" : "workouts",
+              "payload" : {
+                "id" : "new_workout1_3",
+                "order" : 1,
+                "sessionId" : "new_session_1",
+                "status" : "planned",
+                "supersetExerciseId" : "ss_fly_scap"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-30",
+        "items" : [
+          {
+            "exerciseId" : "ex_squat_3x5",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "16：30",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-30",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-30",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 0,
+                "plannedStart" : "16:30",
+                "status" : "planned",
+                "type" : "weight"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "new_workout0_2",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "ex_squat_3x5",
+                "id" : "new_workout0_2",
+                "order" : 0,
+                "sessionId" : "new_session_1",
+                "status" : "planned"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-23",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "只能安排今天及以后的训练"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-02-30",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "请选择日期"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "请选择日期"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "标题最多 40 字"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "status" : "planned",
+                "title" : "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
+                "type" : "weight"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "25:00",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "开始时间格式：HH:MM"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "7:5",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "开始时间格式：HH:MM"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "7",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "开始时间格式：HH:MM"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "07:60",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "开始时间格式：HH:MM"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "abc",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "开始时间格式：HH:MM"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : " 23:59 ",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedStart" : "23:59",
+                "status" : "planned",
+                "type" : "weight"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "0",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "计划时长需为 1–600 分钟"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "601",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "计划时长需为 1–600 分钟"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "abc",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "计划时长需为 1–600 分钟"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "1.5",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "计划时长需为 1–600 分钟"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "600",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedMin" : 600,
+                "status" : "planned",
+                "type" : "weight"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "+5",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedMin" : 5,
+                "status" : "planned",
+                "type" : "weight"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "20",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "30",
+        "videoTitle" : " Flow ",
+        "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedMin" : 30,
+                "status" : "planned",
+                "type" : "yoga",
+                "video" : {
+                  "durationMin" : 30,
+                  "title" : "Flow",
+                  "url" : "https:\/\/youtu.be\/abcdefghijk"
+                }
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "20",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "plannedMin" : 20,
+                "status" : "planned",
+                "type" : "yoga"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "30",
+        "videoTitle" : "F",
+        "videoURL" : "https:\/\/example.com\/x"
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "请填写 YouTube 链接（youtube.com \/ youtu.be）"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "30",
+        "videoTitle" : "",
+        "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "请填写视频标题（最多 100 字）"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "0",
+        "videoTitle" : "F",
+        "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "视频时长需为 1–600 分钟"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "",
+        "videoTitle" : "F",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "请填写 YouTube 链接（youtube.com \/ youtu.be）"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "yoga",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "瑜伽只放一个视频，不放动作"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "rx_z2_30",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "new_session_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "new_session_1",
+                "order" : 2,
+                "status" : "planned",
+                "type" : "run"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "new_workout0_2",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "rx_z2_30",
+                "id" : "new_workout0_2",
+                "order" : 0,
+                "sessionId" : "new_session_1",
+                "status" : "planned"
+              }
+            }
+          ]
+        },
+        "sessionId" : "new_session_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "rx_z2_30",
+            "id" : "t1"
+          },
+          {
+            "exerciseId" : "rx_long_50",
+            "id" : "t2"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "跑步训练只能放一个跑步计划"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "id" : "t1",
+            "supersetId" : "ss_fly_scap"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "跑步训练只能放一个跑步计划"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "动作要和训练类型一致：Barbell Bench Press"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "nope",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "找不到动作：nope"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "exerciseId" : "rx_z2_30",
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "动作要和训练类型一致：Zone 2 Easy Run"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "id" : "t1",
+            "supersetId" : "nope"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "找不到动作"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "items" : [
+          {
+            "id" : "t1"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "找不到动作"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-25",
+        "id" : "s_1125_1",
+        "items" : [
+          {
+            "id" : "s_1125_1_w2",
+            "supersetId" : "ss_fly_scap"
+          },
+          {
+            "exerciseId" : "ex_squat_3x5",
+            "id" : "t9"
+          },
+          {
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "s_1125_1_w0"
+          }
+        ],
+        "plannedMin" : "50",
+        "plannedStart" : "",
+        "title" : "Chest",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+            {
+              "id" : "s_1125_1_w1",
+              "kind" : "workouts"
+            }
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-25",
+              "id" : "s_1125_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-25",
+                "editedManually" : true,
+                "id" : "s_1125_1",
+                "order" : 1,
+                "plannedMin" : 50,
+                "status" : "planned",
+                "title" : "Chest",
+                "type" : "weight"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "s_1125_1_w2",
+              "kind" : "workouts",
+              "payload" : {
+                "id" : "s_1125_1_w2",
+                "order" : 0,
+                "sessionId" : "s_1125_1",
+                "status" : "planned",
+                "supersetExerciseId" : "ss_fly_scap"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "new_workout0_1",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "ex_squat_3x5",
+                "id" : "new_workout0_1",
+                "order" : 1,
+                "sessionId" : "s_1125_1",
+                "status" : "planned"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "s_1125_1_w0",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "ex_bench_3x5",
+                "id" : "s_1125_1_w0",
+                "order" : 2,
+                "sessionId" : "s_1125_1",
+                "status" : "planned"
+              }
+            }
+          ]
+        },
+        "sessionId" : "s_1125_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-26",
+        "id" : "s_1125_1",
+        "items" : [
+          {
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "s_1125_1_w0"
+          }
+        ],
+        "plannedMin" : "60",
+        "plannedStart" : "",
+        "title" : "Chest",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+            {
+              "id" : "s_1125_1_w1",
+              "kind" : "workouts"
+            },
+            {
+              "id" : "s_1125_1_w2",
+              "kind" : "workouts"
+            }
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-26",
+              "id" : "s_1125_1",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-26",
+                "editedManually" : true,
+                "id" : "s_1125_1",
+                "order" : 2,
+                "plannedMin" : 60,
+                "status" : "planned",
+                "title" : "Chest",
+                "type" : "weight"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "s_1125_1_w0",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "ex_bench_3x5",
+                "id" : "s_1125_1_w0",
+                "order" : 0,
+                "sessionId" : "s_1125_1",
+                "status" : "planned"
+              }
+            }
+          ]
+        },
+        "sessionId" : "s_1125_1"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-23",
+        "id" : "s_1123_0",
+        "items" : [
+          {
+            "exerciseId" : "rx_z2_30",
+            "id" : "s_1123_0_w0"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "ok" : {
+        "ops" : {
+          "clear" : [
+
+          ],
+          "delete" : [
+
+          ],
+          "upsert" : [
+            {
+              "date" : "2026-11-23",
+              "id" : "s_1123_0",
+              "kind" : "sessions",
+              "payload" : {
+                "date" : "2026-11-23",
+                "editedManually" : true,
+                "id" : "s_1123_0",
+                "order" : 0,
+                "status" : "planned",
+                "type" : "run"
+              }
+            },
+            {
+              "date" : null,
+              "id" : "s_1123_0_w0",
+              "kind" : "workouts",
+              "payload" : {
+                "exerciseId" : "rx_z2_30",
+                "id" : "s_1123_0_w0",
+                "order" : 0,
+                "sessionId" : "s_1123_0",
+                "status" : "planned"
+              }
+            }
+          ]
+        },
+        "sessionId" : "s_1123_0"
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-11-22",
+        "id" : "s_1123_0",
+        "items" : [
+          {
+            "exerciseId" : "rx_z2_30",
+            "id" : "s_1123_0_w0"
+          }
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "run",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "只能安排今天及以后的训练"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-12-02",
+        "id" : "s_g_w",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "date" : "2026-12-02",
+        "id" : "nope",
+        "items" : [
+
+        ],
+        "plannedMin" : "",
+        "plannedStart" : "",
+        "title" : "",
+        "type" : "weight",
+        "videoMinutes" : "",
+        "videoTitle" : "",
+        "videoURL" : ""
+      },
+      "today" : "2026-11-24"
+    },
+    "call" : "save",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "s_1125_1"
+    },
+    "call" : "delete",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+          {
+            "id" : "s_1125_1_w0",
+            "kind" : "workouts"
+          },
+          {
+            "id" : "s_1125_1_w1",
+            "kind" : "workouts"
+          },
+          {
+            "id" : "s_1125_1_w2",
+            "kind" : "workouts"
+          },
+          {
+            "id" : "s_1125_1",
+            "kind" : "sessions"
+          }
+        ],
+        "upsert" : [
+
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "s_g_w"
+    },
+    "call" : "delete",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "nope"
+    },
+    "call" : "delete",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "s_1125_1"
+    },
+    "call" : "draft",
+    "result" : {
+      "date" : "2026-11-25",
+      "id" : "s_1125_1",
+      "items" : [
+        {
+          "exerciseId" : "ex_bench_3x5",
+          "id" : "s_1125_1_w0",
+          "supersetId" : null
+        },
+        {
+          "exerciseId" : "ex_incline_3x8",
+          "id" : "s_1125_1_w1",
+          "supersetId" : null
+        },
+        {
+          "exerciseId" : null,
+          "id" : "s_1125_1_w2",
+          "supersetId" : "ss_fly_scap"
+        }
+      ],
+      "plannedMin" : "60",
+      "plannedStart" : "16:30",
+      "title" : "Chest",
+      "type" : "weight",
+      "videoMinutes" : "",
+      "videoTitle" : "",
+      "videoURL" : ""
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "s_g_yoga"
+    },
+    "call" : "draft",
+    "result" : {
+      "date" : "2026-12-01",
+      "id" : "s_g_yoga",
+      "items" : [
+
+      ],
+      "plannedMin" : "30",
+      "plannedStart" : "07:00",
+      "title" : "Flow",
+      "type" : "yoga",
+      "videoMinutes" : "32",
+      "videoTitle" : "Flow",
+      "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "s_1123_0"
+    },
+    "call" : "draft",
+    "result" : {
+      "date" : "2026-11-23",
+      "id" : "s_1123_0",
+      "items" : [
+        {
+          "exerciseId" : "rx_z2_30",
+          "id" : "s_1123_0_w0",
+          "supersetId" : null
+        }
+      ],
+      "plannedMin" : "30",
+      "plannedStart" : "07:20",
+      "title" : "Zone 2 Easy Run",
+      "type" : "run",
+      "videoMinutes" : "",
+      "videoTitle" : "",
+      "videoURL" : ""
+    }
+  },
+  {
+    "args" : {
+      "sessionId" : "nope"
+    },
+    "call" : "draft",
+    "result" : null
+  },
+  {
+    "args" : {
+      "sessionId" : "s_1125_1"
+    },
+    "call" : "canEdit",
+    "result" : true
+  },
+  {
+    "args" : {
+      "active" : "s_1125_1",
+      "sessionId" : "s_1125_1"
+    },
+    "call" : "canEdit",
+    "result" : false
+  },
+  {
+    "args" : {
+      "sessionId" : "s_g_w"
+    },
+    "call" : "canEdit",
+    "result" : false
+  },
+  {
+    "args" : {
+      "text" : "16:30"
+    },
+    "call" : "time",
+    "result" : "16:30"
+  },
+  {
+    "args" : {
+      "text" : "7:05"
+    },
+    "call" : "time",
+    "result" : "07:05"
+  },
+  {
+    "args" : {
+      "text" : "7：05"
+    },
+    "call" : "time",
+    "result" : "07:05"
+  },
+  {
+    "args" : {
+      "text" : "24:00"
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "7:5"
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "a:bc"
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : ""
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "1:2:3"
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "-1:00"
+    },
+    "call" : "time",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "+7:05"
+    },
+    "call" : "time",
+    "result" : "07:05"
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+        {
+          "id" : "cat_bench",
+          "name" : "Barbell Bench Press",
+          "variants" : [
+            {
+              "detail" : "3 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_bench_3x5",
+              "name" : "3×5 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_bss",
+          "name" : "Bulgarian Split Squat",
+          "variants" : [
+            {
+              "detail" : "2 × 8\/侧 · 重量待定 · RIR 3 · 休息 1:30",
+              "id" : "ex_bss_2x8s",
+              "name" : "2×8\/侧 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_csrow",
+          "name" : "Chest-Supported Row",
+          "variants" : [
+            {
+              "detail" : "3 × 8 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_csrow_3x8",
+              "name" : "3×8 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_ezcurl",
+          "name" : "EZ-Bar Curl",
+          "variants" : [
+            {
+              "detail" : "3 × 8–12 · 重量待定 · RIR 2",
+              "id" : "ex_ezcurl_3x8",
+              "name" : "3×8–12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_facepull",
+          "name" : "Face Pull",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_facepull_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_fly",
+          "name" : "Cable Chest Fly",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_fly_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_g_url",
+          "name" : "链接",
+          "variants" : [
+            {
+              "detail" : "2 段 · 25–28 min",
+              "id" : "ex_g_run",
+              "name" : "跑"
+            },
+            {
+              "detail" : "3 × 8–10 · 137.79 lb · PR test · RIR 1–2 · 休息 2:00",
+              "id" : "ex_g_sr",
+              "name" : "深蹲"
+            },
+            {
+              "detail" : "2 × 45s \/ 30.5s\/侧 · 休息 1:00",
+              "id" : "ex_g_timed",
+              "name" : "平板"
+            }
+          ]
+        },
+        {
+          "id" : "cat_incline",
+          "name" : "Incline Dumbbell Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_incline_3x8",
+              "name" : "3×8 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_landmine",
+          "name" : "Half-Kneeling Landmine Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8\/侧 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_landmine_3x8s",
+              "name" : "3×8\/侧 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_lateral",
+          "name" : "Dumbbell Lateral Raise",
+          "variants" : [
+            {
+              "detail" : "3 × 12–15 · 重量待定 · RIR 2",
+              "id" : "ex_lateral_3x12",
+              "name" : "3×12–15 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_ohp",
+          "name" : "Standing Overhead Press",
+          "variants" : [
+            {
+              "detail" : "4 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_ohp_4x5",
+              "name" : "4×5 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_pulldown",
+          "name" : "Lat Pulldown",
+          "variants" : [
+            {
+              "detail" : "3 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_pulldown_3x5",
+              "name" : "3×5 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_pushdown",
+          "name" : "Rope Triceps Pushdown",
+          "variants" : [
+            {
+              "detail" : "3 × 8–12 · 重量待定 · RIR 2",
+              "id" : "ex_pushdown_3x8",
+              "name" : "3×8–12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_rdl",
+          "name" : "Romanian Deadlift",
+          "variants" : [
+            {
+              "detail" : "3 × 8 · 重量待定 · RIR 2–3 · 休息 2:00",
+              "id" : "ex_rdl_3x8",
+              "name" : "3×8 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_reardelt",
+          "name" : "Rear Delt Fly",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_reardelt_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_revpec",
+          "name" : "Reverse Pec Deck",
+          "variants" : [
+            {
+              "detail" : "3 × 12–15 · 重量待定 · RIR 2",
+              "id" : "ex_revpec_3x12",
+              "name" : "3×12–15 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_scappush",
+          "name" : "Scapular Push-Up",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · Bodyweight",
+              "id" : "ex_scappush_2x12",
+              "name" : "2×12"
+            }
+          ]
+        },
+        {
+          "id" : "cat_squat",
+          "name" : "Barbell Back Squat",
+          "variants" : [
+            {
+              "detail" : "3 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_squat_3x5",
+              "name" : "3×5 @ RIR 3"
+            }
+          ]
+        }
+      ],
+      "supersets" : [
+        {
+          "detail" : "3 轮 · EZ-Bar Curl + Rope Triceps Pushdown",
+          "id" : "ss_curl_pushdown",
+          "name" : "EZ-Bar Curl + Rope Pushdown"
+        },
+        {
+          "detail" : "2 轮 · Face Pull + Rear Delt Fly",
+          "id" : "ss_facepull_reardelt",
+          "name" : "Face Pull + Rear Delt Fly"
+        },
+        {
+          "detail" : "2 轮 · Cable Chest Fly + Scapular Push-Up",
+          "id" : "ss_fly_scap",
+          "name" : "Cable Chest Fly + Scapular Push-Up"
+        },
+        {
+          "detail" : "3 轮 · Dumbbell Lateral Raise + Reverse Pec Deck",
+          "id" : "ss_lateral_revpec",
+          "name" : "Lateral Raise + Reverse Pec Deck"
+        }
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "  PRESS ",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+        {
+          "id" : "cat_bench",
+          "name" : "Barbell Bench Press",
+          "variants" : [
+            {
+              "detail" : "3 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_bench_3x5",
+              "name" : "3×5 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_incline",
+          "name" : "Incline Dumbbell Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_incline_3x8",
+              "name" : "3×8 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_landmine",
+          "name" : "Half-Kneeling Landmine Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8\/侧 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_landmine_3x8s",
+              "name" : "3×8\/侧 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_ohp",
+          "name" : "Standing Overhead Press",
+          "variants" : [
+            {
+              "detail" : "4 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_ohp_4x5",
+              "name" : "4×5 @ RIR 3"
+            }
+          ]
+        }
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "fly",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+        {
+          "id" : "cat_fly",
+          "name" : "Cable Chest Fly",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_fly_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_reardelt",
+          "name" : "Rear Delt Fly",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_reardelt_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        }
+      ],
+      "supersets" : [
+        {
+          "detail" : "2 轮 · Face Pull + Rear Delt Fly",
+          "id" : "ss_facepull_reardelt",
+          "name" : "Face Pull + Rear Delt Fly"
+        },
+        {
+          "detail" : "2 轮 · Cable Chest Fly + Scapular Push-Up",
+          "id" : "ss_fly_scap",
+          "name" : "Cable Chest Fly + Scapular Push-Up"
+        }
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "胸",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+        {
+          "id" : "cat_bench",
+          "name" : "Barbell Bench Press",
+          "variants" : [
+            {
+              "detail" : "3 × 5 · 重量待定 · RIR 3 · 休息 3:00",
+              "id" : "ex_bench_3x5",
+              "name" : "3×5 @ RIR 3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_fly",
+          "name" : "Cable Chest Fly",
+          "variants" : [
+            {
+              "detail" : "2 × 12 · 重量待定 · RIR 2",
+              "id" : "ex_fly_2x12",
+              "name" : "2×12 @ RIR 2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_incline",
+          "name" : "Incline Dumbbell Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_incline_3x8",
+              "name" : "3×8 @ RIR 2–3"
+            }
+          ]
+        },
+        {
+          "id" : "cat_landmine",
+          "name" : "Half-Kneeling Landmine Press",
+          "variants" : [
+            {
+              "detail" : "3 × 8\/侧 · 重量待定 · RIR 2–3 · 休息 1:30",
+              "id" : "ex_landmine_3x8s",
+              "name" : "3×8\/侧 @ RIR 2–3"
+            }
+          ]
+        }
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "",
+      "type" : "run"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+        {
+          "id" : "cat_easy",
+          "name" : "Zone 2 Easy Run",
+          "variants" : [
+            {
+              "detail" : "3 段 · 30 min",
+              "id" : "rx_z2_30",
+              "name" : "30 min · Z2"
+            }
+          ]
+        },
+        {
+          "id" : "cat_interval",
+          "name" : "Interval Run",
+          "variants" : [
+            {
+              "detail" : "9 段 · 40 min",
+              "id" : "rx_int_4x3",
+              "name" : "4 × 3 min · RPE 7–8"
+            }
+          ]
+        },
+        {
+          "id" : "cat_long",
+          "name" : "Long Easy Run",
+          "variants" : [
+            {
+              "detail" : "3 段 · 50–60 min",
+              "id" : "rx_long_50",
+              "name" : "50–60 min · Long"
+            }
+          ]
+        }
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "",
+      "type" : "yoga"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "zzz",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+
+      },
+      "query" : "deep",
+      "type" : "weight"
+    },
+    "call" : "picker",
+    "result" : {
+      "categories" : [
+
+      ],
+      "supersets" : [
+
+      ]
+    }
+  },
+  {
+    "args" : {
+      "variantId" : "ex_fly_2x12"
+    },
+    "call" : "usage",
+    "result" : 1
+  },
+  {
+    "args" : {
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "usage",
+    "result" : 1
+  },
+  {
+    "args" : {
+      "variantId" : "ex_g_sr"
+    },
+    "call" : "usage",
+    "result" : 0
+  },
+  {
+    "args" : {
+      "variantId" : "rx_z2_30"
+    },
+    "call" : "usage",
+    "result" : 2
+  },
+  {
+    "args" : {
+      "variantId" : "nope"
+    },
+    "call" : "usage",
+    "result" : 0
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_lateral_3x12"
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : false,
+      "prTest" : false,
+      "reps" : 12,
+      "repsMax" : 15,
+      "restSec" : 0,
+      "rir" : 2,
+      "rirMin" : null,
+      "sets" : 3,
+      "type" : "setsReps",
+      "weightKg" : 0
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_lateral_3x12",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : false,
+      "prTest" : false,
+      "reps" : 12,
+      "repsMax" : 15,
+      "restSec" : 0,
+      "rir" : 2,
+      "rirMin" : null,
+      "sets" : 3,
+      "type" : "setsReps",
+      "weightKg" : 0
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_bss_2x8s"
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : true,
+      "prTest" : false,
+      "reps" : 8,
+      "repsMax" : null,
+      "restSec" : 90,
+      "rir" : 3,
+      "rirMin" : null,
+      "sets" : 2,
+      "type" : "setsReps",
+      "weightKg" : 0
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_bss_2x8s",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : true,
+      "prTest" : false,
+      "reps" : 8,
+      "repsMax" : null,
+      "restSec" : 90,
+      "rir" : 3,
+      "rirMin" : null,
+      "sets" : 2,
+      "type" : "setsReps",
+      "weightKg" : 0
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_timed"
+    },
+    "call" : "form",
+    "result" : {
+      "durations" : "45, 30.5",
+      "restSec" : 60,
+      "type" : "timed"
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_timed",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "durations" : "45, 30.5",
+      "restSec" : 60,
+      "type" : "timed"
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_sr"
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : false,
+      "prTest" : true,
+      "reps" : 8,
+      "repsMax" : 10,
+      "restSec" : 120,
+      "rir" : 2,
+      "rirMin" : 1,
+      "sets" : 3,
+      "type" : "setsReps",
+      "weightKg" : 62.5
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_sr",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "bodyweight" : false,
+      "perSide" : false,
+      "prTest" : true,
+      "reps" : 8,
+      "repsMax" : 10,
+      "restSec" : 120,
+      "rir" : 2,
+      "rirMin" : 1,
+      "sets" : 3,
+      "type" : "setsReps",
+      "weightKg" : 62.5
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "rx_z2_30"
+    },
+    "call" : "form",
+    "result" : {
+      "rows" : [
+        {
+          "incline" : "",
+          "minutes" : "5",
+          "name" : "Warm-up",
+          "speed" : ""
+        },
+        {
+          "incline" : "",
+          "minutes" : "20",
+          "name" : "Zone 2 Easy Run",
+          "speed" : ""
+        },
+        {
+          "incline" : "",
+          "minutes" : "5",
+          "name" : "Cooldown",
+          "speed" : ""
+        }
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "rx_z2_30",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "rows" : [
+        {
+          "incline" : "",
+          "minutes" : "5",
+          "name" : "Warm-up",
+          "speed" : ""
+        },
+        {
+          "incline" : "",
+          "minutes" : "20",
+          "name" : "Zone 2 Easy Run",
+          "speed" : ""
+        },
+        {
+          "incline" : "",
+          "minutes" : "5",
+          "name" : "Cooldown",
+          "speed" : ""
+        }
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_run"
+    },
+    "call" : "form",
+    "result" : {
+      "rows" : [
+        {
+          "incline" : "1",
+          "minutes" : "5",
+          "name" : "热身",
+          "speed" : "6.5"
+        },
+        {
+          "incline" : "",
+          "minutes" : "20",
+          "name" : "主体",
+          "speed" : ""
+        }
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_run",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "form",
+    "result" : {
+      "rows" : [
+        {
+          "incline" : "1",
+          "minutes" : "5",
+          "name" : "热身",
+          "speed" : "4.0"
+        },
+        {
+          "incline" : "",
+          "minutes" : "20",
+          "name" : "主体",
+          "speed" : ""
+        }
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 6,
+        "restSec" : 180,
+        "rir" : 2,
+        "rirMin" : 1,
+        "sets" : 4,
+        "type" : "setsReps",
+        "weightKg" : 80
+      },
+      "newId" : "ex_new",
+      "workoutId" : "s_1125_1_w0"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_bench",
+              "id" : "ex_new",
+              "name" : "3×5 @ RIR 3 · 11\/25",
+              "setting" : {
+                "reps" : 6,
+                "restSec" : 180,
+                "rir" : 2,
+                "rirMin" : 1,
+                "sets" : 4,
+                "type" : "setsReps",
+                "weightKg" : 80
+              }
+            }
+          },
+          {
+            "date" : "2026-11-25",
+            "id" : "s_1125_1",
+            "kind" : "sessions",
+            "payload" : {
+              "date" : "2026-11-25",
+              "editedManually" : true,
+              "id" : "s_1125_1",
+              "order" : 1,
+              "plannedMin" : 60,
+              "plannedStart" : "16:30",
+              "status" : "planned",
+              "title" : "Chest",
+              "type" : "weight"
+            }
+          },
+          {
+            "date" : null,
+            "id" : "s_1125_1_w0",
+            "kind" : "workouts",
+            "payload" : {
+              "exerciseId" : "ex_new",
+              "id" : "s_1125_1_w0",
+              "order" : 0,
+              "sessionId" : "s_1125_1",
+              "status" : "planned"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 6,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 0,
+        "type" : "setsReps"
+      },
+      "newId" : "ex_new",
+      "workoutId" : "s_1125_1_w0"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "error" : "组数 1–20、次数 1–100"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "newId" : "ex_new",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "error" : "找不到动作"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "newId" : "ex_new",
+      "workoutId" : "w_g_1"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "newId" : "ex_new",
+      "workoutId" : "nope"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "error" : "找不到这一项"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "1",
+            "minutes" : "6",
+            "name" : "Warm-up",
+            "speed" : "6.5"
+          },
+          {
+            "incline" : "",
+            "minutes" : "25",
+            "name" : "Zone 2 Easy Run",
+            "speed" : ""
+          },
+          {
+            "incline" : "0%",
+            "minutes" : "5",
+            "name" : "Cooldown",
+            "speed" : "5"
+          }
+        ],
+        "type" : "run"
+      },
+      "newId" : "rx_new",
+      "workoutId" : "s_1123_0_w0"
+    },
+    "call" : "adjustOnlyThis",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "rx_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_easy",
+              "id" : "rx_new",
+              "name" : "30 min · Z2 · 11\/23",
+              "setting" : {
+                "segments" : [
+                  {
+                    "inclinePct" : 1,
+                    "minutes" : 6,
+                    "name" : "Warm-up",
+                    "note" : "快走、轻松慢跑",
+                    "speedKmh" : 6.5
+                  },
+                  {
+                    "minutes" : 25,
+                    "name" : "Zone 2 Easy Run",
+                    "note" : "Zone 2 · RPE 3–4"
+                  },
+                  {
+                    "inclinePct" : 0,
+                    "minutes" : 5,
+                    "name" : "Cooldown",
+                    "note" : "慢跑逐步过渡到步行",
+                    "speedKmh" : 5
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          },
+          {
+            "date" : "2026-11-23",
+            "id" : "s_1123_0",
+            "kind" : "sessions",
+            "payload" : {
+              "date" : "2026-11-23",
+              "editedManually" : true,
+              "id" : "s_1123_0",
+              "order" : 0,
+              "plannedMin" : 30,
+              "plannedStart" : "07:20",
+              "status" : "planned",
+              "title" : "Zone 2 Easy Run",
+              "type" : "run"
+            }
+          },
+          {
+            "date" : null,
+            "id" : "s_1123_0_w0",
+            "kind" : "workouts",
+            "payload" : {
+              "exerciseId" : "rx_new",
+              "id" : "s_1123_0_w0",
+              "order" : 0,
+              "sessionId" : "s_1123_0",
+              "status" : "planned"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : true,
+        "perSide" : true,
+        "prTest" : true,
+        "reps" : 5,
+        "repsMax" : 8,
+        "restSec" : 150,
+        "rir" : 3,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 60
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_bench_3x5",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_bench",
+              "id" : "ex_bench_3x5",
+              "name" : "3×5 @ RIR 3",
+              "setting" : {
+                "bodyweight" : true,
+                "isPrTest" : true,
+                "perSide" : true,
+                "reps" : 5,
+                "repsMax" : 8,
+                "restSec" : 150,
+                "rir" : 3,
+                "rirMin" : 2,
+                "sets" : 3,
+                "type" : "setsReps",
+                "weightKg" : 60
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "组数 1–20、次数 1–100"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 101,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "组数 1–20、次数 1–100"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : -1
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "重量需为 0–2000"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 2001
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "重量需为 0–2000"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 11,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "RIR 需为 0–10"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "repsMax" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "次数上限需大于次数"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "repsMax" : 201,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "次数上限需大于次数"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 2,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "RIR 下限需小于上限"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rirMin" : 1,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "RIR 下限需小于上限"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_bench_3x5",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_bench",
+              "id" : "ex_bench_3x5",
+              "name" : "3×5 @ RIR 3",
+              "setting" : {
+                "reps" : 5,
+                "restSec" : 90,
+                "sets" : 3,
+                "type" : "setsReps",
+                "weightKg" : 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "40, 30",
+        "restSec" : 30,
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_g_timed",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_g_timed",
+              "name" : "平板",
+              "setting" : {
+                "perSide" : true,
+                "restSec" : 30,
+                "secondsMin" : 20,
+                "sets" : [
+                  {
+                    "seconds" : 40
+                  },
+                  {
+                    "seconds" : 30
+                  }
+                ],
+                "type" : "timed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "15，45\n45",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_g_timed",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_g_timed",
+              "name" : "平板",
+              "setting" : {
+                "perSide" : true,
+                "restSec" : 0,
+                "sets" : [
+                  {
+                    "seconds" : 15
+                  },
+                  {
+                    "seconds" : 45
+                  },
+                  {
+                    "seconds" : 45
+                  }
+                ],
+                "type" : "timed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "abc",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "请填写每组时长（秒）"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "请填写每组时长（秒）"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "0.5",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "请填写每组时长（秒）"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "3601",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "请填写每组时长（秒）"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_timed"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "请填写每组时长（秒）"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "durations" : "30",
+        "type" : "timed"
+      },
+      "variantId" : "ex_g_sr"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_g_sr",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_g_sr",
+              "name" : "深蹲",
+              "setting" : {
+                "restSec" : 0,
+                "sets" : [
+                  {
+                    "seconds" : 30
+                  }
+                ],
+                "type" : "timed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "2%",
+            "minutes" : "10",
+            "name" : "热身",
+            "speed" : "10"
+          },
+          {
+            "incline" : "1.5",
+            "minutes" : "20.5",
+            "name" : "主体",
+            "speed" : "12 km\/h"
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_g_run",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_g_run",
+              "name" : "跑",
+              "setting" : {
+                "segments" : [
+                  {
+                    "inclinePct" : 2,
+                    "minutes" : 10,
+                    "name" : "热身",
+                    "note" : "慢",
+                    "speedKmh" : 10
+                  },
+                  {
+                    "inclinePct" : 1.5,
+                    "minutes" : 20.5,
+                    "name" : "主体",
+                    "speedKmh" : 12
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "6",
+            "name" : "热身",
+            "speed" : "6"
+          },
+          {
+            "incline" : "3％",
+            "minutes" : "20",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_g_run",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_g_run",
+              "name" : "跑",
+              "setting" : {
+                "segments" : [
+                  {
+                    "minutes" : 6,
+                    "minutesMax" : 8,
+                    "name" : "热身",
+                    "note" : "慢",
+                    "speedKmh" : 9.6600000000000001
+                  },
+                  {
+                    "inclinePct" : 3,
+                    "minutes" : 20,
+                    "name" : "主体"
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "5",
+            "name" : "热身",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "分段不匹配"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "0",
+            "name" : "热身",
+            "speed" : ""
+          },
+          {
+            "incline" : "",
+            "minutes" : "20",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "热身：分钟需为 0.1–300"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "5",
+            "name" : "热身",
+            "speed" : "30"
+          },
+          {
+            "incline" : "",
+            "minutes" : "20",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "热身：速度需为 1–25 km\/h"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "20",
+            "minutes" : "5",
+            "name" : "热身",
+            "speed" : ""
+          },
+          {
+            "incline" : "",
+            "minutes" : "20",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "热身：坡度需为 0–15%"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "5",
+            "name" : "热身",
+            "speed" : "x"
+          },
+          {
+            "incline" : "",
+            "minutes" : "20",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "热身：速度需为 1–25 km\/h"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "5",
+            "name" : "热身",
+            "speed" : "10，5"
+          },
+          {
+            "incline" : "",
+            "minutes" : "301",
+            "name" : "主体",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_g_run"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "主体：分钟需为 0.1–300"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "rows" : [
+          {
+            "incline" : "",
+            "minutes" : "5",
+            "name" : "a",
+            "speed" : ""
+          }
+        ],
+        "type" : "run"
+      },
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "分段不匹配"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "variantId" : "nope"
+    },
+    "call" : "adjustLibrary",
+    "result" : {
+      "error" : "找不到动作"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 5,
+        "type" : "setsReps",
+        "weightKg" : 70
+      },
+      "name" : " 卧推 5×5 ",
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "updateVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_bench_3x5",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_bench",
+              "id" : "ex_bench_3x5",
+              "name" : "卧推 5×5",
+              "setting" : {
+                "reps" : 5,
+                "restSec" : 90,
+                "rir" : 3,
+                "sets" : 5,
+                "type" : "setsReps",
+                "weightKg" : 70
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "name" : "  ",
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "updateVariant",
+    "result" : {
+      "error" : "请输入变体名称"
+    }
+  },
+  {
+    "args" : {
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 0,
+        "type" : "setsReps"
+      },
+      "name" : "a",
+      "variantId" : "ex_bench_3x5"
+    },
+    "call" : "updateVariant",
+    "result" : {
+      "error" : "组数 1–20、次数 1–100"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "60–90",
+      "rounds" : "3",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ss_new",
+            "kind" : "supersets",
+            "payload" : {
+              "exerciseIds" : [
+                "ex_fly_2x12",
+                "ex_scappush_2x12"
+              ],
+              "id" : "ss_new",
+              "name" : "Cable Chest Fly + Scapular Push-Up · 11\/25",
+              "restBetweenRoundsSec" : 90,
+              "restBetweenRoundsSecMin" : 60,
+              "rounds" : 3
+            }
+          },
+          {
+            "date" : "2026-11-25",
+            "id" : "s_1125_1",
+            "kind" : "sessions",
+            "payload" : {
+              "date" : "2026-11-25",
+              "editedManually" : true,
+              "id" : "s_1125_1",
+              "order" : 1,
+              "plannedMin" : 60,
+              "plannedStart" : "16:30",
+              "status" : "planned",
+              "title" : "Chest",
+              "type" : "weight"
+            }
+          },
+          {
+            "date" : null,
+            "id" : "s_1125_1_w2",
+            "kind" : "workouts",
+            "payload" : {
+              "id" : "s_1125_1_w2",
+              "order" : 2,
+              "sessionId" : "s_1125_1",
+              "status" : "planned",
+              "supersetExerciseId" : "ss_new"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : false,
+      "rest" : "90",
+      "rounds" : " 2 ",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ss_fly_scap",
+            "kind" : "supersets",
+            "payload" : {
+              "exerciseIds" : [
+                "ex_fly_2x12",
+                "ex_scappush_2x12"
+              ],
+              "id" : "ss_fly_scap",
+              "name" : "Cable Chest Fly + Scapular Push-Up",
+              "restBetweenRoundsSec" : 90,
+              "rounds" : 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "90",
+      "rounds" : "0",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "轮数 1–20"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "90",
+      "rounds" : "21",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "轮数 1–20"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "90-60",
+      "rounds" : "3",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "每轮休息格式：90 或 75–90（秒）"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "x",
+      "rounds" : "3",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "每轮休息格式：90 或 75–90（秒）"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : false,
+      "rest" : "75~75",
+      "rounds" : "3",
+      "workoutId" : "s_1125_1_w2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ss_fly_scap",
+            "kind" : "supersets",
+            "payload" : {
+              "exerciseIds" : [
+                "ex_fly_2x12",
+                "ex_scappush_2x12"
+              ],
+              "id" : "ss_fly_scap",
+              "name" : "Cable Chest Fly + Scapular Push-Up",
+              "restBetweenRoundsSec" : 75,
+              "rounds" : 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "90",
+      "rounds" : "3",
+      "workoutId" : "s_1125_1_w0"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "找不到超级组"
+    }
+  },
+  {
+    "args" : {
+      "newId" : "ss_new",
+      "onlyThis" : true,
+      "rest" : "90",
+      "rounds" : "3",
+      "workoutId" : "w_g_2"
+    },
+    "call" : "adjustSuperset",
+    "result" : {
+      "error" : "只能修改还没开始的训练"
+    }
+  },
+  {
+    "args" : {
+      "text" : "90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "text" : "75–90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : 75
+    }
+  },
+  {
+    "args" : {
+      "text" : "75-90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : 75
+    }
+  },
+  {
+    "args" : {
+      "text" : "75—90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : 75
+    }
+  },
+  {
+    "args" : {
+      "text" : "75~90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : 75
+    }
+  },
+  {
+    "args" : {
+      "text" : " 60 – 90 "
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : 60
+    }
+  },
+  {
+    "args" : {
+      "text" : "90–75"
+    },
+    "call" : "restRange",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "60–60"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 60,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "text" : "601"
+    },
+    "call" : "restRange",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "-5"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 5,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "text" : ""
+    },
+    "call" : "restRange",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "a"
+    },
+    "call" : "restRange",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "1–2–3"
+    },
+    "call" : "restRange",
+    "result" : null
+  },
+  {
+    "args" : {
+      "text" : "0"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 0,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "text" : "600"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 600,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "text" : "1.5–2.5"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 2.5,
+      "min" : 1.5
+    }
+  },
+  {
+    "args" : {
+      "text" : "–90"
+    },
+    "call" : "restRange",
+    "result" : {
+      "max" : 90,
+      "min" : null
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_csrow_3x8"
+      ],
+      "name" : " 推拉 ",
+      "newId" : "ss_new",
+      "rest" : "60–90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ss_new",
+            "kind" : "supersets",
+            "payload" : {
+              "exerciseIds" : [
+                "ex_bench_3x5",
+                "ex_csrow_3x8"
+              ],
+              "id" : "ss_new",
+              "name" : "推拉",
+              "restBetweenRoundsSec" : 90,
+              "restBetweenRoundsSecMin" : 60,
+              "rounds" : 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "超级组需要 2–6 个变体"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_bench_3x5"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "同一个变体只能放一次"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "rx_z2_30"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "超级组里的变体要是同一类型"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "nope"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "找不到变体"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_csrow_3x8"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "21"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "轮数 1–20"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_csrow_3x8"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "abc",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "每轮休息格式：90 或 75–90（秒）"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_csrow_3x8"
+      ],
+      "name" : "",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "请输入名称"
+    }
+  },
+  {
+    "args" : {
+      "exerciseIds" : [
+        "ex_bench_3x5",
+        "ex_csrow_3x8",
+        "ex_squat_3x5",
+        "ex_rdl_3x8",
+        "ex_bss_2x8s",
+        "ex_ohp_4x5",
+        "ex_g_sr"
+      ],
+      "name" : "x",
+      "newId" : "ss_new",
+      "rest" : "90",
+      "rounds" : "3"
+    },
+    "call" : "addSuperset",
+    "result" : {
+      "error" : "超级组需要 2–6 个变体"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "  稳  ",
+        "muscles" : "背, 腿，臀、核心 · 握力",
+        "name" : " 硬拉 ",
+        "prKg" : 140,
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_new",
+            "kind" : "categories",
+            "payload" : {
+              "cue" : "稳",
+              "id" : "cat_new",
+              "name" : "硬拉",
+              "prKg" : 140,
+              "targetMuscle" : [
+                "背",
+                "腿",
+                "臀",
+                "核心",
+                "握力"
+              ],
+              "type" : "weight",
+              "video" : {
+                "type" : "youtube",
+                "url" : "https:\/\/youtu.be\/abcdefghijk",
+                "videoId" : "abcdefghijk"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "muscles" : "腿",
+        "name" : "跑",
+        "prKg" : 100,
+        "removeVideo" : false,
+        "type" : "run",
+        "videoURL" : "https:\/\/example.com\/v.mp4"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_new",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_new",
+              "name" : "跑",
+              "targetMuscle" : [
+
+              ],
+              "type" : "run",
+              "video" : {
+                "type" : "url",
+                "url" : "https:\/\/example.com\/v.mp4"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长",
+        "muscles" : "",
+        "name" : "x",
+        "prKg" : 0,
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_new",
+            "kind" : "categories",
+            "payload" : {
+              "cue" : "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长",
+              "id" : "cat_new",
+              "name" : "x",
+              "targetMuscle" : [
+
+              ],
+              "type" : "weight"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "muscles" : "",
+        "name" : "x",
+        "prKg" : 2001,
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : "ftp:\/\/x"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "error" : "请输入 http(s) 视频链接"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "muscles" : "",
+        "name" : "",
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "error" : "请输入名称"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "muscles" : "",
+        "name" : "瑜",
+        "removeVideo" : false,
+        "type" : "yoga",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "error" : "瑜伽不用动作库，视频写在瑜伽训练里"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_bench",
+        "muscles" : "",
+        "name" : "Bench",
+        "removeVideo" : false,
+        "type" : "run",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "error" : "这个动作已有训练安排或记录，不能改类型"
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_video",
+        "muscles" : "",
+        "name" : "视频2",
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_g_video",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_g_video",
+              "name" : "视频2",
+              "targetMuscle" : [
+
+              ],
+              "type" : "weight"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_video",
+        "muscles" : "",
+        "name" : "视频2",
+        "removeVideo" : true,
+        "type" : "weight",
+        "videoURL" : "https:\/\/youtu.be\/abcdefghijk"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_g_video",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_g_video",
+              "name" : "视频2",
+              "targetMuscle" : [
+
+              ],
+              "type" : "weight"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_url",
+        "muscles" : "腿",
+        "name" : "链接",
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : "https:\/\/example.com\/v"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_g_url",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_g_url",
+              "name" : "链接",
+              "targetMuscle" : [
+                "腿"
+              ],
+              "type" : "weight",
+              "video" : {
+                "type" : "url",
+                "url" : "https:\/\/example.com\/v"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_url",
+        "muscles" : "腿",
+        "name" : "链接",
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : "https:\/\/example.com\/w"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_g_url",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_g_url",
+              "name" : "链接",
+              "targetMuscle" : [
+                "腿"
+              ],
+              "type" : "weight",
+              "video" : {
+                "type" : "url",
+                "url" : "https:\/\/example.com\/w"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_file",
+        "muscles" : "",
+        "name" : "文件",
+        "removeVideo" : false,
+        "type" : "weight",
+        "videoURL" : ""
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "cat_g_file",
+            "kind" : "categories",
+            "payload" : {
+              "id" : "cat_g_file",
+              "name" : "文件",
+              "targetMuscle" : [
+
+              ],
+              "type" : "weight",
+              "video" : {
+                "bytes" : 1024,
+                "fileName" : "a.mp4",
+                "storageKey" : "k1",
+                "type" : "file"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "draft" : {
+        "cue" : "",
+        "id" : "cat_g_url",
+        "muscles" : "腿",
+        "name" : "链接",
+        "removeVideo" : false,
+        "type" : "run",
+        "videoURL" : "https:\/\/example.com\/v"
+      },
+      "newId" : "cat_new"
+    },
+    "call" : "saveCategory",
+    "result" : {
+      "error" : "这个动作已有训练安排或记录，不能改类型"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_bench",
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 5,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 5,
+        "type" : "setsReps",
+        "weightKg" : 60
+      },
+      "name" : " 5×5 ",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_bench",
+              "id" : "ex_new",
+              "name" : "5×5",
+              "setting" : {
+                "reps" : 5,
+                "restSec" : 90,
+                "rir" : 3,
+                "sets" : 5,
+                "type" : "setsReps",
+                "weightKg" : 60
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_bench",
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "name" : "",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "请输入变体名称"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "nope",
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "name" : "x",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "找不到动作"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_bench",
+      "form" : {
+        "lines" : "a 5",
+        "type" : "runLines"
+      },
+      "name" : "x",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "力量动作不能加跑步分段"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "bodyweight" : false,
+        "perSide" : false,
+        "prTest" : false,
+        "reps" : 10,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps"
+      },
+      "name" : "x",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "跑步动作只能加跑步分段"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_g_url",
+      "form" : {
+        "durations" : "30, 30",
+        "restSec" : 15,
+        "type" : "timed"
+      },
+      "name" : "x",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_g_url",
+              "id" : "ex_new",
+              "name" : "x",
+              "setting" : {
+                "restSec" : 15,
+                "sets" : [
+                  {
+                    "seconds" : 30
+                  },
+                  {
+                    "seconds" : 30
+                  }
+                ],
+                "type" : "timed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "Warm-up 5 6\nZ2 20 11.5 km\/h 2%\n\n  Cooldown 5 1%  ",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_easy",
+              "id" : "ex_new",
+              "name" : "Z2",
+              "setting" : {
+                "segments" : [
+                  {
+                    "minutes" : 5,
+                    "name" : "Warm-up",
+                    "speedKmh" : 6
+                  },
+                  {
+                    "inclinePct" : 2,
+                    "minutes" : 20,
+                    "name" : "Z2",
+                    "speedKmh" : 11.5
+                  },
+                  {
+                    "inclinePct" : 1,
+                    "minutes" : 5,
+                    "name" : "Cooldown"
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "Easy 30 6 mph",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_easy",
+              "id" : "ex_new",
+              "name" : "Z2",
+              "setting" : {
+                "segments" : [
+                  {
+                    "minutes" : 30,
+                    "name" : "Easy",
+                    "speedKmh" : 9.6600000000000001
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "只有名字",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "格式：名称 分钟 [速度] [坡度%]"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "a 0",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "分钟需为 0.1–300：a 0"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "a 301",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "分钟需为 0.1–300：a 301"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "a 5 30",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "速度需为 1–25 km\/h：a 5 30"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "a 5 6 16%",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "坡度需为 0–15%：a 5 6 16%"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "  \n ",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "error" : "至少一段"
+    }
+  },
+  {
+    "args" : {
+      "categoryId" : "cat_easy",
+      "form" : {
+        "lines" : "Long Easy Run 40.5 10.25",
+        "type" : "runLines"
+      },
+      "name" : "Z2",
+      "newId" : "ex_new"
+    },
+    "call" : "addVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+
+        ],
+        "upsert" : [
+          {
+            "date" : null,
+            "id" : "ex_new",
+            "kind" : "exercises",
+            "payload" : {
+              "categoryId" : "cat_easy",
+              "id" : "ex_new",
+              "name" : "Z2",
+              "setting" : {
+                "segments" : [
+                  {
+                    "minutes" : 40.5,
+                    "name" : "Long Easy Run",
+                    "speedKmh" : 10.25
+                  }
+                ],
+                "type" : "run"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "id" : "ex_bench_3x5"
+    },
+    "call" : "deleteVariant",
+    "result" : {
+      "error" : "该变体已在训练或超级组中使用，不能删除"
+    }
+  },
+  {
+    "args" : {
+      "id" : "ex_fly_2x12"
+    },
+    "call" : "deleteVariant",
+    "result" : {
+      "error" : "该变体已在训练或超级组中使用，不能删除"
+    }
+  },
+  {
+    "args" : {
+      "id" : "ex_g_timed"
+    },
+    "call" : "deleteVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+          {
+            "id" : "ex_g_timed",
+            "kind" : "exercises"
+          }
+        ],
+        "upsert" : [
+
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "id" : "nope"
+    },
+    "call" : "deleteVariant",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+          {
+            "id" : "nope",
+            "kind" : "exercises"
+          }
+        ],
+        "upsert" : [
+
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "id" : "cat_bench"
+    },
+    "call" : "deleteCategory",
+    "result" : {
+      "error" : "这个动作已有训练安排或记录，不能删除"
+    }
+  },
+  {
+    "args" : {
+      "id" : "cat_g_video"
+    },
+    "call" : "deleteCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+          {
+            "id" : "cat_g_video",
+            "kind" : "categories"
+          }
+        ],
+        "upsert" : [
+
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "id" : "cat_fly"
+    },
+    "call" : "deleteCategory",
+    "result" : {
+      "error" : "这个动作已有训练安排或记录，不能删除"
+    }
+  },
+  {
+    "args" : {
+      "id" : "cat_rdl"
+    },
+    "call" : "deleteCategory",
+    "result" : {
+      "error" : "这个动作已有训练安排或记录，不能删除"
+    }
+  },
+  {
+    "args" : {
+      "id" : "nope"
+    },
+    "call" : "deleteCategory",
+    "result" : {
+      "ok" : {
+        "clear" : [
+
+        ],
+        "delete" : [
+          {
+            "id" : "nope",
+            "kind" : "categories"
+          }
+        ],
+        "upsert" : [
+
+        ]
+      }
+    }
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : ""
+    },
+    "call" : "libraryRows",
+    "result" : [
+      {
+        "hasVideo" : false,
+        "id" : "cat_bench",
+        "name" : "Barbell Bench Press",
+        "pr" : null,
+        "subtitle" : "力量 · 胸 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_bss",
+        "name" : "Bulgarian Split Squat",
+        "pr" : null,
+        "subtitle" : "力量 · 股四头 · 臀 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_csrow",
+        "name" : "Chest-Supported Row",
+        "pr" : null,
+        "subtitle" : "力量 · 中背 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_easy",
+        "name" : "Zone 2 Easy Run",
+        "pr" : null,
+        "subtitle" : "跑步 · 有氧 · 1 个变体",
+        "type" : "run"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_ezcurl",
+        "name" : "EZ-Bar Curl",
+        "pr" : null,
+        "subtitle" : "力量 · 二头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_facepull",
+        "name" : "Face Pull",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 肩袖 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_fly",
+        "name" : "Cable Chest Fly",
+        "pr" : null,
+        "subtitle" : "力量 · 胸 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_file",
+        "name" : "文件",
+        "pr" : null,
+        "subtitle" : "力量 · 0 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_url",
+        "name" : "链接",
+        "pr" : null,
+        "subtitle" : "力量 · 腿 · 3 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_video",
+        "name" : "视频",
+        "pr" : "220.46 lb",
+        "subtitle" : "瑜伽 · 0 个变体",
+        "type" : "yoga"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_incline",
+        "name" : "Incline Dumbbell Press",
+        "pr" : null,
+        "subtitle" : "力量 · 上胸 · 肩 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_interval",
+        "name" : "Interval Run",
+        "pr" : null,
+        "subtitle" : "跑步 · 有氧 · 速度 · 1 个变体",
+        "type" : "run"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_landmine",
+        "name" : "Half-Kneeling Landmine Press",
+        "pr" : null,
+        "subtitle" : "力量 · 肩 · 上胸 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_lateral",
+        "name" : "Dumbbell Lateral Raise",
+        "pr" : null,
+        "subtitle" : "力量 · 中束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_long",
+        "name" : "Long Easy Run",
+        "pr" : null,
+        "subtitle" : "跑步 · 有氧 · 耐力 · 1 个变体",
+        "type" : "run"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_ohp",
+        "name" : "Standing Overhead Press",
+        "pr" : null,
+        "subtitle" : "力量 · 肩 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_pulldown",
+        "name" : "Lat Pulldown",
+        "pr" : null,
+        "subtitle" : "力量 · 背阔 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_pushdown",
+        "name" : "Rope Triceps Pushdown",
+        "pr" : null,
+        "subtitle" : "力量 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_rdl",
+        "name" : "Romanian Deadlift",
+        "pr" : null,
+        "subtitle" : "力量 · 腿后侧 · 臀 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_reardelt",
+        "name" : "Rear Delt Fly",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_revpec",
+        "name" : "Reverse Pec Deck",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_scappush",
+        "name" : "Scapular Push-Up",
+        "pr" : null,
+        "subtitle" : "力量 · 前锯肌 · 肩胛 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_squat",
+        "name" : "Barbell Back Squat",
+        "pr" : null,
+        "subtitle" : "力量 · 股四头 · 臀 · 1 个变体",
+        "type" : "weight"
+      }
+    ]
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "",
+      "type" : "weight"
+    },
+    "call" : "libraryRows",
+    "result" : [
+      {
+        "hasVideo" : false,
+        "id" : "cat_bench",
+        "name" : "Barbell Bench Press",
+        "pr" : null,
+        "subtitle" : "力量 · 胸 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_bss",
+        "name" : "Bulgarian Split Squat",
+        "pr" : null,
+        "subtitle" : "力量 · 股四头 · 臀 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_csrow",
+        "name" : "Chest-Supported Row",
+        "pr" : null,
+        "subtitle" : "力量 · 中背 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_ezcurl",
+        "name" : "EZ-Bar Curl",
+        "pr" : null,
+        "subtitle" : "力量 · 二头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_facepull",
+        "name" : "Face Pull",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 肩袖 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_fly",
+        "name" : "Cable Chest Fly",
+        "pr" : null,
+        "subtitle" : "力量 · 胸 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_file",
+        "name" : "文件",
+        "pr" : null,
+        "subtitle" : "力量 · 0 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_url",
+        "name" : "链接",
+        "pr" : null,
+        "subtitle" : "力量 · 腿 · 3 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_incline",
+        "name" : "Incline Dumbbell Press",
+        "pr" : null,
+        "subtitle" : "力量 · 上胸 · 肩 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_landmine",
+        "name" : "Half-Kneeling Landmine Press",
+        "pr" : null,
+        "subtitle" : "力量 · 肩 · 上胸 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_lateral",
+        "name" : "Dumbbell Lateral Raise",
+        "pr" : null,
+        "subtitle" : "力量 · 中束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_ohp",
+        "name" : "Standing Overhead Press",
+        "pr" : null,
+        "subtitle" : "力量 · 肩 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_pulldown",
+        "name" : "Lat Pulldown",
+        "pr" : null,
+        "subtitle" : "力量 · 背阔 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_pushdown",
+        "name" : "Rope Triceps Pushdown",
+        "pr" : null,
+        "subtitle" : "力量 · 三头 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_rdl",
+        "name" : "Romanian Deadlift",
+        "pr" : null,
+        "subtitle" : "力量 · 腿后侧 · 臀 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_reardelt",
+        "name" : "Rear Delt Fly",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_revpec",
+        "name" : "Reverse Pec Deck",
+        "pr" : null,
+        "subtitle" : "力量 · 后束 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_scappush",
+        "name" : "Scapular Push-Up",
+        "pr" : null,
+        "subtitle" : "力量 · 前锯肌 · 肩胛 · 1 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_squat",
+        "name" : "Barbell Back Squat",
+        "pr" : null,
+        "subtitle" : "力量 · 股四头 · 臀 · 1 个变体",
+        "type" : "weight"
+      }
+    ]
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "lb",
+      "type" : "run"
+    },
+    "call" : "libraryRows",
+    "result" : [
+
+    ]
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "BENCH"
+    },
+    "call" : "libraryRows",
+    "result" : [
+      {
+        "hasVideo" : false,
+        "id" : "cat_bench",
+        "name" : "Barbell Bench Press",
+        "pr" : null,
+        "subtitle" : "力量 · 胸 · 三头 · 1 个变体",
+        "type" : "weight"
+      }
+    ]
+  },
+  {
+    "args" : {
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      },
+      "query" : "腿"
+    },
+    "call" : "libraryRows",
+    "result" : [
+      {
+        "hasVideo" : true,
+        "id" : "cat_g_url",
+        "name" : "链接",
+        "pr" : null,
+        "subtitle" : "力量 · 腿 · 3 个变体",
+        "type" : "weight"
+      },
+      {
+        "hasVideo" : false,
+        "id" : "cat_rdl",
+        "name" : "Romanian Deadlift",
+        "pr" : null,
+        "subtitle" : "力量 · 腿后侧 · 臀 · 1 个变体",
+        "type" : "weight"
+      }
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_sr"
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 60×8 62.5×6"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_sr",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 132.28×8 137.79×6"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_timed"
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 44.5s"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_timed",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 44.5s"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_run"
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 30:05 · 5.04 km · ♥ 140"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_g_run",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "variantHistory",
+    "result" : [
+      "12\/02 30:05 · 5.04 km · ♥ 140"
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_bench_3x5"
+    },
+    "call" : "variantHistory",
+    "result" : [
+
+    ]
+  },
+  {
+    "args" : {
+      "exerciseId" : "ex_bench_3x5",
+      "format" : {
+        "runUnit" : "mph",
+        "weightUnit" : "lb"
+      }
+    },
+    "call" : "variantHistory",
+    "result" : [
+
+    ]
+  },
+  {
+    "args" : {
+      "id" : "ex_g_sr"
+    },
+    "call" : "variantInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "ex_fly_2x12"
+    },
+    "call" : "variantInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "rx_z2_30"
+    },
+    "call" : "variantInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "ex_rdl_3x8"
+    },
+    "call" : "variantInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "cat_bench"
+    },
+    "call" : "categoryInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "cat_g_url"
+    },
+    "call" : "categoryInUse",
+    "result" : true
+  },
+  {
+    "args" : {
+      "id" : "cat_rdl"
+    },
+    "call" : "categoryInUse",
+    "result" : true
+  }
+]

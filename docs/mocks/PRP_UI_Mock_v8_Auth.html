@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v8 · 账号（登录 / 注册 / 退出）</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+.phone{width:375px;height:780px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600;flex:none}
+.page{padding:10px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.back{color:var(--accent);font-size:14px}
+.brand{margin:26px 0 6px}
+.brand .logo{width:58px;height:58px;border-radius:18px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;letter-spacing:2px;font-size:15px}
+.brand h1{font-size:30px;letter-spacing:-1px;margin:16px 0 4px;font-weight:600}
+.brand p{margin:0;color:var(--muted);line-height:1.5}
+h1.t{font-size:26px;letter-spacing:-.8px;margin:6px 0 2px;font-weight:600}
+.sub{color:var(--muted);font-size:12.5px;line-height:1.55}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;letter-spacing:1px;font-weight:600;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.input.ph{color:#a3ab9f}
+.input.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--lime)}
+.input.bad{border-color:var(--warn);background:var(--skipbg)}
+.input .eye{font-size:13px;color:var(--muted)}
+.hint{font-size:11.5px;color:var(--muted)}
+.err{font-size:12px;color:var(--warn)}
+.btn{border-radius:16px;padding:15px;text-align:center;font-size:15px;font-weight:600}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main.off{opacity:.35}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.danger{background:var(--skipbg);color:var(--warn)}
+.link{color:var(--accent);font-size:13px;text-align:center}
+.links{display:flex;justify-content:space-between;font-size:13px;color:var(--accent)}
+.spacer{flex:1}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+.foot a{color:var(--accent);font-weight:600;text-decoration:none}
+.code{display:flex;gap:8px;justify-content:space-between}
+.code div{flex:1;height:52px;background:var(--paper);border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:600}
+.code div.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--lime)}
+.banner{background:var(--lime);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.5}
+.banner.warn{background:var(--skipbg);color:var(--warn)}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--accent)}
+.card{background:var(--paper);border-radius:20px;padding:16px 18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:700}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px;flex:none}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+.sheet-dim{position:absolute;inset:0;background:rgba(20,28,22,.38);display:flex;align-items:flex-end}
+.sheet{background:var(--paper);width:100%;border-radius:26px 26px 0 0;padding:22px 22px 30px;display:flex;flex-direction:column;gap:12px}
+.sheet h3{margin:0;font-size:18px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5}
+.check b{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--accent);flex:none;display:grid;place-items:center;font-size:12px;color:var(--paper);background:var(--accent)}
+.mute{opacity:.45}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>PRP UI Mock v8 · 账号</h1>
+  <p>第一次打开 App 先登录（或用邀请码注册）。不发任何邮件或短信；忘记密码由管理员在后台重设。登录后一直保持登录，打开就进 App（没有 PIN）。退出登录在 Mine → 账号。账号用 Supabase Auth（邮箱 + 密码）。这一版只做账号，数据仍然存在手机上，还不同步到云端。</p>
+  <div class="toc">
+    <a href="#login">1 · 登录</a><a href="#register">2 · 注册（邀请码）</a><a href="#account">3 · 账号与退出</a><a href="#flow">4 · 打开 App 的顺序</a>
+  </div>
+</header>
+
+<!-- 1 login -->
+<section id="login">
+  <h2>1 · 登录</h2>
+  <p class="lead">邮箱 + 密码。错误提示显示在按钮上方，不弹窗。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">登录 · 默认</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="brand"><div class="logo">PRP</div><h1>欢迎回来</h1></div>
+          <div class="field"><label>邮箱</label><div class="input ph">you@example.com</div></div>
+          <div class="field"><label>密码</label><div class="input ph">至少 8 位<span class="eye">显示</span></div></div>
+          <div class="hint" style="text-align:right">忘记密码请联系管理员重设</div>
+          <div class="btn main off">登录</div>
+          <div class="spacer"></div>
+          <div class="foot">还没有账号？ <a>用邀请码注册</a></div>
+        </div></div></div>
+    <div class="col"><div class="cap">登录 · 出错</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="brand"><div class="logo">PRP</div><h1>欢迎回来</h1></div>
+          <div class="field"><label>邮箱</label><div class="input">jerry@example.com</div></div>
+          <div class="field"><label>密码</label><div class="input bad">••••••••<span class="eye">显示</span></div></div>
+          <div class="hint" style="text-align:right">忘记密码请联系管理员重设</div>
+          <div class="err">邮箱或密码不对</div>
+          <div class="btn main">登录</div>
+          <div class="spacer"></div>
+          <div class="foot">还没有账号？ <a>用邀请码注册</a></div>
+        </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><span class="num">1</span> 邮箱和密码都填了，「登录」才能点。</li>
+      <li><span class="num">2</span> 登录时按钮显示「登录中…」并禁用。</li>
+      <li><span class="num">3</span> 错误文案：
+        <br>邮箱或密码不对
+        <br>没有网络，连上后再试
+        <br>尝试太多次，请稍后再试</li>
+      <li><span class="num">4</span> 登录成功 → 直接进 App（不再有 PIN）。</li>
+      <li><span class="num">5</span> App 里不能改密码、也没有忘记密码：由管理员在后台给新密码。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 2 register -->
+<section id="register">
+  <h2>2 · 注册（邀请码）</h2>
+  <p class="lead">只有拿到你给的邀请码才能注册。邀请码在服务器上检查，App 里改不了；Supabase 关掉公开注册，所以绕过 App 也注册不了。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">注册</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="back">‹ 登录</div>
+          <h1 class="t">创建账号</h1>
+          <div class="sub">需要邀请码。没有的话问一下给你 App 的人。</div>
+          <div class="field"><label>邀请码</label><div class="input focus">PRP-7K3Q-M9</div></div>
+          <div class="field"><label>名字</label><div class="input">小林</div><div class="hint">显示在首页问候里，之后可以改</div></div>
+          <div class="field"><label>邮箱</label><div class="input">lin@example.com</div></div>
+          <div class="field"><label>密码</label><div class="input">••••••••••<span class="eye">显示</span></div><div class="hint">至少 8 位</div></div>
+          <div class="field"><label>再输一次密码</label><div class="input">••••••••••</div></div>
+          <div class="spacer"></div>
+          <div class="btn main">注册</div>
+        </div></div></div>
+    <div class="col"><div class="cap">注册 · 出错</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="back">‹ 登录</div>
+          <h1 class="t">创建账号</h1>
+          <div class="sub">需要邀请码。没有的话问一下给你 App 的人。</div>
+          <div class="field"><label>邀请码</label><div class="input bad">PRP-7K3Q-M8</div><div class="err">邀请码不对或已经用过了</div></div>
+          <div class="field"><label>名字</label><div class="input">小林</div></div>
+          <div class="field"><label>邮箱</label><div class="input">lin@example.com</div></div>
+          <div class="field"><label>密码</label><div class="input">••••••••••<span class="eye">显示</span></div></div>
+          <div class="field"><label>再输一次密码</label><div class="input bad">•••••••••</div><div class="err">两次密码不一样</div></div>
+          <div class="spacer"></div>
+          <div class="btn main">注册</div>
+        </div></div></div>
+    <div class="col"><div class="cap">注册成功</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="spacer"></div>
+          <div style="text-align:center;font-size:44px">🌱</div>
+          <h1 class="t" style="text-align:center">欢迎，小林</h1>
+          <div class="sub" style="text-align:center">账号已经建好，已经登录。</div>
+          <div class="spacer"></div>
+          <div class="btn main">开始使用</div>
+        </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><span class="num">1</span> 邀请码不分大小写，自动去掉空格。</li>
+      <li><span class="num">2</span> 每个邀请码只能用一次；用掉后记下是谁用的。你在 Supabase 里生成（后面的后台再做成按钮）。</li>
+      <li><span class="num">3</span> 注册不需要再去邮箱点确认链接：有邀请码就直接建好账号并登录。</li>
+      <li><span class="num">4</span> 其他错误：「这个邮箱已经注册过了，直接登录」「密码至少 8 位」。</li>
+    </ol>
+    <div class="q">要确认：邀请码一人一个、用一次（推荐），还是大家共用一个码？要不要「名字」这一栏？</div></div>
+  </div>
+</section>
+
+
+<!-- 4 account -->
+<section id="account">
+  <h2>3 · 账号与退出</h2>
+  <p class="lead">Mine 最上面加一张账号卡片，点进去是账号页。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Mine · 账号卡片</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <h1 class="t">Mine</h1>
+          <div class="card row"><div class="row" style="justify-content:flex-start;gap:12px"><div class="avatar">J</div><div><b>Jerry</b><div class="sub">jerry@example.com</div></div></div><span class="sub">›</span></div>
+          <div class="card" style="opacity:.5"><div class="sub">动作库 · 训练历史 · 饮食历史 · 食物库 · 目标 · 模板（不变）</div></div>
+          <div class="spacer"></div>
+        </div>
+        <div class="tabbar"><div><b>⌂</b>Home</div><div><b>◎</b>Train</div><div><b>◒</b>Diet</div><div class="on"><b>☺</b>Mine</div></div>
+      </div></div>
+    <div class="col"><div class="cap">账号页</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page">
+          <div class="back">‹ Mine</div>
+          <h1 class="t">账号</h1>
+          <div class="card"><div class="field"><label>名字</label><div class="input">Jerry</div></div></div>
+          <div class="card"><div class="row"><span class="sub">邮箱</span><span>jerry@example.com</span></div></div>
+                    <div class="spacer"></div>
+          <div class="btn ghost">退出登录</div>
+          <div class="link" style="color:var(--warn)">删除账号</div>
+        </div></div></div>
+    <div class="col"><div class="cap">退出登录 · 确认</div>
+      <div class="phone"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="page mute">
+          <div class="back">‹ Mine</div><h1 class="t">账号</h1>
+        </div>
+        <div class="sheet-dim"><div class="sheet">
+          <h3>退出登录？</h3>
+          <div class="sub">手机上的训练、饮食和一念数据会留着，下次用同一个账号登录还在。</div>
+          <div class="btn danger">退出登录</div>
+          <div class="btn ghost">取消</div>
+        </div></div>
+      </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><span class="num">1</span> 退出后回到登录页。</li>
+      <li><span class="num">2</span> 「删除账号」是 App Store 的要求（有注册就必须能删）：输入「删除」确认，删掉 Supabase 账号，然后退出。</li>
+          </ol>
+    <div class="q">要确认：退出时手机上的数据是保留（如图），还是清空？现在数据还没上云，清空就找不回来了，所以我建议保留。</div></div>
+  </div>
+</section>
+
+<!-- 5 flow -->
+<section id="flow">
+  <h2>4 · 打开 App 的顺序</h2>
+  <div class="boards"><div class="notes" style="max-width:820px"><ol>
+    <li>没有登录 → 登录页（可去注册）。</li>
+        <li>已登录 → Home（没有 PIN）。登录状态一直保持（token 自动刷新），只有退出、管理员改了密码、删账号或很久没联网才需要重新登录。</li>
+    <li>没网时：已登录的人照常用（数据在手机上）；登录 / 注册显示「没有网络」。</li>
+    <li>已经在用的你：第一次打开新版本会先看到登录页，用邀请码注册一次即可，手机上现有的数据不受影响。</li>
+  </ol></div></div>
+</section>
+</body>
+</html>

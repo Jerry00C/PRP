@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v6 · 家当区域</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:14px;border:2px dashed var(--new);border-radius:5px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+/* phone */
+.phone{width:375px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.nav .l{display:flex;gap:10px;align-items:center;font-size:12px}
+.nav .l a{color:var(--accent)}.nav .l b{letter-spacing:2px;font-size:12px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.page{padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h1{font-size:28px;font-weight:600;letter-spacing:-1px;margin:0}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+
+/* components */
+.card{background:var(--paper);border-radius:20px;padding:18px}
+.card.soft{background:var(--soft)}
+.card.dash{background:none;border:1px dashed var(--line);padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper)}
+.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tiny{font-size:10px;color:var(--muted)}
+.kind{font-size:10px;letter-spacing:1.4px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--accent);color:var(--paper)}
+.pill.edit{background:#fbf3df;color:#8a6a2a}
+.btn{display:inline-block;font-size:13px;font-weight:600;padding:10px 15px;border-radius:10px;background:var(--accent);color:var(--paper);text-align:center;white-space:nowrap}
+.btn.light{background:var(--lime);color:var(--ink);font-weight:500}
+.btn.ghost{background:var(--soft);color:var(--ink);font-weight:500}
+.btn.small{font-size:12px;padding:8px 12px}
+.btn.block{display:block;width:100%}
+.btn.danger{background:none;color:var(--warn);padding-left:0;font-weight:500}
+.link{color:var(--accent);font-size:12px}
+.warn{color:var(--warn)}
+.chip{display:inline-block;font-size:11px;padding:7px 11px;border-radius:999px;background:var(--soft);margin:0 4px 6px 0}
+.chip.on{background:var(--accent);color:var(--paper)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg div{flex:1;text-align:center;font-size:12px;padding:9px 0;border-radius:9px;color:var(--muted)}
+.seg div.on{background:var(--paper);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:11px;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:10px;font-size:14px}
+.input.big{font-size:17px;font-weight:500}
+.input.ph{color:#a4ab9f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days{display:flex;gap:6px}
+.days div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}
+.days div b{display:block;font-size:20px;font-weight:500;margin:4px 0}
+.days div.on{background:var(--accent);color:var(--paper)}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-left:10px;position:relative}
+.wk:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.wk h4{margin:4px 0 2px;font-size:15px}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .li:last-child{border-bottom:0}
+.handle{color:#a4ab9f;font-size:14px;width:14px}
+.x{color:var(--warn);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--accent);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.toggle.off{background:#cfd4c8}.toggle.off:after{right:auto;left:3px}
+.meal-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.meal-row.sup{color:var(--muted)}
+.dimmed{position:absolute;inset:0;background:rgba(19,43,35,.33);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--paper);border-radius:20px;padding:22px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:20px;margin:0}
+.under{opacity:.55}
+/* new / changed marker */
+.nw{outline:2px dashed var(--new);outline-offset:3px;border-radius:12px;position:relative}
+.nw>.tag{position:absolute;top:-11px;right:-8px;background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;z-index:2}
+.choice{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.choice.primary{border-color:var(--accent)}
+.choice b{font-size:14px}
+.callout{background:#fbf3df;border-radius:12px;padding:10px 12px;font-size:12px;color:#6e5525;line-height:1.55}
+/* v4 additions */
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.vid .th{width:64px;height:40px;border-radius:8px;background:#2d3a33;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.vid b{font-size:13px;display:block;line-height:1.35}
+.seglist{display:flex;flex-direction:column;gap:4px}
+.seglist div{display:flex;justify-content:space-between;font-size:12px;padding:7px 10px;border-radius:10px;color:var(--muted)}
+.seglist div.on{background:var(--lime);color:var(--ink);font-weight:600}
+.seglist div.past{text-decoration:line-through;text-decoration-color:#c9cec3}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.log div:last-child{border-bottom:0}
+.log div span:first-child{color:var(--muted);width:48px}
+.log div.new{font-weight:600}
+.ta{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:10px;font-size:13px;line-height:1.5}
+.datagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:18px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dcard h3{margin:0;font-size:15px}
+.dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard .two>div{min-width:0}
+.dcard .lbl{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.dcard .lbl.new{color:#8a6a2a}
+pre.code{margin:0;background:#f3f4ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#2f3d35}
+pre.code.new{background:#fdf8ea;border-color:#ecdcae}
+pre.code del{color:var(--warn);text-decoration:line-through}
+pre.code ins{text-decoration:none;background:#f4e3b5;border-radius:3px}
+.rules{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.rules li{margin-bottom:4px}
+</style>
+<style>
+/* v5 additions */
+.home-head{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.home-head .logo{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;letter-spacing:3px}
+.home-head .logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0}
+.moods{display:flex;gap:6px}
+.moods div{flex:1;text-align:center;border-radius:15px;padding:10px 0 8px;color:var(--muted);font-size:11px}
+.moods div b{display:block;font-size:20px;font-weight:400;margin-bottom:4px}
+.moods div.on{background:var(--lime);color:var(--ink)}
+.tiles{display:flex;gap:13px}
+.tile{flex:1;border-radius:22px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.tile.live{background:var(--accent);color:var(--paper)}
+.tile .main{padding:18px 16px 8px}
+.tile .sym{font-size:22px;margin-bottom:12px}
+.tile .nm{font-size:16px;font-weight:500}
+.tile .st{font-size:10px;color:var(--lime);padding:0 16px 10px;display:flex;justify-content:space-between}
+.tile .acts{display:flex;gap:4px;padding:8px;border-top:1px solid rgba(255,255,255,.15)}
+.tile .acts span{flex:1;text-align:center;font-size:12px;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.12)}
+.tile.off{opacity:.65}.tile.off .acts{border-top:1px solid var(--line)}.tile.off .acts span{background:rgba(236,239,229,.5)}
+.entry{background:var(--paper);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.entry .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.entry p{margin:0;font-size:13px;line-height:1.6}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.mchip.low{background:#e6e9ef;color:#4b5868}
+.week{display:flex;gap:6px}
+.week div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:7px 0 6px;font-size:10px;color:var(--muted)}
+.week div b{display:block;font-size:17px;font-weight:400;margin:3px 0 1px;color:var(--ink)}
+.week div.on{background:var(--accent);color:var(--paper)}.week div.on b{color:var(--paper)}
+.dayhead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 2px 0}
+.dayhead b{color:var(--ink);font-size:13px}
+.moodpick{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.moodpick div{text-align:center;border-radius:14px;padding:9px 0 7px;background:var(--soft);font-size:11px;color:var(--muted)}
+.moodpick div b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
+.moodpick div.on{background:var(--accent);color:var(--paper)}
+.ta.big{min-height:150px;font-size:14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;width:100%;background:var(--paper);border-radius:26px 26px 0 0;padding:16px 20px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.grab{width:38px;height:5px;border-radius:3px;background:#d6dbcf;margin:0 auto 2px}
+.qlist{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.qlist li{margin-bottom:8px}
+.qlist .rec{color:var(--accent);font-weight:600}
+.mini{display:flex;flex-direction:column;gap:7px;padding:0 14px 14px}
+.mini div{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.35}
+.mini div b{font-weight:400;font-size:14px;width:16px;flex:none;line-height:1.1}
+.mini div span{flex:1;min-width:0;white-space:nowrap}
+.mini div i{font-style:normal;color:var(--lime);flex:none;font-variant-numeric:tabular-nums}
+.addbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:76px;border-radius:20px;background:var(--accent);color:var(--paper);font-size:18px;font-weight:600;letter-spacing:.5px}
+.addbig b{font-size:26px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1100px}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.6}
+.opt b{font-size:16px;display:block;margin-bottom:2px}
+.opt.rec{border:2px solid var(--accent)}
+.opt .why{color:var(--muted);font-size:12px}
+.addcard{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;background:var(--lime);color:var(--ink);position:relative}
+.addcard .plus{width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:28px;font-weight:300;flex:none;box-shadow:0 6px 14px rgba(83,107,76,.28)}
+.addcard b{font-size:17px;display:block;letter-spacing:.3px}
+.addcard .tiny{font-size:11px}
+.addcard .syms{margin-left:auto;font-size:15px;letter-spacing:5px;color:var(--accent);opacity:.55}
+.addB{width:100%;border:1.5px dashed var(--accent);border-radius:22px;padding:22px 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);background:var(--paper)}
+.addB .plus{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:24px;font-weight:300}
+.addB b{font-size:15px}
+.addC{width:100%;border-radius:22px;padding:16px;background:var(--accent);color:var(--paper);display:flex;flex-direction:column;gap:12px}
+.addC .r{display:flex;justify-content:space-between;align-items:center}
+.addC .r b{font-size:16px}
+.addC .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.addC .ms div{background:rgba(255,255,255,.12);border-radius:12px;text-align:center;padding:8px 0 6px;font-size:10px;color:var(--lime)}
+.addC .ms div b{display:block;font-size:17px;font-weight:400;color:var(--paper);margin-bottom:2px}
+.variant{display:flex;flex-direction:column;gap:8px;width:335px}
+.variant .vh{font-size:12px;font-weight:600;color:var(--muted)}
+.variant .vh.rec{color:var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(5,230px);gap:14px}
+.pc{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.pm{display:flex;gap:4px}.pm div{flex:1;text-align:center;border-radius:11px;padding:6px 0 5px;font-size:10px}.pm b{display:block;font-size:15px;font-weight:400}
+.pt{border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pt i{font-style:normal;font-size:10px;font-weight:400}
+.pe{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.pch{font-size:9px;border-radius:999px;padding:2px 7px}
+.pb{font-size:11px;font-weight:600;border-radius:8px;padding:6px 10px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.dot{aspect-ratio:1;border-radius:50%;display:block}
+.dot.on{outline:2.5px solid #34493e;outline-offset:2px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.at{background:var(--paper);border-radius:16px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.at i{font-style:normal;font-size:22px}.at b{font-size:13px}.at .tiny{font-size:10px}
+.at .rs{font-size:9px;color:var(--warn);background:#f6e3da;border-radius:999px;padding:1px 7px}
+.at.add{background:none;border:1.5px dashed var(--accent);color:var(--accent)}
+.icons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.icons div{aspect-ratio:1;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.icons div.on{background:var(--accent);color:var(--paper)}
+.fin{border-radius:22px;background:var(--accent);color:var(--paper);padding:14px;display:flex;gap:10px}
+.fin>div{flex:1;border-radius:16px;background:rgba(255,255,255,.12);padding:12px;display:flex;flex-direction:column;gap:4px}
+.mini6{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;font-size:14px;text-align:center;opacity:.85}
+</style>
+</head><body>
+<header class="top">
+  <h1>PRP UI Mock v6 · 家当：自己加区域</h1>
+  <p>只画这次要改的界面，其余不变。配色按 calm 主题。图标在 App 里用系统图标（SF Symbols），mock 里用近似的符号示意。</p>
+  <p>需求（2026-11-29）：家当除了 6 个自带区域，可以自己加区域（如 阳台、车里、储物间），和自带区域一样放物品、补货、记一笔、结算。</p>
+  <div class="toc"><a href="#home">1 家当首页</a><a href="#new">2 新区域 / 编辑</a><a href="#manage">3 区域 ⚙</a><a href="#else">4 其他地方</a><a href="#data">5 数据</a><a href="#q">6 我先定的，请确认</a></div>
+  <div class="legend"><span><i></i>新增或改动的部分</span><span><b class="num">1</b>对应右侧说明</span></div>
+</header>
+
+<section id="home">
+  <h2>1 · 家当首页：所有区域都能用，最后一格「＋ 新区域」</h2>
+  <p class="lead">以前只有冰箱、厨柜能点，其他 4 个是 Soon。现在 6 个自带区域都能用（没有物品显示「0 种」），自己加的区域排在后面，最后一格是「＋ 新区域」。隐藏的区域不显示。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">现在</div>
+    <div class="phone"><div class="status"><span>20:10</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>FINANCE · 家当</b></div><div class="lock">◈</div></div>
+      <div class="page"><div class="title"><h1>家当</h1></div>
+        <div class="card row"><span class="sub">上次结算 11/22</span><span class="btn small">结算</span></div>
+        <div class="agrid"><div class="at"><i>🧊</i><b>冰箱</b><span class="tiny">12 种</span><span class="rs">补货 2</span></div><div class="at"><i>🗄</i><b>厨柜</b><span class="tiny">8 种</span></div><div class="at under"><i>👕</i><b>衣柜</b><span class="tiny">Soon</span></div><div class="at under"><i>🖥</i><b>工作台</b><span class="tiny">Soon</span></div><div class="at under"><i>🚿</i><b>浴室</b><span class="tiny">Soon</span></div><div class="at under"><i>📦</i><b>其他</b><span class="tiny">Soon</span></div></div>
+        <span class="btn ghost block">＋ 添加物品</span>
+      </div></div></div>
+    <div class="col"><div class="cap">改成</div>
+    <div class="phone"><div class="status"><span>20:10</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>FINANCE · 家当</b></div><div class="lock">◈</div></div>
+      <div class="page"><div class="title"><h1>家当</h1><span class="link nw"><span class="tag">3</span>区域 ⚙</span></div>
+        <div class="card row"><span class="sub">上次结算 11/22</span><span class="btn small">结算</span></div>
+        <div class="agrid nw"><span class="tag">1</span><div class="at"><i>🧊</i><b>冰箱</b><span class="tiny">12 种</span><span class="rs">补货 2</span></div><div class="at"><i>🗄</i><b>厨柜</b><span class="tiny">8 种</span></div><div class="at"><i>👕</i><b>衣柜</b><span class="tiny">0 种</span></div><div class="at"><i>🖥</i><b>工作台</b><span class="tiny">0 种</span></div><div class="at"><i>🚿</i><b>浴室</b><span class="tiny">2 种</span></div><div class="at"><i>📦</i><b>其他</b><span class="tiny">0 种</span></div><div class="at"><i>🌿</i><b>阳台</b><span class="tiny">3 种</span><span class="rs">补货 1</span></div><div class="at"><i>🚗</i><b>车里</b><span class="tiny">1 种</span></div><div class="at add nw"><span class="tag">2</span><i>＋</i><b>新区域</b></div></div>
+        <span class="btn ghost block">＋ 添加物品</span>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">1</b> 区域格子：图标、名字、物品数，缺货时「补货 N」。点进区域页（和冰箱、厨柜一样：按用量 / 按产品两个 tab）。6 个自带区域都可以用了。</li>
+      <li><b class="num">2</b> 最后一格「＋ 新区域」打开第 2 节的框。</li>
+      <li><b class="num">3</b> 「区域 ⚙」：改顺序、隐藏、编辑（第 3 节）。</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="new">
+  <h2>2 · 新区域 / 编辑区域</h2>
+  <p class="lead">名字 + 一个图标。区域页右上角「编辑」打开同一个框。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">＋ 新区域</div>
+    <div class="phone"><div class="status"><span>20:12</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>家当</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed"><div class="dialog">
+        <h2>新区域</h2>
+        <div class="field nw"><span class="tag">4</span><label>名字</label><div class="input big">阳台</div></div>
+        <div class="field nw"><span class="tag">5</span><label>图标</label><div class="icons"><div title="冰箱">🧊</div><div title="柜子">🗄</div><div title="衣服">👕</div><div title="电脑">🖥</div><div title="淋浴">🚿</div><div title="箱子">📦</div><div class="on" title="植物">🌿</div><div title="车">🚗</div><div title="书">📚</div><div title="工具">🔧</div><div title="床">🛏</div><div title="沙发">🛋</div><div title="洗衣">🧺</div><div title="宠物">🐾</div><div title="药">💊</div><div title="礼物">🎁</div><div title="包">👜</div><div title="杯子">☕</div></div></div>
+        <div class="row"><span></span><div class="row" style="gap:6px"><span class="btn ghost">取消</span><span class="btn">保存</span></div></div>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">区域页 · 编辑</div>
+    <div class="phone"><div class="status"><span>20:15</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="row"><span class="link">‹ 家当</span><b>阳台</b><span class="link">编辑</span></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed"><div class="dialog">
+        <h2>编辑区域</h2>
+        <div class="field"><label>名字</label><div class="input big">阳台</div></div>
+        <div class="field"><label>图标</label><div class="icons"><div title="冰箱">🧊</div><div title="柜子">🗄</div><div title="衣服">👕</div><div title="电脑">🖥</div><div title="淋浴">🚿</div><div title="箱子">📦</div><div class="on" title="植物">🌿</div><div title="车">🚗</div><div title="书">📚</div><div title="工具">🔧</div><div title="床">🛏</div><div title="沙发">🛋</div><div title="洗衣">🧺</div><div title="宠物">🐾</div><div title="药">💊</div><div title="礼物">🎁</div><div title="包">👜</div><div title="杯子">☕</div></div></div>
+        <div class="row nw"><span class="tag">6</span><span class="btn danger">删除区域</span><span class="tiny">里面还有 3 个物品，先移走或删除</span></div>
+        <div class="row"><span></span><div class="row" style="gap:6px"><span class="btn ghost">取消</span><span class="btn">保存</span></div></div>
+      </div></div>
+    </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">4</b> 名字 1–6 个字，不能和别的区域重名。</li>
+      <li><b class="num">5</b> 图标从 18 个里选一个（冰箱、柜子、衣服、电脑、淋浴、箱子、植物、车、书、工具、床、沙发、洗衣、宠物、药、礼物、包、杯子）。</li>
+      <li><b class="num">6</b> 自己加的区域：里面没有物品才能删（删除点两次）；有物品时提示先移走（物品编辑里换区域）或删除。自带的 6 个不能删，可以改名、换图标、隐藏。</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="manage">
+  <h2>3 · 区域 ⚙</h2>
+  <p class="lead">和一念的「心情 ⚙」一样：拖 ≡ 改顺序，开关 = 显示 / 隐藏，「编辑」打开第 2 节的框，「＋ 新区域」。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">区域 ⚙</div>
+    <div class="phone"><div class="status"><span>20:16</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>FINANCE · 家当</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><span class="link">‹ 家当</span><b>区域</b><span class="btn small light">＋ 新区域</span></div>
+        <div class="card list" style="padding:6px 16px"><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🧊</b><span style="flex:1">冰箱</span><span class="tiny" style="margin-right:6px">12 种</span><span class="link">编辑</span><div class="toggle"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🗄</b><span style="flex:1">厨柜</span><span class="tiny" style="margin-right:6px">8 种</span><span class="link">编辑</span><div class="toggle"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">👕</b><span style="flex:1">衣柜</span><span class="tiny" style="margin-right:6px">0 种</span><span class="link">编辑</span><div class="toggle off"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🖥</b><span style="flex:1">工作台</span><span class="tiny" style="margin-right:6px">0 种</span><span class="link">编辑</span><div class="toggle off"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🚿</b><span style="flex:1">浴室</span><span class="tiny" style="margin-right:6px">2 种</span><span class="link">编辑</span><div class="toggle"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">📦</b><span style="flex:1">其他</span><span class="tiny" style="margin-right:6px">0 种</span><span class="link">编辑</span><div class="toggle"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🌿</b><span style="flex:1">阳台</span><span class="tiny" style="margin-right:6px">3 种</span><span class="link">编辑</span><div class="toggle"></div></div><div class="li"><span class="handle">≡</span><b style="width:26px;font-size:17px;font-weight:400">🚗</b><span style="flex:1">车里</span><span class="tiny" style="margin-right:6px">1 种</span><span class="link">编辑</span><div class="toggle"></div></div></div>
+        <div class="tiny nw" style="padding:6px"><span class="tag">7</span>开关 = 在家当首页、首页 Finance 块和「记一笔」里显示。有物品的区域不能隐藏。最多 12 个区域。</div>
+      </div></div></div>
+  </div>
+</section>
+
+<section id="else">
+  <h2>4 · 其他用到区域的地方</h2>
+  <p class="lead">都改成「显示的区域，按顺序」。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">首页 Finance 块 · 家当</div>
+    <div class="phone" style="height:360px"><div class="status"><span>20:20</span><span>●●● ▮</span></div>
+      <div class="page"><div class="fin nw"><span class="tag">8</span>
+        <div><b>钱袋</b><span class="tiny" style="color:var(--lime)">本月 ¥2,340 · 31 笔</span></div>
+        <div><b>家当</b><span class="tiny" style="color:var(--lime)">8 个区域</span><div class="mini6"><span>🧊</span><span>🗄</span><span>🚿</span><span>📦</span><span>🌿</span><span>🚗</span><span>👕</span><span>🖥</span></div></div>
+      </div></div></div></div>
+    <div class="col"><div class="cap">记一笔 · 选物品</div>
+    <div class="phone" style="height:360px"><div class="status"><span>20:21</span><span>●●● ▮</span></div>
+      <div class="page"><b>选物品</b>
+        <div class="seg nw"><span class="tag">9</span><div class="on">冰箱 · 2</div><div>厨柜</div><div>阳台</div><div>车里</div></div>
+        <div class="card list" style="padding:4px 14px"><div class="li"><span style="flex:1">鸡蛋</span><span class="tiny">✓</span></div><div class="li"><span style="flex:1">牛奶</span><span class="tiny">✓</span></div><div class="li"><span style="flex:1">菠菜</span></div></div>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">8</b> 首页 Finance 块的家当：显示的区域图标（最多 8 个，多了显示「+N」）。点进家当首页。</li>
+      <li><b class="num">9</b> 记一笔选物品：显示的区域里<b>有物品的</b>才出现，太多就左右滑。</li>
+      <li>物品编辑里「区域」下拉：所有显示的区域。账单详情、导出里的「区域」写区域名字。</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="data">
+  <h2>5 · 数据</h2>
+  <div class="datagrid">
+    <div class="dcard"><h3>现在</h3><pre class="code">AreaId = fridge | pantry | closet | workstation | bathroom | other   // 固定 6 个
+StockItem.area: AreaId
+FinanceState.activeAreas: [fridge, pantry]                          // 其他 4 个 = Soon</pre></div>
+    <div class="dcard"><h3>改成</h3><pre class="code new"><ins>StockArea { id, name, icon, order, hidden, builtIn }                // 新表 stock_areas
+  自带 6 个：id 不变（fridge …），名字、图标同现在；新加的 id = area_时间戳
+StockItem.area: String                                              // 存的值不变，旧数据直接能读
+activeAreas 不再用（6 个都能用）</ins></pre></div>
+    <div class="dcard"><h3>规则</h3><ol class="rules">
+      <li>名字 1–6 字，不重名；图标是 18 个之一；最多 12 个区域。</li>
+      <li>自带的不能删；自己加的里面没有物品才能删。</li>
+      <li>有物品的区域不能隐藏（免得物品「消失」）。</li>
+      <li>只改 Finance 的家当；Health 不动。</li>
+    </ol></div>
+  </div>
+</section>
+
+<section id="q">
+  <h2>6 · 我先定的，请确认</h2>
+  <div class="notes" style="max-width:900px"><ol class="qlist">
+    <li>以前是 Soon 的衣柜、工作台、浴室、其他 4 个区域，这次一起变成能用。</li>
+    <li>自带的 6 个可以改名、换图标、隐藏，不能删；自己加的没有物品才能删。</li>
+    <li>有物品的区域不能隐藏。</li>
+    <li>图标从 18 个系统图标里选；最多 12 个区域。</li>
+    <li>有「区域 ⚙」页可以拖顺序（和一念的「心情 ⚙」一样）。</li>
+  </ol></div>
+</section>
+</body>
+</html>

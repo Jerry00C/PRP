@@ -1,0 +1,3438 @@
+[
+  {
+    "date" : null,
+    "id" : "cat_easy",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "能完整说话的强度，RPE 3–4",
+      "id" : "cat_easy",
+      "name" : "Zone 2 Easy Run",
+      "targetMuscle" : [
+        "有氧"
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_interval",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "快段 RPE 7–8，恢复段低强度慢跑",
+      "id" : "cat_interval",
+      "name" : "Interval Run",
+      "targetMuscle" : [
+        "有氧",
+        "速度"
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_long",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "全程轻松，RPE 3–4",
+      "id" : "cat_long",
+      "name" : "Long Easy Run",
+      "targetMuscle" : [
+        "有氧",
+        "耐力"
+      ],
+      "type" : "run"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_bench",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "肩胛后收下沉，杠铃落在胸中下部",
+      "id" : "cat_bench",
+      "name" : "Barbell Bench Press",
+      "targetMuscle" : [
+        "胸",
+        "三头"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_incline",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "凳角约 30°",
+      "id" : "cat_incline",
+      "name" : "Incline Dumbbell Press",
+      "targetMuscle" : [
+        "上胸",
+        "肩"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_fly",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "手肘微屈，像抱树一样合拢",
+      "id" : "cat_fly",
+      "name" : "Cable Chest Fly",
+      "targetMuscle" : [
+        "胸"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_scappush",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_scappush",
+      "name" : "Scapular Push-Up",
+      "targetMuscle" : [
+        "前锯肌",
+        "肩胛"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_squat",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "膝盖跟随脚尖，下到大腿平行",
+      "id" : "cat_squat",
+      "name" : "Barbell Back Squat",
+      "targetMuscle" : [
+        "股四头",
+        "臀"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_rdl",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "髋部后推，杠贴腿走",
+      "id" : "cat_rdl",
+      "name" : "Romanian Deadlift",
+      "targetMuscle" : [
+        "腿后侧",
+        "臀"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_bss",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_bss",
+      "name" : "Bulgarian Split Squat",
+      "targetMuscle" : [
+        "股四头",
+        "臀"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_pulldown",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "胸口上挺，拉到锁骨附近",
+      "id" : "cat_pulldown",
+      "name" : "Lat Pulldown",
+      "targetMuscle" : [
+        "背阔"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_csrow",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_csrow",
+      "name" : "Chest-Supported Row",
+      "targetMuscle" : [
+        "中背"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_facepull",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_facepull",
+      "name" : "Face Pull",
+      "targetMuscle" : [
+        "后束",
+        "肩袖"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_reardelt",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_reardelt",
+      "name" : "Rear Delt Fly",
+      "targetMuscle" : [
+        "后束"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_ohp",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_ohp",
+      "name" : "Standing Overhead Press",
+      "targetMuscle" : [
+        "肩",
+        "三头"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_landmine",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_landmine",
+      "name" : "Half-Kneeling Landmine Press",
+      "targetMuscle" : [
+        "肩",
+        "上胸"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_lateral",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_lateral",
+      "name" : "Dumbbell Lateral Raise",
+      "targetMuscle" : [
+        "中束"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_revpec",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_revpec",
+      "name" : "Reverse Pec Deck",
+      "targetMuscle" : [
+        "后束"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_ezcurl",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_ezcurl",
+      "name" : "EZ-Bar Curl",
+      "targetMuscle" : [
+        "二头"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_pushdown",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_pushdown",
+      "name" : "Rope Triceps Pushdown",
+      "targetMuscle" : [
+        "三头"
+      ],
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_g_video",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "cue" : "慢",
+      "id" : "cat_g_video",
+      "name" : "视频",
+      "prKg" : 100,
+      "targetMuscle" : [
+
+      ],
+      "type" : "yoga",
+      "video" : {
+        "type" : "youtube",
+        "url" : "https:\/\/youtu.be\/abcdefghijk",
+        "videoId" : "abcdefghijk"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_g_url",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_g_url",
+      "name" : "链接",
+      "targetMuscle" : [
+        "腿"
+      ],
+      "type" : "weight",
+      "video" : {
+        "type" : "url",
+        "url" : "https:\/\/example.com\/v"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cat_g_file",
+    "kind" : "categories",
+    "module" : "health",
+    "payload" : {
+      "id" : "cat_g_file",
+      "name" : "文件",
+      "targetMuscle" : [
+
+      ],
+      "type" : "weight",
+      "video" : {
+        "bytes" : 1024,
+        "fileName" : "a.mp4",
+        "storageKey" : "k1",
+        "type" : "file"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "rx_z2_30",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_easy",
+      "id" : "rx_z2_30",
+      "name" : "30 min · Z2",
+      "setting" : {
+        "segments" : [
+          {
+            "minutes" : 5,
+            "name" : "Warm-up",
+            "note" : "快走、轻松慢跑"
+          },
+          {
+            "minutes" : 20,
+            "name" : "Zone 2 Easy Run",
+            "note" : "Zone 2 · RPE 3–4"
+          },
+          {
+            "minutes" : 5,
+            "name" : "Cooldown",
+            "note" : "慢跑逐步过渡到步行"
+          }
+        ],
+        "type" : "run"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "rx_int_4x3",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_interval",
+      "id" : "rx_int_4x3",
+      "name" : "4 × 3 min · RPE 7–8",
+      "setting" : {
+        "segments" : [
+          {
+            "minutes" : 10,
+            "name" : "Warm-up",
+            "note" : "Easy Jog + 动态活动"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Interval 1",
+            "note" : "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Recovery Jog 1",
+            "note" : "组间低强度慢跑"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Interval 2",
+            "note" : "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Recovery Jog 2",
+            "note" : "组间低强度慢跑"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Interval 3",
+            "note" : "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Recovery Jog 3",
+            "note" : "组间低强度慢跑"
+          },
+          {
+            "minutes" : 3,
+            "name" : "Interval 4",
+            "note" : "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "minutes" : 9,
+            "name" : "Cooldown",
+            "note" : "Easy Jog → Walk"
+          }
+        ],
+        "type" : "run"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "rx_long_50",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_long",
+      "id" : "rx_long_50",
+      "name" : "50–60 min · Long",
+      "setting" : {
+        "segments" : [
+          {
+            "minutes" : 5,
+            "name" : "Warm-up",
+            "note" : "快走、轻松慢跑"
+          },
+          {
+            "minutes" : 40,
+            "minutesMax" : 50,
+            "name" : "Long Easy Run",
+            "note" : "Zone 2 · RPE 3–4"
+          },
+          {
+            "minutes" : 5,
+            "name" : "Cooldown",
+            "note" : "慢跑、步行"
+          }
+        ],
+        "type" : "run"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_bench_3x5",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_bench",
+      "id" : "ex_bench_3x5",
+      "name" : "3×5 @ RIR 3",
+      "setting" : {
+        "reps" : 5,
+        "restSec" : 180,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_incline_3x8",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_incline",
+      "id" : "ex_incline_3x8",
+      "name" : "3×8 @ RIR 2–3",
+      "setting" : {
+        "reps" : 8,
+        "restSec" : 90,
+        "rir" : 3,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_fly_2x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_fly",
+      "id" : "ex_fly_2x12",
+      "name" : "2×12 @ RIR 2",
+      "setting" : {
+        "reps" : 12,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 2,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_scappush_2x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_scappush",
+      "id" : "ex_scappush_2x12",
+      "name" : "2×12",
+      "setting" : {
+        "bodyweight" : true,
+        "reps" : 12,
+        "restSec" : 0,
+        "sets" : 2,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_squat_3x5",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_squat",
+      "id" : "ex_squat_3x5",
+      "name" : "3×5 @ RIR 3",
+      "setting" : {
+        "reps" : 5,
+        "restSec" : 180,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_rdl_3x8",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_rdl",
+      "id" : "ex_rdl_3x8",
+      "name" : "3×8 @ RIR 2–3",
+      "setting" : {
+        "reps" : 8,
+        "restSec" : 120,
+        "rir" : 3,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_bss_2x8s",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_bss",
+      "id" : "ex_bss_2x8s",
+      "name" : "2×8\/侧 @ RIR 3",
+      "setting" : {
+        "perSide" : true,
+        "reps" : 8,
+        "restSec" : 90,
+        "rir" : 3,
+        "sets" : 2,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_pulldown_3x5",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_pulldown",
+      "id" : "ex_pulldown_3x5",
+      "name" : "3×5 @ RIR 3",
+      "setting" : {
+        "reps" : 5,
+        "restSec" : 180,
+        "rir" : 3,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_csrow_3x8",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_csrow",
+      "id" : "ex_csrow_3x8",
+      "name" : "3×8 @ RIR 2–3",
+      "setting" : {
+        "reps" : 8,
+        "restSec" : 90,
+        "rir" : 3,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_facepull_2x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_facepull",
+      "id" : "ex_facepull_2x12",
+      "name" : "2×12 @ RIR 2",
+      "setting" : {
+        "reps" : 12,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 2,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_reardelt_2x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_reardelt",
+      "id" : "ex_reardelt_2x12",
+      "name" : "2×12 @ RIR 2",
+      "setting" : {
+        "reps" : 12,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 2,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_ohp_4x5",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_ohp",
+      "id" : "ex_ohp_4x5",
+      "name" : "4×5 @ RIR 3",
+      "setting" : {
+        "reps" : 5,
+        "restSec" : 180,
+        "rir" : 3,
+        "sets" : 4,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_landmine_3x8s",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_landmine",
+      "id" : "ex_landmine_3x8s",
+      "name" : "3×8\/侧 @ RIR 2–3",
+      "setting" : {
+        "perSide" : true,
+        "reps" : 8,
+        "restSec" : 90,
+        "rir" : 3,
+        "rirMin" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_lateral_3x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_lateral",
+      "id" : "ex_lateral_3x12",
+      "name" : "3×12–15 @ RIR 2",
+      "setting" : {
+        "reps" : 12,
+        "repsMax" : 15,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_revpec_3x12",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_revpec",
+      "id" : "ex_revpec_3x12",
+      "name" : "3×12–15 @ RIR 2",
+      "setting" : {
+        "reps" : 12,
+        "repsMax" : 15,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_ezcurl_3x8",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_ezcurl",
+      "id" : "ex_ezcurl_3x8",
+      "name" : "3×8–12 @ RIR 2",
+      "setting" : {
+        "reps" : 8,
+        "repsMax" : 12,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_pushdown_3x8",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_pushdown",
+      "id" : "ex_pushdown_3x8",
+      "name" : "3×8–12 @ RIR 2",
+      "setting" : {
+        "reps" : 8,
+        "repsMax" : 12,
+        "restSec" : 0,
+        "rir" : 2,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 0
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_g_timed",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_g_url",
+      "id" : "ex_g_timed",
+      "name" : "平板",
+      "setting" : {
+        "perSide" : true,
+        "restSec" : 60,
+        "secondsMin" : 20,
+        "sets" : [
+          {
+            "seconds" : 45
+          },
+          {
+            "seconds" : 30.5
+          }
+        ],
+        "type" : "timed"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_g_run",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_g_url",
+      "id" : "ex_g_run",
+      "name" : "跑",
+      "setting" : {
+        "segments" : [
+          {
+            "inclinePct" : 1,
+            "minutes" : 5,
+            "minutesMax" : 8,
+            "name" : "热身",
+            "note" : "慢",
+            "speedKmh" : 6.5
+          },
+          {
+            "minutes" : 20,
+            "name" : "主体"
+          }
+        ],
+        "type" : "run"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ex_g_sr",
+    "kind" : "exercises",
+    "module" : "health",
+    "payload" : {
+      "categoryId" : "cat_g_url",
+      "id" : "ex_g_sr",
+      "name" : "深蹲",
+      "setting" : {
+        "bodyweight" : false,
+        "isPrTest" : true,
+        "perSide" : false,
+        "reps" : 8,
+        "repsMax" : 10,
+        "restSec" : 120,
+        "rir" : 2,
+        "rirMin" : 1,
+        "sets" : 3,
+        "type" : "setsReps",
+        "weightKg" : 62.5
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ss_fly_scap",
+    "kind" : "supersets",
+    "module" : "health",
+    "payload" : {
+      "exerciseIds" : [
+        "ex_fly_2x12",
+        "ex_scappush_2x12"
+      ],
+      "id" : "ss_fly_scap",
+      "name" : "Cable Chest Fly + Scapular Push-Up",
+      "restBetweenRoundsSec" : 75,
+      "rounds" : 2
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ss_facepull_reardelt",
+    "kind" : "supersets",
+    "module" : "health",
+    "payload" : {
+      "exerciseIds" : [
+        "ex_facepull_2x12",
+        "ex_reardelt_2x12"
+      ],
+      "id" : "ss_facepull_reardelt",
+      "name" : "Face Pull + Rear Delt Fly",
+      "restBetweenRoundsSec" : 75,
+      "rounds" : 2
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ss_lateral_revpec",
+    "kind" : "supersets",
+    "module" : "health",
+    "payload" : {
+      "exerciseIds" : [
+        "ex_lateral_3x12",
+        "ex_revpec_3x12"
+      ],
+      "id" : "ss_lateral_revpec",
+      "name" : "Lateral Raise + Reverse Pec Deck",
+      "restBetweenRoundsSec" : 90,
+      "restBetweenRoundsSecMin" : 75,
+      "rounds" : 3
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ss_curl_pushdown",
+    "kind" : "supersets",
+    "module" : "health",
+    "payload" : {
+      "exerciseIds" : [
+        "ex_ezcurl_3x8",
+        "ex_pushdown_3x8"
+      ],
+      "id" : "ss_curl_pushdown",
+      "name" : "EZ-Bar Curl + Rope Pushdown",
+      "restBetweenRoundsSec" : 90,
+      "restBetweenRoundsSecMin" : 75,
+      "rounds" : 3
+    }
+  },
+  {
+    "date" : null,
+    "id" : "oats",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "oats",
+      "macro" : {
+        "carb" : 57.299999999999997,
+        "fat" : 8.5,
+        "kcal" : 348,
+        "protein" : 10.6
+      },
+      "name" : "Oats 燕麦（干）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "flour",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "flour",
+      "macro" : {
+        "carb" : 73.5,
+        "fat" : 1.2,
+        "kcal" : 343,
+        "protein" : 9.5999999999999996
+      },
+      "name" : "Wheat Flour 面粉（干）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "rice",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "rice",
+      "macro" : {
+        "carb" : 75.900000000000006,
+        "fat" : 0.80000000000000004,
+        "kcal" : 338,
+        "protein" : 6.7999999999999998
+      },
+      "name" : "White Rice 白米（干）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "cookedrice",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "cookedrice",
+      "macro" : {
+        "carb" : 25.300000000000001,
+        "fat" : 0.29999999999999999,
+        "kcal" : 113,
+        "protein" : 2.2999999999999998
+      },
+      "name" : "Cooked White Rice 熟米饭",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "noodles",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "noodles",
+      "macro" : {
+        "carb" : 57.5,
+        "fat" : 18.600000000000001,
+        "kcal" : 437,
+        "protein" : 10
+      },
+      "name" : "Instant Noodles 方便面（干）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "pb",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "pb",
+      "macro" : {
+        "carb" : 5.7000000000000002,
+        "fat" : 52.5,
+        "kcal" : 607,
+        "protein" : 28
+      },
+      "macroTags" : [
+        "protein",
+        "fat"
+      ],
+      "name" : "Peanut Butter 花生酱",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "beef",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "beef",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 20,
+        "kcal" : 249,
+        "protein" : 17.199999999999999
+      },
+      "macroTags" : [
+        "protein",
+        "fat"
+      ],
+      "name" : "Ground Beef 80\/20 牛肉碎（生）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "chicken",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "chicken",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 2.6000000000000001,
+        "kcal" : 113,
+        "protein" : 22.5
+      },
+      "name" : "Ground Chicken Breast 鸡胸肉碎（生）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "banana",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "banana",
+      "macro" : {
+        "carb" : 22.800000000000001,
+        "fat" : 0.29999999999999999,
+        "kcal" : 98,
+        "protein" : 1.1000000000000001
+      },
+      "name" : "Banana 香蕉（去皮）",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "veg",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "veg",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0,
+        "kcal" : 0,
+        "protein" : 0
+      },
+      "name" : "Vegetables 蔬菜",
+      "unit" : {
+        "kind" : "per100g",
+        "label" : "100 g"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "egg",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "egg",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 5,
+        "kcal" : 69,
+        "protein" : 6
+      },
+      "macroTags" : [
+        "protein",
+        "fat"
+      ],
+      "name" : "Whole Egg 鸡蛋",
+      "unit" : {
+        "kind" : "piece",
+        "label" : "1 个"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "whey",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "whey",
+      "macro" : {
+        "carb" : 3,
+        "fat" : 1.5,
+        "kcal" : 122,
+        "protein" : 24
+      },
+      "name" : "Whey Protein 蛋白粉",
+      "unit" : {
+        "kind" : "scoop",
+        "label" : "1 scoop"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "creatine",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "creatine",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0,
+        "kcal" : 0,
+        "protein" : 0
+      },
+      "name" : "Creatine 肌酸",
+      "unit" : {
+        "kind" : "scoop",
+        "label" : "1 scoop"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "electro",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "electro",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0,
+        "kcal" : 0,
+        "protein" : 0
+      },
+      "name" : "Electrolyte 电解质",
+      "unit" : {
+        "kind" : "scoop",
+        "label" : "1 scoop"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "fishoil",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "fishoil",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0.80000000000000004,
+        "kcal" : 7,
+        "protein" : 0
+      },
+      "name" : "Fish Oil 鱼油",
+      "unit" : {
+        "kind" : "piece",
+        "label" : "1 个"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "multivit",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "multivit",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0,
+        "kcal" : 0,
+        "protein" : 0
+      },
+      "name" : "Multivitamin 多种维生素",
+      "unit" : {
+        "kind" : "piece",
+        "label" : "1 个"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "coffee",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "coffee",
+      "macro" : {
+        "carb" : 0,
+        "fat" : 0,
+        "kcal" : 0,
+        "protein" : 0
+      },
+      "name" : "Black Coffee 黑咖啡",
+      "unit" : {
+        "kind" : "scoop",
+        "label" : "1 scoop"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ing_g",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "supplement",
+      "id" : "ing_g",
+      "macro" : {
+        "carb" : 3,
+        "fat" : 1.5,
+        "kcal" : 120,
+        "protein" : 24
+      },
+      "macroTags" : [
+        "protein"
+      ],
+      "name" : "蛋白粉",
+      "unit" : {
+        "kind" : "scoop",
+        "label" : "1 scoop"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "ing_g2",
+    "kind" : "ingredients",
+    "module" : "health",
+    "payload" : {
+      "category" : "food",
+      "id" : "ing_g2",
+      "macro" : {
+        "carb" : 200,
+        "fat" : 60,
+        "kcal" : 2000,
+        "protein" : 150.5
+      },
+      "name" : "蛋",
+      "unit" : {
+        "kind" : "piece",
+        "label" : "1 个"
+      }
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "s_1123_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "s_1123_0",
+      "order" : 0,
+      "plannedMin" : 30,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Zone 2 Easy Run",
+      "type" : "run"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "s_1124_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "s_1124_0",
+      "order" : 0,
+      "plannedMin" : 40,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Interval Run",
+      "type" : "run"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "s_1125_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "s_1125_0",
+      "order" : 0,
+      "plannedMin" : 45,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Yoga",
+      "type" : "yoga",
+      "video" : {
+        "durationMin" : 45,
+        "title" : "45 min Yoga（示例链接，换成你的视频）",
+        "url" : "https:\/\/www.youtube.com\/watch?v=PRPyoga0045"
+      }
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "s_1125_1",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "s_1125_1",
+      "order" : 1,
+      "plannedMin" : 60,
+      "plannedStart" : "16:30",
+      "status" : "planned",
+      "title" : "Chest",
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "s_1126_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "s_1126_0",
+      "order" : 0,
+      "plannedMin" : 35,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Yoga",
+      "type" : "yoga",
+      "video" : {
+        "durationMin" : 35,
+        "title" : "35 min Yoga（示例链接，换成你的视频）",
+        "url" : "https:\/\/www.youtube.com\/watch?v=PRPyoga0035"
+      }
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "s_1126_1",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "s_1126_1",
+      "order" : 1,
+      "plannedMin" : 60,
+      "plannedStart" : "16:30",
+      "status" : "planned",
+      "title" : "Legs",
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "s_1127_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "s_1127_0",
+      "order" : 0,
+      "plannedMin" : 30,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Zone 2 Easy Run",
+      "type" : "run"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "s_1127_1",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "s_1127_1",
+      "order" : 1,
+      "plannedMin" : 60,
+      "plannedStart" : "16:30",
+      "status" : "planned",
+      "title" : "Back",
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "s_1128_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "s_1128_0",
+      "order" : 0,
+      "plannedMin" : 50,
+      "plannedMinMax" : 60,
+      "plannedStart" : "07:20",
+      "status" : "planned",
+      "title" : "Long Easy Run",
+      "type" : "run"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "s_1129_0",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "s_1129_0",
+      "order" : 0,
+      "plannedMin" : 40,
+      "plannedStart" : "08:00",
+      "status" : "planned",
+      "title" : "Recovery Yoga",
+      "type" : "yoga",
+      "video" : {
+        "durationMin" : 40,
+        "title" : "40 min Recovery Yoga（示例链接，换成你的视频）",
+        "url" : "https:\/\/www.youtube.com\/watch?v=PRPyoga0040"
+      }
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "s_1129_1",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "s_1129_1",
+      "order" : 1,
+      "plannedMin" : 90,
+      "plannedStart" : "16:30",
+      "status" : "planned",
+      "title" : "Shoulders + Arms",
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : "2026-12-01",
+    "id" : "s_g_yoga",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "activeSec" : 1860.5,
+      "completed" : true,
+      "date" : "2026-12-01",
+      "editedManually" : true,
+      "feel" : "steady",
+      "finishedAt" : "2026-12-01T07:31:00+09:00",
+      "id" : "s_g_yoga",
+      "note" : "好",
+      "order" : 0,
+      "plannedMin" : 30,
+      "plannedMinMax" : 40,
+      "plannedStart" : "07:00",
+      "startedAt" : "2026-12-01T07:00:00+09:00",
+      "status" : "done",
+      "title" : "Flow",
+      "type" : "yoga",
+      "video" : {
+        "durationMin" : 32,
+        "title" : "Flow",
+        "url" : "https:\/\/youtu.be\/abcdefghijk"
+      }
+    }
+  },
+  {
+    "date" : "2026-12-02",
+    "id" : "s_g_w",
+    "kind" : "sessions",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-12-02",
+      "id" : "s_g_w",
+      "order" : 1,
+      "status" : "done",
+      "type" : "weight"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1123_0_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "rx_z2_30",
+      "id" : "s_1123_0_w0",
+      "order" : 0,
+      "sessionId" : "s_1123_0",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1124_0_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "rx_int_4x3",
+      "id" : "s_1124_0_w0",
+      "order" : 0,
+      "sessionId" : "s_1124_0",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1125_1_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_bench_3x5",
+      "id" : "s_1125_1_w0",
+      "order" : 0,
+      "sessionId" : "s_1125_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1125_1_w1",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_incline_3x8",
+      "id" : "s_1125_1_w1",
+      "order" : 1,
+      "sessionId" : "s_1125_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1125_1_w2",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "id" : "s_1125_1_w2",
+      "order" : 2,
+      "sessionId" : "s_1125_1",
+      "status" : "planned",
+      "supersetExerciseId" : "ss_fly_scap"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1126_1_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_squat_3x5",
+      "id" : "s_1126_1_w0",
+      "order" : 0,
+      "sessionId" : "s_1126_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1126_1_w1",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_rdl_3x8",
+      "id" : "s_1126_1_w1",
+      "order" : 1,
+      "sessionId" : "s_1126_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1126_1_w2",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_bss_2x8s",
+      "id" : "s_1126_1_w2",
+      "order" : 2,
+      "sessionId" : "s_1126_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1127_0_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "rx_z2_30",
+      "id" : "s_1127_0_w0",
+      "order" : 0,
+      "sessionId" : "s_1127_0",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1127_1_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_pulldown_3x5",
+      "id" : "s_1127_1_w0",
+      "order" : 0,
+      "sessionId" : "s_1127_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1127_1_w1",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_csrow_3x8",
+      "id" : "s_1127_1_w1",
+      "order" : 1,
+      "sessionId" : "s_1127_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1127_1_w2",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "id" : "s_1127_1_w2",
+      "order" : 2,
+      "sessionId" : "s_1127_1",
+      "status" : "planned",
+      "supersetExerciseId" : "ss_facepull_reardelt"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1128_0_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "rx_long_50",
+      "id" : "s_1128_0_w0",
+      "order" : 0,
+      "sessionId" : "s_1128_0",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1129_1_w0",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_ohp_4x5",
+      "id" : "s_1129_1_w0",
+      "order" : 0,
+      "sessionId" : "s_1129_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1129_1_w1",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "exerciseId" : "ex_landmine_3x8s",
+      "id" : "s_1129_1_w1",
+      "order" : 1,
+      "sessionId" : "s_1129_1",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1129_1_w2",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "id" : "s_1129_1_w2",
+      "order" : 2,
+      "sessionId" : "s_1129_1",
+      "status" : "planned",
+      "supersetExerciseId" : "ss_lateral_revpec"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "s_1129_1_w3",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "id" : "s_1129_1_w3",
+      "order" : 3,
+      "sessionId" : "s_1129_1",
+      "status" : "planned",
+      "supersetExerciseId" : "ss_curl_pushdown"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "w_g_1",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "actual" : [
+        {
+          "exerciseId" : "ex_g_sr",
+          "sets" : [
+            {
+              "reps" : 8,
+              "restSec" : 90,
+              "rir" : 2,
+              "setIndex" : 0,
+              "weightKg" : 60
+            },
+            {
+              "reps" : 6,
+              "restSec" : 0,
+              "setIndex" : 1,
+              "weightKg" : 62.5
+            }
+          ],
+          "type" : "setsReps"
+        },
+        {
+          "exerciseId" : "ex_g_timed",
+          "sets" : [
+            {
+              "seconds" : 44.5,
+              "setIndex" : 0
+            }
+          ],
+          "type" : "timed"
+        },
+        {
+          "distanceKm" : 5.04,
+          "durationSec" : 1805,
+          "exerciseId" : "ex_g_run",
+          "heartLog" : [
+            {
+              "atSec" : 30,
+              "bpm" : 140,
+              "fromSec" : 0,
+              "toSec" : 60
+            }
+          ],
+          "speedLog" : [
+            {
+              "atSec" : 0,
+              "fromSec" : 0,
+              "inclinePct" : 1,
+              "speedKmh" : 8,
+              "toSec" : 600
+            }
+          ],
+          "type" : "run"
+        },
+        {
+          "durationSec" : 60,
+          "exerciseId" : "ex_g_run",
+          "heartLog" : [
+
+          ],
+          "speedLog" : [
+
+          ],
+          "type" : "run"
+        }
+      ],
+      "exerciseId" : "ex_g_sr",
+      "id" : "w_g_1",
+      "order" : 0,
+      "sessionId" : "s_g_w",
+      "status" : "done"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "w_g_2",
+    "kind" : "workouts",
+    "module" : "health",
+    "payload" : {
+      "id" : "w_g_2",
+      "order" : 1,
+      "sessionId" : "s_g_w",
+      "skipReason" : "累",
+      "status" : "skipped",
+      "supersetExerciseId" : "ss_x"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 3
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 45
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-23",
+    "id" : "2026-11-23:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-23",
+      "id" : "2026-11-23:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 117
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 155
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 35
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "id" : "2026-11-24:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 155
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 140
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 40
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "id" : "2026-11-25:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 133
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 140
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 40
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-26",
+    "id" : "2026-11-26:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-26",
+      "id" : "2026-11-26:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 133
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 140
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 40
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-27",
+    "id" : "2026-11-27:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-27",
+      "id" : "2026-11-27:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 133
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 30
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 155
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 35
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-28",
+    "id" : "2026-11-28:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-28",
+      "id" : "2026-11-28:dinner",
+      "items" : [
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 155
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:wakeup",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:wakeup",
+      "items" : [
+        {
+          "ingredientId" : "coffee",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "electro",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "wakeup",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:breakfast",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:breakfast",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 20
+        },
+        {
+          "ingredientId" : "pb",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "egg",
+          "qty" : 2
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 0.5
+        },
+        {
+          "ingredientId" : "fishoil",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "multivit",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "breakfast",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:lunch",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:lunch",
+      "items" : [
+        {
+          "ingredientId" : "chicken",
+          "qty" : 125
+        },
+        {
+          "ingredientId" : "rice",
+          "qty" : 106
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "lunch",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:preWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:preWorkout",
+      "items" : [
+        {
+          "ingredientId" : "banana",
+          "qty" : 120
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        },
+        {
+          "ingredientId" : "creatine",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "preWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:postWorkout",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:postWorkout",
+      "items" : [
+        {
+          "ingredientId" : "oats",
+          "qty" : 35
+        },
+        {
+          "ingredientId" : "whey",
+          "qty" : 1
+        }
+      ],
+      "mealSession" : "postWorkout",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-11-29",
+    "id" : "2026-11-29:dinner",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-29",
+      "id" : "2026-11-29:dinner",
+      "items" : [
+        {
+          "ingredientId" : "flour",
+          "qty" : 150
+        },
+        {
+          "ingredientId" : "chicken",
+          "qty" : 125
+        },
+        {
+          "ingredientId" : "beef",
+          "qty" : 250
+        },
+        {
+          "ingredientId" : "veg",
+          "qty" : null
+        }
+      ],
+      "mealSession" : "dinner",
+      "note" : "自制饺子",
+      "status" : "planned"
+    }
+  },
+  {
+    "date" : "2026-12-02",
+    "id" : "2026-12-02:mt_1",
+    "kind" : "meals",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-12-02",
+      "id" : "2026-12-02:mt_1",
+      "items" : [
+        {
+          "ingredientId" : "ing_g",
+          "qty" : 1.5
+        },
+        {
+          "ingredientId" : "ing_g2",
+          "qty" : null
+        }
+      ],
+      "logged" : {
+        "items" : [
+          {
+            "ingredientId" : "ing_g",
+            "qty" : 2
+          }
+        ],
+        "loggedAt" : "2026-12-02T15:00:00+09:00",
+        "macro" : {
+          "carb" : 200,
+          "fat" : 60,
+          "kcal" : 2000,
+          "protein" : 150.5
+        }
+      },
+      "mealSession" : "mt_1",
+      "note" : "加餐",
+      "skipped" : false,
+      "status" : "logged"
+    }
+  },
+  {
+    "date" : "2026-11-24",
+    "id" : "2026-11-24",
+    "kind" : "day_targets",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-24",
+      "macro" : {
+        "carb" : 200,
+        "fat" : 60,
+        "kcal" : 2000,
+        "protein" : 150.5
+      },
+      "note" : "练腿"
+    }
+  },
+  {
+    "date" : "2026-11-25",
+    "id" : "2026-11-25",
+    "kind" : "day_targets",
+    "module" : "health",
+    "payload" : {
+      "date" : "2026-11-25",
+      "macro" : {
+        "carb" : 200,
+        "fat" : 60,
+        "kcal" : 2000,
+        "protein" : 150.5
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "st_g",
+    "kind" : "session_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-12-01T10:00:00Z",
+      "id" : "st_g",
+      "items" : [
+        {
+          "exerciseId" : "ex_g_sr"
+        },
+        {
+          "supersetId" : "ss_x"
+        }
+      ],
+      "name" : "推",
+      "plannedMin" : 60,
+      "plannedStart" : "18:00",
+      "title" : "推",
+      "type" : "weight",
+      "uses" : 2
+    }
+  },
+  {
+    "date" : null,
+    "id" : "st_g2",
+    "kind" : "session_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-12-01T10:00:01Z",
+      "id" : "st_g2",
+      "items" : [
+
+      ],
+      "name" : "瑜伽",
+      "type" : "yoga",
+      "uses" : 0,
+      "video" : {
+        "durationMin" : 20,
+        "title" : "F",
+        "url" : "https:\/\/youtu.be\/abcdefghijk"
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "mt_g",
+    "kind" : "meal_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-12-01T10:00:00Z",
+      "id" : "mt_g",
+      "items" : [
+        {
+          "ingredientId" : "ing_g",
+          "qty" : null
+        }
+      ],
+      "name" : "早餐",
+      "uses" : 0
+    }
+  },
+  {
+    "date" : null,
+    "id" : "dt_g",
+    "kind" : "day_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-12-01T10:00:00Z",
+      "id" : "dt_g",
+      "meals" : [
+        {
+          "items" : [
+            {
+              "ingredientId" : "ing_g",
+              "qty" : 1
+            }
+          ],
+          "mealSession" : "breakfast",
+          "note" : "n"
+        }
+      ],
+      "name" : "练日",
+      "uses" : 1
+    }
+  },
+  {
+    "date" : null,
+    "id" : "wt_g",
+    "kind" : "week_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-12-01T10:00:00Z",
+      "days" : [
+        [
+          {
+            "items" : [
+
+            ],
+            "mealSession" : "lunch"
+          }
+        ],
+        [
+
+        ],
+        [
+
+        ],
+        [
+
+        ],
+        [
+
+        ],
+        [
+
+        ],
+        [
+
+        ]
+      ],
+      "id" : "wt_g",
+      "name" : "周",
+      "uses" : 0
+    }
+  },
+  {
+    "date" : null,
+    "id" : "mw_g",
+    "kind" : "macro_week_templates",
+    "module" : "health",
+    "payload" : {
+      "createdAt" : "2026-11-20T10:00:00Z",
+      "days" : [
+        {
+          "carb" : 200,
+          "fat" : 60,
+          "kcal" : 2000,
+          "protein" : 150.5
+        },
+        null,
+        {
+          "carb" : 200,
+          "fat" : 60,
+          "kcal" : 2000,
+          "protein" : 150.5
+        },
+        null,
+        null,
+        null,
+        null
+      ],
+      "id" : "mw_g",
+      "name" : "减脂周",
+      "uses" : 0
+    }
+  },
+  {
+    "date" : null,
+    "id" : "macroTarget",
+    "kind" : "meta",
+    "module" : "health",
+    "payload" : {
+      "macro" : {
+        "carb" : 200,
+        "fat" : 60,
+        "kcal" : 2000,
+        "protein" : 150.5
+      }
+    }
+  },
+  {
+    "date" : null,
+    "id" : "mealTypes",
+    "kind" : "meta",
+    "module" : "health",
+    "payload" : [
+      {
+        "builtIn" : true,
+        "hidden" : false,
+        "id" : "breakfast",
+        "name" : "早饭",
+        "order" : 0
+      },
+      {
+        "hidden" : true,
+        "id" : "mt_1",
+        "name" : "下午茶",
+        "order" : 1
+      }
+    ]
+  },
+  {
+    "date" : null,
+    "id" : "manualDietDays",
+    "kind" : "meta",
+    "module" : "health",
+    "payload" : [
+      "2026-11-24"
+    ]
+  },
+  {
+    "date" : null,
+    "id" : "unit",
+    "kind" : "meta",
+    "module" : "health",
+    "payload" : "lb"
+  },
+  {
+    "date" : null,
+    "id" : "calm",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : true,
+      "hidden" : false,
+      "id" : "calm",
+      "name" : "平静",
+      "order" : 0,
+      "symbol" : "◡"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "bright",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : true,
+      "hidden" : false,
+      "id" : "bright",
+      "name" : "开心",
+      "order" : 1,
+      "symbol" : "☼"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "energy",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : true,
+      "hidden" : false,
+      "id" : "energy",
+      "name" : "活力",
+      "order" : 2,
+      "symbol" : "ϟ"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "low",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : true,
+      "hidden" : false,
+      "id" : "low",
+      "name" : "低落",
+      "order" : 3,
+      "symbol" : "☁"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "quiet",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : true,
+      "hidden" : false,
+      "id" : "quiet",
+      "name" : "安静",
+      "order" : 4,
+      "symbol" : "☾"
+    }
+  },
+  {
+    "date" : null,
+    "id" : "m_own",
+    "kind" : "moods",
+    "module" : "mind",
+    "payload" : {
+      "builtIn" : false,
+      "color" : "sea",
+      "hidden" : false,
+      "id" : "m_own",
+      "name" : "平静",
+      "order" : 9,
+      "symbol" : "🌊"
+    }
+  },
+  {
+    "date" : "2026-12-18",
+    "id" : "e1",
+    "kind" : "entries",
+    "module" : "mind",
+    "payload" : {
+      "at" : 818692923.45678902,
+      "date" : "2026-12-18",
+      "id" : "e1",
+      "moodId" : "calm",
+      "text" : "一行",
+      "timeZone" : "Asia\/Tokyo"
+    }
+  },
+  {
+    "date" : "2026-12-18",
+    "id" : "e2",
+    "kind" : "entries",
+    "module" : "mind",
+    "payload" : {
+      "at" : 818692800,
+      "date" : "2026-12-18",
+      "id" : "e2",
+      "moodId" : "m_own",
+      "timeZone" : "Asia\/Tokyo"
+    }
+  }
+]

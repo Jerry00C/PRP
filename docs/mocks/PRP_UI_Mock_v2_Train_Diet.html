@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP Train & Diet</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#a8673e;--page:#e9ebe4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+header.page{max-width:1240px;margin:0 auto;padding:40px 16px 8px}
+header.page h1{font-size:28px;font-weight:600;letter-spacing:-.5px;margin:0 0 6px}
+header.page p{margin:0;color:var(--muted);font-size:14px;max-width:720px}
+.tag{display:inline-block;font-size:12px;padding:4px 10px;border-radius:20px;background:var(--lime);margin-top:12px}
+.gallery{max-width:1240px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-wrap:wrap;gap:36px 28px;justify-content:center}
+figure{margin:0;width:min(372px,100%)}
+figcaption{font-size:13px;color:var(--muted);margin:12px 4px 0}
+figcaption b{color:var(--ink);font-weight:600;display:block;font-size:14px;margin-bottom:2px}
+
+/* phone */
+.phone{background:var(--bg);border-radius:46px;border:10px solid #1d2420;height:780px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(30,40,35,.18)}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;flex:none}
+.island{width:96px;height:28px;border-radius:20px;background:#1d2420}
+.screen{flex:1;overflow:hidden;padding:4px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-size:19px;font-weight:650;letter-spacing:3px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px}
+h2{font-size:26px;font-weight:500;margin:4px 0 0;letter-spacing:-.3px}
+.caption{font-size:12px;color:var(--muted)}
+.card{background:var(--paper);border-radius:20px;padding:16px 17px;display:flex;flex-direction:column;gap:9px}
+.card.done{background:var(--lime)}
+.card.dark{background:var(--ink);color:var(--paper)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-size:20px;font-weight:500;letter-spacing:-.2px}
+.items{font-size:13px;color:var(--muted);display:grid;gap:3px}
+.pill{font-size:12px;padding:6px 10px;border-radius:11px;background:var(--lime);white-space:nowrap}
+.btn{background:var(--accent);color:var(--paper);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;align-self:flex-start}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.week{display:flex;gap:6px}
+.day{flex:1;background:var(--soft);border-radius:14px;padding:9px 0;text-align:center;font-size:11px}
+.day b{display:block;font-size:19px;font-weight:500;margin:3px 0}
+.day.sel{background:var(--accent);color:var(--paper)}
+.tabbar{flex:none;display:flex;gap:4px;padding:8px 14px 22px;border-top:1px solid var(--line);background:var(--bg)}
+.tab{flex:1;text-align:center;font-size:11px;padding:7px 0;border-radius:13px;color:var(--ink)}
+.tab i{display:block;font-style:normal;font-size:17px;margin-bottom:2px}
+.tab.on{background:var(--lime)}
+
+/* session */
+.sessionbar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.timer{font:600 30px/1.1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.5px}
+.progress{display:flex;gap:5px}.progress span{flex:1;height:6px;border-radius:4px;background:var(--lime)}.progress span.on{background:var(--accent)}
+.big{font-size:27px;font-weight:500;letter-spacing:-.3px;margin:0}
+.hist{display:flex;gap:10px}.hist div{flex:1;background:var(--soft);border-radius:12px;padding:9px 11px;font-size:12px}.hist b{display:block;font-size:14px;font-weight:500;margin-top:2px}
+.set{background:var(--soft);border-radius:12px;padding:9px 11px;display:grid;gap:7px}
+.set.ok{background:var(--lime)}
+.inputs{display:grid;grid-template-columns:1fr 1fr .7fr 32px;gap:6px;align-items:center}
+.field{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px;min-height:31px}
+.field.empty{color:#a4aba2}
+.check{width:28px;height:28px;border-radius:7px;border:2px solid var(--ink);display:grid;place-items:center;font-size:15px}
+.check.on{background:var(--ink);color:var(--paper)}
+.bottom{flex:none;display:flex;justify-content:space-between;padding:12px 20px 26px;background:var(--bg)}
+.stage{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.stage:last-child{border:0}
+.now{background:var(--lime);border-radius:10px;padding:8px 10px;font-size:13px}
+
+/* diet */
+.datenav{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}.seg span{flex:1;text-align:center;font-size:13px;padding:5px;border-radius:8px}.seg span.on{background:var(--paper)}
+.metric{font-size:24px;font-weight:600;letter-spacing:-.4px}
+.macros{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.macros b{display:block;color:var(--ink);font-size:14px;font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}.kv span:nth-child(even){text-align:right;font-weight:500}
+.meal-head{display:flex;justify-content:space-between;align-items:flex-start}
+.meal-head .caption{display:block}
+.meal-title{font-size:20px;font-weight:600}
+.food{display:flex;justify-content:space-between;font-size:13.5px}.food small{display:block;font-size:11px;color:var(--muted)}
+.incomplete{color:var(--warn)}
+.options{display:grid;gap:6px}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:11px;padding:8px 10px;font-size:13px;text-align:left;width:100%}
+.opt.on{border-color:var(--accent);background:var(--lime)}
+.scroll{overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px;flex:1;margin:0 -20px;padding:0 20px 8px}
+.scroll::-webkit-scrollbar{display:none}
+.note{font-size:12px;color:var(--muted)}
+@media (max-width:420px){.phone{border-width:6px;border-radius:36px;height:720px}}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>PRP · Train & Diet 界面示意</h1>
+  <p>按当前 App 的 SwiftUI 界面绘制：一天多个 Session、混合类型训练项目、每日独立饮食和 Dinner 替代选项。null 显示为“待定 / —”，未知营养显示“不完整”。</p>
+  <span class="tag">示例数据 · 仅用于界面展示，不是训练或饮食建议</span>
+</header>
+
+<main class="gallery">
+
+<!-- 1 Train overview -->
+<figure>
+<div class="phone">
+  <div class="status"><span>16:42</span><span class="island"></span><span>100%</span></div>
+  <div class="screen">
+    <div class="top"><span class="wordmark">PRP</span><span class="lock" aria-hidden="true">🔒</span></div>
+    <h2>Train</h2>
+    <div class="scroll">
+    <div class="caption">2026-11-20 · Sessions finished · 1/2</div>
+    <div class="card done">
+      <div class="caption">07:00</div>
+      <div class="row"><span class="title">Morning run</span><span class="pill">✓ Finished</span></div>
+      <div class="items"><span>main · Easy run · cardio · 50–60 分钟</span><span>实际 54:12 · 8.6 km</span></div>
+    </div>
+    <div class="card">
+      <div class="caption">16:00</div>
+      <div class="row"><span class="title">Afternoon mixed</span><span class="caption">进行中 · 2/4</span></div>
+      <div class="items">
+        <span>warmup · Yoga flow · yoga · 10 分钟</span>
+        <span>main · Squat · strength · 3 组</span>
+        <span>main · Intervals · cardio · 15 分钟</span>
+        <span>cooldown · Breathing · meditation · 5 分钟</span>
+      </div>
+      <button class="btn">Resume ↗</button>
+    </div>
+    <div class="row caption" style="margin-top:2px"><span>←</span><span>2026-11-20 — 2026-11-26</span><span>→</span></div>
+    <div class="week">
+      <div class="day sel">Fri<b>20</b>◐</div><div class="day">Sat<b>21</b>·</div><div class="day">Sun<b>22</b>–</div><div class="day">Mon<b>23</b>·</div><div class="day">Tue<b>24</b>·</div>
+    </div>
+    <div class="note">✓ 全部完成 · ◐ 部分完成 · – 休息日 · · 未完成 / 无计划</div>
+    </div>
+  </div>
+  <nav class="tabbar"><span class="tab"><i>⌂</i>Home</span><span class="tab on"><i>↗</i>Train</span><span class="tab"><i>◐</i>Diet</span><span class="tab"><i>∿</i>Body</span></nav>
+</div>
+<figcaption><b>Train · 今日概览</b>同一天两个独立 Session，各自显示 Finished / Resume；日状态区分部分完成与全部完成（页面内可滚动查看周视图）。</figcaption>
+</figure>
+
+<!-- 2 Session strength -->
+<figure>
+<div class="phone">
+  <div class="status"><span>16:42</span><span class="island"></span><span>100%</span></div>
+  <div class="screen">
+    <div class="sessionbar"><span>‹ Exit</span><span class="caption">Afternoon mixed</span><span>kg ⇄</span></div>
+    <div class="card dark"><div class="row"><span>Session</span><span class="caption" style="color:var(--lime)">● Live</span></div><div class="timer">23:41</div></div>
+    <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    <div class="caption">2 / 4 · main</div>
+    <p class="big">Squat</p>
+    <div class="hist"><div>Last<b>60 kg × 10</b>2026-11-17</div><div>Max<b>70 kg × 6</b>2026-11-10</div></div>
+    <div class="set ok">
+      <div class="caption">1 · 推荐 待定 × 8–12 · RIR 3</div>
+      <div class="inputs"><span class="field">60</span><span class="field">10</span><span class="field">3</span><span class="check on">✓</span></div>
+    </div>
+    <div class="set">
+      <div class="caption">2 · 推荐 0 kg × 8–12 · RIR —</div>
+      <div class="inputs"><span class="field empty">实际 kg</span><span class="field empty">实际次数</span><span class="field empty">RIR</span><span class="check"></span></div>
+    </div>
+    <div class="set">
+      <div class="caption">3 · 推荐 待定 × 8–12 · RIR 2</div>
+      <div class="inputs"><span class="field empty">实际 kg</span><span class="field empty">实际次数</span><span class="field empty">RIR</span><span class="check"></span></div>
+    </div>
+    <div class="row" style="font-size:14px"><span>Rest · 01:12</span><span class="caption">未填写的组不会被自动完成</span></div>
+  </div>
+  <div class="bottom"><button class="btn">← Back</button><button class="btn">Next →</button></div>
+</div>
+<figcaption><b>Session · 力量项目页</b>全屏、隐藏 Tab。推荐重量“待定”与明确 0 kg 区分；实际值不继承推荐值，空着就是 —。</figcaption>
+</figure>
+
+<!-- 3 Session intervals -->
+<figure>
+<div class="phone">
+  <div class="status"><span>16:49</span><span class="island"></span><span>99%</span></div>
+  <div class="screen">
+    <div class="sessionbar"><span>‹ Exit</span><span class="caption">Afternoon mixed</span><span>kg ⇄</span></div>
+    <div class="card dark"><div class="row"><span>Session</span><span class="caption" style="color:var(--lime)">● Live</span></div><div class="timer">30:21</div></div>
+    <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+    <div class="caption">3 / 4 · main</div>
+    <p class="big">Intervals</p>
+    <div class="card">
+      <div class="row"><span>计划 15 分钟</span><span class="caption">距离 · 待定</span></div>
+      <div class="caption">3 rounds · 15 分钟</div>
+      <div>
+        <div class="stage"><span>Easy</span><span>3 分钟 · easy</span></div>
+        <div class="stage"><span>Brisk</span><span>2 分钟 · brisk</span></div>
+      </div>
+    </div>
+    <div class="timer" style="font-size:34px">计时 06:40</div>
+    <div class="now">2/3 · Brisk · brisk · 剩余 80s</div>
+    <span class="field empty">实际秒数 · 未填写为 —</span>
+    <span class="field empty">实际米数 · 可留空</span>
+    <div class="row"><button class="btn ghost" disabled>Start timer</button><button class="btn ghost">Complete using timer</button></div>
+  </div>
+  <div class="bottom"><button class="btn">← Back</button><button class="btn">Next →</button></div>
+</div>
+<figcaption><b>Session · 间歇项目页</b>阶段按顺序与轮次计算；计时基于保存的时间戳，后台或重启后可恢复。只有最后一个项目显示 Finish。</figcaption>
+</figure>
+
+<!-- 4 Diet complete day -->
+<figure>
+<div class="phone">
+  <div class="status"><span>12:05</span><span class="island"></span><span>100%</span></div>
+  <div class="screen">
+    <div class="top"><span class="wordmark">PRP</span><span class="lock" aria-hidden="true">🔒</span></div>
+    <h2>Diet</h2>
+    <div class="datenav"><span>‹</span><span>2026-11-20</span><span>›</span></div>
+    <div class="seg"><span class="on">Meals</span><span>Prep</span></div>
+    <div class="scroll">
+      <div class="card">
+        <div class="caption">已摄入 · 2026-11-20</div>
+        <div class="metric">527 / 2000 kcal</div>
+        <div class="macros"><span>Protein<b>28 g</b></span><span>Carbs<b>53 g</b></span><span>Fat<b>22 g</b></span></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>每日目标</span><span>2000 kcal</span><span>计划摄入</span><span id="planned">1798 kcal</span><span>实际剩余</span><span>1473 kcal</span></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">08:30</span><span class="meal-title">Breakfast</span></div><span class="caption">✓ Logged</span></div>
+        <div class="food"><span>燕麦<small>Inventory</small></span><span>60 g</span></div>
+        <div class="food"><span>鸡蛋<small>External · 非库存</small></span><span>2 piece</span></div>
+        <div class="food"><span>牛奶<small>External · 非库存</small></span><span>250 ml</span></div>
+        <div class="row"><span class="metric" style="font-size:20px">527 kcal</span><button class="btn ghost">Undo</button></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">12:30</span><span class="meal-title">Lunch</span></div><span class="caption">Draft</span></div>
+        <div class="food"><span>米饭（熟）<small>External · 非库存</small></span><span>200 g</span></div>
+        <div class="food"><span>鸡胸肉（熟）<small>Inventory</small></span><span>150 g</span></div>
+        <div class="food"><span>西兰花<small>External · 非库存</small></span><span>150 g</span></div>
+        <div class="row"><span class="metric" style="font-size:20px">531 kcal</span><button class="btn">Log ✓</button></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">15:30</span><span class="meal-title">Pre-workout</span></div><span class="caption">Draft</span></div>
+        <div class="food"><span>香蕉<small>External · 非库存</small></span><span>1 piece</span></div>
+        <div class="food"><span>希腊酸奶<small>External · 非库存</small></span><span>150 g</span></div>
+        <div class="row"><span class="metric" style="font-size:20px">251 kcal</span><button class="btn">Log ✓</button></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">19:00</span><span class="meal-title">Dinner</span></div><span class="caption">Draft</span></div>
+        <div class="caption">Dinner 计划额度 · 其他餐实际或草稿</div>
+        <div class="metric">691 kcal</div>
+        <div class="macros"><span>Protein<b>21 g</b></span><span>Carbs<b>83 g</b></span><span>Fat<b>25 g</b></span></div>
+        <div class="caption">Dinner alternatives · 只计入所选项</div>
+        <div class="options" role="radiogroup" aria-label="Dinner alternatives">
+          <button class="opt on" role="radio" aria-checked="true" data-kcal="489" data-items="三文鱼 150 g · 土豆 200 g · 菠菜 100 g"><span>Option A · 三文鱼土豆</span><span>489 kcal</span></button>
+          <button class="opt" role="radio" aria-checked="false" data-kcal="645" data-items="牛肉 120 g · 面条（熟）250 g"><span>Option B · 牛肉面</span><span>645 kcal</span></button>
+        </div>
+        <div class="food"><span id="dinner-items">三文鱼 150 g · 土豆 200 g · 菠菜 100 g</span></div>
+        <div class="row"><span class="metric" style="font-size:20px" id="dinner-kcal">489 kcal</span><button class="btn">Log ✓</button></div>
+        <div class="note">选择只更改草稿；已记录摄入需 Update log。</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabbar"><span class="tab"><i>⌂</i>Home</span><span class="tab"><i>↗</i>Train</span><span class="tab on"><i>◐</i>Diet</span><span class="tab"><i>∿</i>Body</span></nav>
+</div>
+<figcaption><b>Diet · 训练日</b>目标、计划、实际、Dinner 额度和实际剩余分开显示。点 Dinner 选项可看计划摄入如何只计入所选项（页面内可滚动）。</figcaption>
+</figure>
+
+<!-- 5 Diet incomplete day -->
+<figure>
+<div class="phone">
+  <div class="status"><span>09:10</span><span class="island"></span><span>100%</span></div>
+  <div class="screen">
+    <div class="top"><span class="wordmark">PRP</span><span class="lock" aria-hidden="true">🔒</span></div>
+    <h2>Diet</h2>
+    <div class="datenav"><span>‹</span><span>2026-11-21</span><span>›</span></div>
+    <div class="seg"><span class="on">Meals</span><span>Prep</span></div>
+    <div class="scroll">
+      <div class="card">
+        <div class="caption">已摄入 · 2026-11-21</div>
+        <div class="metric">0 / 1800 kcal</div>
+        <div class="macros"><span>Protein<b>0 g</b></span><span>Carbs<b>0 g</b></span><span>Fat<b>0 g</b></span></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>每日目标</span><span>1800 kcal</span><span>计划摄入</span><span class="incomplete">— · 不完整</span><span>实际剩余</span><span>1800 kcal</span></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">08:30</span><span class="meal-title">Breakfast</span></div><span class="caption">Draft</span></div>
+        <div class="food"><span>燕麦<small>External · 非库存</small></span><span class="incomplete">待定 g</span></div>
+        <div class="food"><span>鸡蛋<small>External · 非库存</small></span><span>2 piece</span></div>
+        <div class="row"><span class="metric incomplete" style="font-size:20px">— · 不完整</span><button class="btn" disabled>Log ✓</button></div>
+        <div class="note">份量未确认时不能 Log，App 不会替你估算。</div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">12:30</span><span class="meal-title">Lunch</span></div><span class="caption">Draft</span></div>
+        <div class="food"><span>外卖便当 · 营养未知<small>External · 非库存</small></span><span>1 piece</span></div>
+        <div class="macros"><span>Protein<b class="incomplete">— · 不完整</b></span><span>Carbs<b class="incomplete">— · 不完整</b></span><span>Fat<b class="incomplete">— · 不完整</b></span></div>
+        <div class="row"><span class="metric incomplete" style="font-size:20px">— · 不完整</span><button class="btn">Log ✓</button></div>
+      </div>
+      <div class="card">
+        <div class="meal-head"><div><span class="caption">FLEXIBLE</span><span class="meal-title">Dinner</span></div><span class="caption">Draft</span></div>
+        <div class="caption">Dinner 计划额度 · 其他餐实际或草稿</div>
+        <div class="metric incomplete">— · 不完整</div>
+        <div class="caption">Dinner draft · 可自由安排</div>
+        <div class="note">其他餐有未知值时不显示看似精确的余量。</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabbar"><span class="tab"><i>⌂</i>Home</span><span class="tab"><i>↗</i>Train</span><span class="tab on"><i>◐</i>Diet</span><span class="tab"><i>∿</i>Body</span></nav>
+</div>
+<figcaption><b>Diet · 恢复日（含未知数据）</b>每天目标独立（1800 kcal）。份量待定和营养未知会传播为“不完整”，不会被当成 0。</figcaption>
+</figure>
+
+</main>
+<script>
+// Dinner alternatives: only the selected option counts toward planned intake (others 1309 kcal).
+document.querySelectorAll('.opt').forEach(function(option){
+  option.addEventListener('click',function(){
+    document.querySelectorAll('.opt').forEach(function(o){o.classList.remove('on');o.setAttribute('aria-checked','false')});
+    option.classList.add('on');option.setAttribute('aria-checked','true');
+    var kcal=Number(option.dataset.kcal);
+    document.getElementById('dinner-kcal').textContent=kcal+' kcal';
+    document.getElementById('dinner-items').textContent=option.dataset.items;
+    document.getElementById('planned').textContent=(1309+kcal)+' kcal';
+  });
+});
+</script>
+</body>
+</html>

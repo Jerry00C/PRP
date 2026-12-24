@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prp.local/contracts/prp_backup.v2.schema.json",
+  "title": "prp_backup",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "type": {
+      "const": "prp_backup"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "app_version": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "database_version": {
+      "enum": [
+        7,
+        8,
+        9
+      ]
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "null"
+            ]
+          }
+        },
+        "minItems": 0,
+        "maxItems": 200000
+      },
+      "required": [
+        "profiles",
+        "app_settings",
+        "exercises",
+        "foods",
+        "plans",
+        "plan_versions",
+        "mood_entries",
+        "workout_templates",
+        "workout_template_exercises",
+        "workout_target_sets",
+        "scheduled_workouts",
+        "workout_sessions",
+        "session_segments",
+        "session_exercises",
+        "workout_sets",
+        "meal_templates",
+        "meal_template_items",
+        "daily_nutrition_targets",
+        "daily_meals",
+        "meal_draft_items",
+        "meal_intakes",
+        "intake_items",
+        "prep_batches",
+        "operations",
+        "inventory_movements",
+        "shopping_items",
+        "body_weight_entries",
+        "import_jobs",
+        "export_jobs",
+        "training_days_v2",
+        "scheduled_sessions_v2",
+        "session_runs_v2",
+        "daily_meal_choices_v2",
+        "daily_meal_templates_v2"
+      ],
+      "minProperties": 34,
+      "maxProperties": 36
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "exported_at",
+    "app_version",
+    "database_version",
+    "checksum",
+    "tables"
+  ],
+  "additionalProperties": false,
+  "$comment": "Logical complete database backup. Every table/column is checked against a staged database of the same version (7–9; 8 adds session_runs_v2.feel; 9 adds exercise_library, saved_meals and foods.origin); prescription/actual/options/template JSON strings use internal Codable camelCase. Checksum covers tables, not header. Restore validates typed payloads and foreign keys; schema-1/database-1–6 backups migrate before replacement."
+}

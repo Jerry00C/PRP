@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 5,
+  "type": "prp_library",
+  "categories": [
+    {
+      "id": "cat_easy",
+      "name": "Zone 2 Easy Run",
+      "type": "run",
+      "targetMuscle": [
+        "有氧"
+      ],
+      "cue": "能完整说话的强度，RPE 3–4",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_interval",
+      "name": "Interval Run",
+      "type": "run",
+      "targetMuscle": [
+        "有氧",
+        "速度"
+      ],
+      "cue": "快段 RPE 7–8，恢复段低强度慢跑",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_long",
+      "name": "Long Easy Run",
+      "type": "run",
+      "targetMuscle": [
+        "有氧",
+        "耐力"
+      ],
+      "cue": "全程轻松，RPE 3–4",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_bench",
+      "name": "Barbell Bench Press",
+      "type": "weight",
+      "targetMuscle": [
+        "胸",
+        "三头"
+      ],
+      "cue": "肩胛后收下沉，杠铃落在胸中下部",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_incline",
+      "name": "Incline Dumbbell Press",
+      "type": "weight",
+      "targetMuscle": [
+        "上胸",
+        "肩"
+      ],
+      "cue": "凳角约 30°",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_fly",
+      "name": "Cable Chest Fly",
+      "type": "weight",
+      "targetMuscle": [
+        "胸"
+      ],
+      "cue": "手肘微屈，像抱树一样合拢",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_scappush",
+      "name": "Scapular Push-Up",
+      "type": "weight",
+      "targetMuscle": [
+        "前锯肌",
+        "肩胛"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_squat",
+      "name": "Barbell Back Squat",
+      "type": "weight",
+      "targetMuscle": [
+        "股四头",
+        "臀"
+      ],
+      "cue": "膝盖跟随脚尖，下到大腿平行",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_rdl",
+      "name": "Romanian Deadlift",
+      "type": "weight",
+      "targetMuscle": [
+        "腿后侧",
+        "臀"
+      ],
+      "cue": "髋部后推，杠贴腿走",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_bss",
+      "name": "Bulgarian Split Squat",
+      "type": "weight",
+      "targetMuscle": [
+        "股四头",
+        "臀"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_pulldown",
+      "name": "Lat Pulldown",
+      "type": "weight",
+      "targetMuscle": [
+        "背阔"
+      ],
+      "cue": "胸口上挺，拉到锁骨附近",
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_csrow",
+      "name": "Chest-Supported Row",
+      "type": "weight",
+      "targetMuscle": [
+        "中背"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_facepull",
+      "name": "Face Pull",
+      "type": "weight",
+      "targetMuscle": [
+        "后束",
+        "肩袖"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_reardelt",
+      "name": "Rear Delt Fly",
+      "type": "weight",
+      "targetMuscle": [
+        "后束"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_ohp",
+      "name": "Standing Overhead Press",
+      "type": "weight",
+      "targetMuscle": [
+        "肩",
+        "三头"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_landmine",
+      "name": "Half-Kneeling Landmine Press",
+      "type": "weight",
+      "targetMuscle": [
+        "肩",
+        "上胸"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_lateral",
+      "name": "Dumbbell Lateral Raise",
+      "type": "weight",
+      "targetMuscle": [
+        "中束"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_revpec",
+      "name": "Reverse Pec Deck",
+      "type": "weight",
+      "targetMuscle": [
+        "后束"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_ezcurl",
+      "name": "EZ-Bar Curl",
+      "type": "weight",
+      "targetMuscle": [
+        "二头"
+      ],
+      "prKg": null,
+      "video": null
+    },
+    {
+      "id": "cat_pushdown",
+      "name": "Rope Triceps Pushdown",
+      "type": "weight",
+      "targetMuscle": [
+        "三头"
+      ],
+      "prKg": null,
+      "video": null
+    }
+  ],
+  "exercises": [
+    {
+      "id": "rx_z2_30",
+      "categoryId": "cat_easy",
+      "name": "30 min · Z2",
+      "setting": {
+        "type": "run",
+        "segments": [
+          {
+            "name": "Warm-up",
+            "minutes": 5,
+            "note": "快走、轻松慢跑"
+          },
+          {
+            "name": "Zone 2 Easy Run",
+            "minutes": 20,
+            "note": "Zone 2 · RPE 3–4"
+          },
+          {
+            "name": "Cooldown",
+            "minutes": 5,
+            "note": "慢跑逐步过渡到步行"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rx_int_4x3",
+      "categoryId": "cat_interval",
+      "name": "4 × 3 min · RPE 7–8",
+      "setting": {
+        "type": "run",
+        "segments": [
+          {
+            "name": "Warm-up",
+            "minutes": 10,
+            "note": "Easy Jog + 动态活动"
+          },
+          {
+            "name": "Interval 1",
+            "minutes": 3,
+            "note": "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "name": "Recovery Jog 1",
+            "minutes": 3,
+            "note": "组间低强度慢跑"
+          },
+          {
+            "name": "Interval 2",
+            "minutes": 3,
+            "note": "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "name": "Recovery Jog 2",
+            "minutes": 3,
+            "note": "组间低强度慢跑"
+          },
+          {
+            "name": "Interval 3",
+            "minutes": 3,
+            "note": "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "name": "Recovery Jog 3",
+            "minutes": 3,
+            "note": "组间低强度慢跑"
+          },
+          {
+            "name": "Interval 4",
+            "minutes": 3,
+            "note": "工作段逐渐接近 Zone 4–5 · RPE 7–8"
+          },
+          {
+            "name": "Cooldown",
+            "minutes": 9,
+            "note": "Easy Jog → Walk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rx_long_50",
+      "categoryId": "cat_long",
+      "name": "50–60 min · Long",
+      "setting": {
+        "type": "run",
+        "segments": [
+          {
+            "name": "Warm-up",
+            "minutes": 5,
+            "note": "快走、轻松慢跑"
+          },
+          {
+            "name": "Long Easy Run",
+            "minutes": 40,
+            "minutesMax": 50,
+            "note": "Zone 2 · RPE 3–4"
+          },
+          {
+            "name": "Cooldown",
+            "minutes": 5,
+            "note": "慢跑、步行"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex_bench_3x5",
+      "categoryId": "cat_bench",
+      "name": "3×5 @ RIR 3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 5,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 180
+      }
+    },
+    {
+      "id": "ex_incline_3x8",
+      "categoryId": "cat_incline",
+      "name": "3×8 @ RIR 2–3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 90,
+        "rirMin": 2
+      }
+    },
+    {
+      "id": "ex_fly_2x12",
+      "categoryId": "cat_fly",
+      "name": "2×12 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0
+      }
+    },
+    {
+      "id": "ex_scappush_2x12",
+      "categoryId": "cat_scappush",
+      "name": "2×12",
+      "setting": {
+        "type": "setsReps",
+        "sets": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": null,
+        "restSec": 0,
+        "bodyweight": true
+      }
+    },
+    {
+      "id": "ex_squat_3x5",
+      "categoryId": "cat_squat",
+      "name": "3×5 @ RIR 3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 5,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 180
+      }
+    },
+    {
+      "id": "ex_rdl_3x8",
+      "categoryId": "cat_rdl",
+      "name": "3×8 @ RIR 2–3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 120,
+        "rirMin": 2
+      }
+    },
+    {
+      "id": "ex_bss_2x8s",
+      "categoryId": "cat_bss",
+      "name": "2×8/侧 @ RIR 3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 2,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 90,
+        "perSide": true
+      }
+    },
+    {
+      "id": "ex_pulldown_3x5",
+      "categoryId": "cat_pulldown",
+      "name": "3×5 @ RIR 3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 5,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 180
+      }
+    },
+    {
+      "id": "ex_csrow_3x8",
+      "categoryId": "cat_csrow",
+      "name": "3×8 @ RIR 2–3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 90,
+        "rirMin": 2
+      }
+    },
+    {
+      "id": "ex_facepull_2x12",
+      "categoryId": "cat_facepull",
+      "name": "2×12 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0
+      }
+    },
+    {
+      "id": "ex_reardelt_2x12",
+      "categoryId": "cat_reardelt",
+      "name": "2×12 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0
+      }
+    },
+    {
+      "id": "ex_ohp_4x5",
+      "categoryId": "cat_ohp",
+      "name": "4×5 @ RIR 3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 4,
+        "reps": 5,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 180
+      }
+    },
+    {
+      "id": "ex_landmine_3x8s",
+      "categoryId": "cat_landmine",
+      "name": "3×8/侧 @ RIR 2–3",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 3,
+        "restSec": 90,
+        "rirMin": 2,
+        "perSide": true
+      }
+    },
+    {
+      "id": "ex_lateral_3x12",
+      "categoryId": "cat_lateral",
+      "name": "3×12–15 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0,
+        "repsMax": 15
+      }
+    },
+    {
+      "id": "ex_revpec_3x12",
+      "categoryId": "cat_revpec",
+      "name": "3×12–15 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0,
+        "repsMax": 15
+      }
+    },
+    {
+      "id": "ex_ezcurl_3x8",
+      "categoryId": "cat_ezcurl",
+      "name": "3×8–12 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0,
+        "repsMax": 12
+      }
+    },
+    {
+      "id": "ex_pushdown_3x8",
+      "categoryId": "cat_pushdown",
+      "name": "3×8–12 @ RIR 2",
+      "setting": {
+        "type": "setsReps",
+        "sets": 3,
+        "reps": 8,
+        "weightKg": 0,
+        "rir": 2,
+        "restSec": 0,
+        "repsMax": 12
+      }
+    }
+  ],
+  "supersets": [
+    {
+      "id": "ss_fly_scap",
+      "name": "Cable Chest Fly + Scapular Push-Up",
+      "exerciseIds": [
+        "ex_fly_2x12",
+        "ex_scappush_2x12"
+      ],
+      "rounds": 2,
+      "restBetweenRoundsSec": 75
+    },
+    {
+      "id": "ss_facepull_reardelt",
+      "name": "Face Pull + Rear Delt Fly",
+      "exerciseIds": [
+        "ex_facepull_2x12",
+        "ex_reardelt_2x12"
+      ],
+      "rounds": 2,
+      "restBetweenRoundsSec": 75
+    },
+    {
+      "id": "ss_lateral_revpec",
+      "name": "Lateral Raise + Reverse Pec Deck",
+      "exerciseIds": [
+        "ex_lateral_3x12",
+        "ex_revpec_3x12"
+      ],
+      "rounds": 3,
+      "restBetweenRoundsSec": 90,
+      "restBetweenRoundsSecMin": 75
+    },
+    {
+      "id": "ss_curl_pushdown",
+      "name": "EZ-Bar Curl + Rope Pushdown",
+      "exerciseIds": [
+        "ex_ezcurl_3x8",
+        "ex_pushdown_3x8"
+      ],
+      "rounds": 3,
+      "restBetweenRoundsSec": 90,
+      "restBetweenRoundsSecMin": 75
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "oats",
+      "name": "Oats 燕麦（干）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 348,
+        "protein": 10.6,
+        "carb": 57.3,
+        "fat": 8.5
+      }
+    },
+    {
+      "id": "flour",
+      "name": "Wheat Flour 面粉（干）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 343,
+        "protein": 9.6,
+        "carb": 73.5,
+        "fat": 1.2
+      }
+    },
+    {
+      "id": "rice",
+      "name": "White Rice 白米（干）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 338,
+        "protein": 6.8,
+        "carb": 75.9,
+        "fat": 0.8
+      }
+    },
+    {
+      "id": "cookedrice",
+      "name": "Cooked White Rice 熟米饭",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 113,
+        "protein": 2.3,
+        "carb": 25.3,
+        "fat": 0.3
+      }
+    },
+    {
+      "id": "noodles",
+      "name": "Instant Noodles 方便面（干）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 437,
+        "protein": 10,
+        "carb": 57.5,
+        "fat": 18.6
+      }
+    },
+    {
+      "id": "pb",
+      "name": "Peanut Butter 花生酱",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 607,
+        "protein": 28,
+        "carb": 5.7,
+        "fat": 52.5
+      },
+      "macroTags": [
+        "protein",
+        "fat"
+      ]
+    },
+    {
+      "id": "beef",
+      "name": "Ground Beef 80/20 牛肉碎（生）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 249,
+        "protein": 17.2,
+        "carb": 0,
+        "fat": 20
+      },
+      "macroTags": [
+        "protein",
+        "fat"
+      ]
+    },
+    {
+      "id": "chicken",
+      "name": "Ground Chicken Breast 鸡胸肉碎（生）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 113,
+        "protein": 22.5,
+        "carb": 0,
+        "fat": 2.6
+      }
+    },
+    {
+      "id": "banana",
+      "name": "Banana 香蕉（去皮）",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 98,
+        "protein": 1.1,
+        "carb": 22.8,
+        "fat": 0.3
+      }
+    },
+    {
+      "id": "veg",
+      "name": "Vegetables 蔬菜",
+      "category": "food",
+      "unit": {
+        "kind": "per100g",
+        "label": "100 g"
+      },
+      "macro": {
+        "kcal": 0,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0
+      }
+    },
+    {
+      "id": "egg",
+      "name": "Whole Egg 鸡蛋",
+      "category": "food",
+      "unit": {
+        "kind": "piece",
+        "label": "1 个"
+      },
+      "macro": {
+        "kcal": 69,
+        "protein": 6,
+        "carb": 0,
+        "fat": 5
+      },
+      "macroTags": [
+        "protein",
+        "fat"
+      ]
+    },
+    {
+      "id": "whey",
+      "name": "Whey Protein 蛋白粉",
+      "category": "supplement",
+      "unit": {
+        "kind": "scoop",
+        "label": "1 scoop"
+      },
+      "macro": {
+        "kcal": 122,
+        "protein": 24,
+        "carb": 3,
+        "fat": 1.5
+      }
+    },
+    {
+      "id": "creatine",
+      "name": "Creatine 肌酸",
+      "category": "supplement",
+      "unit": {
+        "kind": "scoop",
+        "label": "1 scoop"
+      },
+      "macro": {
+        "kcal": 0,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0
+      }
+    },
+    {
+      "id": "electro",
+      "name": "Electrolyte 电解质",
+      "category": "supplement",
+      "unit": {
+        "kind": "scoop",
+        "label": "1 scoop"
+      },
+      "macro": {
+        "kcal": 0,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0
+      }
+    },
+    {
+      "id": "fishoil",
+      "name": "Fish Oil 鱼油",
+      "category": "supplement",
+      "unit": {
+        "kind": "piece",
+        "label": "1 个"
+      },
+      "macro": {
+        "kcal": 7,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0.8
+      }
+    },
+    {
+      "id": "multivit",
+      "name": "Multivitamin 多种维生素",
+      "category": "supplement",
+      "unit": {
+        "kind": "piece",
+        "label": "1 个"
+      },
+      "macro": {
+        "kcal": 0,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0
+      }
+    },
+    {
+      "id": "coffee",
+      "name": "Black Coffee 黑咖啡",
+      "category": "supplement",
+      "unit": {
+        "kind": "scoop",
+        "label": "1 scoop"
+      },
+      "macro": {
+        "kcal": 0,
+        "protein": 0,
+        "carb": 0,
+        "fat": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+{
+  "app_version" : "1.0",
+  "checksum" : "e7688a3b9eb64a6632cc957535d5b84a8a4bace34ad4bae0fa5db3e54913b181",
+  "database_version" : 6,
+  "exported_at" : "2026-11-17T01:24:36Z",
+  "schema_version" : 1,
+  "tables" : {
+    "app_settings" : [
+
+    ],
+    "body_weight_entries" : [
+      {
+        "created_at" : 1794878676442,
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "source" : "user",
+        "timezone" : "Asia/Shanghai",
+        "updated_at" : 1794878676442,
+        "weight_mg" : 72000000
+      }
+    ],
+    "daily_meals" : [
+      {
+        "draft_revision" : 2,
+        "id" : "5885D7CD-59D0-483B-92D9-C4E1282267DB",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 1,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "E7B7F513-4166-45C7-988A-F0D00B4132FE",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "FBEBC5DC-EEDF-49F4-BBA0-10AC934A9D2E",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "58DCA341-0B82-462A-8B7E-49D681163905",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "6FA118E0-600A-4423-863D-5917C4E1788E",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "57C6083B-B2E0-422A-8B2A-1FB43F8AA5E8",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "35169CE2-9997-4CD9-B5F9-C70F6CB35333",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "55F677A5-5B01-4F68-BA7F-2ABDA21C3437",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "E47B35FC-7342-4933-AEB8-911C74849E9F",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "2911E0AE-CB0C-4940-B554-FC15E9A03222",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "B7413F29-A92C-4A67-A56F-E1215C1C0B6D",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "3708F9B1-F51B-488D-8BA6-B2542F45F5BF",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "FCA0D478-1ECC-4600-81C3-74617BA522C0",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "E0C77346-4426-4BEB-9D70-6E54DB38F2D7",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "1F97C3D2-6BA2-4B4C-AAD2-6132F0B1BC90",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "B5814C77-82DF-49BE-A135-A49226A1B16F",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "93B95C43-E9C5-4F04-A885-4E85958CD690",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "B4E743E8-7847-4702-8C23-9CA8B203301B",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "BACE04A3-8696-45F4-8B1D-1E54186A1F15",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "2E382B90-24A5-4722-8587-DFFAA7255A31",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "7628DA27-E460-44A9-8B00-9B2055A41845",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "F864D183-EBF5-47CC-A4D9-634291617733",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "514B1AF0-B870-4BDD-BAA3-022070DCB17E",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "ECAEAD37-2C28-4A1C-B43F-8FBF8FEF5F42",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "4D0172E9-4085-4F41-A5FF-D76666A0125D",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "0DD1FE73-2C2B-44E0-99C5-57E7805614BB",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "69550BB8-0B2A-4425-9B47-06D62C6753D7",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "528C0B62-4634-4D74-90AA-0969C4293F19",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "05D6A75C-8F49-450C-BE3F-DEBE04936010",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "72A75380-6C00-4F6D-9E6F-4ED4B47A8644",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "8D1EAC16-56FF-4828-BD23-9BA8E052FA40",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "AE570D40-BC40-435C-9657-D8787ED4D5AB",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "01763E5D-E702-4B3F-B7A4-09C56A4EBBA8",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "61D9915F-94BF-4E4B-B2CC-7C6854D2609A",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "draft_revision" : 1,
+        "id" : "CBDEE8FB-544A-4EEF-A4FD-D288C9A36445",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "dinner",
+        "time" : "FLEXIBLE",
+        "title" : "Dinner",
+        "user_edited" : 0,
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      }
+    ],
+    "daily_nutrition_targets" : [
+      {
+        "local_date" : "2026-11-17",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-18",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-19",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-20",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-21",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-22",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "local_date" : "2026-11-23",
+        "nutrition" : "{\"carbs\":275,\"fat\":65,\"kcal\":2400,\"protein\":180}",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      }
+    ],
+    "exercises" : [
+      {
+        "archived" : 0,
+        "created_at" : 0,
+        "equipment" : "barbell",
+        "id" : "00000000-0000-4000-8000-000000000002",
+        "load_basis" : "total",
+        "name" : "Bench press",
+        "updated_at" : 0
+      },
+      {
+        "archived" : 0,
+        "created_at" : 0,
+        "equipment" : "barbell",
+        "id" : "00000000-0000-4000-8000-000000000004",
+        "load_basis" : "total",
+        "name" : "Row",
+        "updated_at" : 0
+      }
+    ],
+    "export_jobs" : [
+
+    ],
+    "foods" : [
+      {
+        "archived" : 0,
+        "basis_milli" : 1000,
+        "created_at" : 0,
+        "estimated" : 1,
+        "id" : "00000000-0000-4000-8000-000000000001",
+        "name" : "Egg · cooked",
+        "nutrition" : "{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3}",
+        "source" : "Illustrative fixture; confirm reference before real use",
+        "state" : "cooked",
+        "unit" : "piece",
+        "updated_at" : 0
+      }
+    ],
+    "import_jobs" : [
+
+    ],
+    "intake_items" : [
+      {
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "B6D39A5F-9727-4DD4-9864-C549C0A80D82",
+        "intake_id" : "FD9AB903-11EC-422A-BEA2-AB468E1190A6",
+        "nutrition" : "{\"carbs\":0.8,\"fat\":9.6,\"kcal\":144,\"protein\":12.6}",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"inventory\"}",
+        "position" : 0
+      }
+    ],
+    "inventory_movements" : [
+      {
+        "batch_id" : "127A5587-8F46-4198-853F-0EA33151545F",
+        "created_at" : 1794878676441,
+        "id" : "DD7B01B7-3C05-4F7A-A3EE-C1AC9A5DA86C",
+        "intake_item_id" : null,
+        "operation_id" : "34333455-143C-4F97-A728-9BA120EEDC15",
+        "reason" : "prep",
+        "reverses_id" : null,
+        "signed_quantity" : 10000
+      },
+      {
+        "batch_id" : "127A5587-8F46-4198-853F-0EA33151545F",
+        "created_at" : 1794878676442,
+        "id" : "11C0ABA4-2E28-4B02-AFC5-AFB8BF984B35",
+        "intake_item_id" : "B6D39A5F-9727-4DD4-9864-C549C0A80D82",
+        "operation_id" : "3832D64A-B828-4C11-B7E6-0903C13D94F8",
+        "reason" : "intake",
+        "reverses_id" : null,
+        "signed_quantity" : -2000
+      }
+    ],
+    "meal_draft_items" : [
+      {
+        "daily_meal_id" : "E7B7F513-4166-45C7-988A-F0D00B4132FE",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "FAFC63EF-DA5A-4A82-88E9-47ED2E593F6A",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "FBEBC5DC-EEDF-49F4-BBA0-10AC934A9D2E",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "17CC6B9F-B010-415A-8090-F376BC25DA57",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "58DCA341-0B82-462A-8B7E-49D681163905",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "DC363F99-9BF9-4917-9729-48DF09552015",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "57C6083B-B2E0-422A-8B2A-1FB43F8AA5E8",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "3FDB073E-F9B4-4C07-A1D6-326BD8ED6AF3",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "35169CE2-9997-4CD9-B5F9-C70F6CB35333",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "D5A3D485-4728-4B49-9C0F-3C7275A7F2A8",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "55F677A5-5B01-4F68-BA7F-2ABDA21C3437",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "7D493937-6471-42C0-8E8B-5E6432C2B48C",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "E47B35FC-7342-4933-AEB8-911C74849E9F",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "E15D62A8-AB5E-4682-A8D0-79FB4200E785",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "B7413F29-A92C-4A67-A56F-E1215C1C0B6D",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "A54750D1-D955-4451-A357-FD106A899FB7",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "3708F9B1-F51B-488D-8BA6-B2542F45F5BF",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "C96C893E-E8E5-409F-AF1C-BC5F6B2E1E45",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "FCA0D478-1ECC-4600-81C3-74617BA522C0",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "02D49164-A45E-4E74-95AC-A8B508282E5F",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "E0C77346-4426-4BEB-9D70-6E54DB38F2D7",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "C44E7F3D-31F2-4A39-9B3F-B035DAEA0D07",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "B5814C77-82DF-49BE-A135-A49226A1B16F",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "AD9B62DA-E6AC-44BD-A6B5-81128125E143",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "93B95C43-E9C5-4F04-A885-4E85958CD690",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "D2B896ED-E9A1-4F87-90F8-5042D8F7EF86",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "B4E743E8-7847-4702-8C23-9CA8B203301B",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "4A622E8C-C77A-4181-A13C-F8E2D881D602",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "BACE04A3-8696-45F4-8B1D-1E54186A1F15",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "DB85A336-AB92-426D-AF81-DFC7930011DF",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "7628DA27-E460-44A9-8B00-9B2055A41845",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "6415848F-CABF-42A0-9C97-A7AA6E496D40",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "F864D183-EBF5-47CC-A4D9-634291617733",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "1B0A23FE-D324-45AA-8476-9804FD9BC4CB",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "514B1AF0-B870-4BDD-BAA3-022070DCB17E",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "578B4144-7EB7-4AD9-BFF3-042F38C9B6D2",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "ECAEAD37-2C28-4A1C-B43F-8FBF8FEF5F42",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "20EB4BB4-084F-4C16-9F03-985E5BF8283F",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "0DD1FE73-2C2B-44E0-99C5-57E7805614BB",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "7F3BF82B-CEE4-4901-8A54-32E4C7C1A6AF",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "69550BB8-0B2A-4425-9B47-06D62C6753D7",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "3B09DFA7-2B3B-4A81-9EF4-60962D2DE592",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "528C0B62-4634-4D74-90AA-0969C4293F19",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "9B460314-78EB-4725-8FD1-755A8EB8B57F",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "05D6A75C-8F49-450C-BE3F-DEBE04936010",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "EB8A7694-6898-4D31-89F1-F8B2BECD12C3",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "8D1EAC16-56FF-4828-BD23-9BA8E052FA40",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "ADF386F6-C06B-4393-8A6C-0C40C0F8D40E",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "AE570D40-BC40-435C-9657-D8787ED4D5AB",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "C647A1DC-6BA5-48CF-BC1C-8ED0B3D7D863",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "01763E5D-E702-4B3F-B7A4-09C56A4EBBA8",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "68494BB1-495D-44AB-B337-0FE1E27F3342",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "61D9915F-94BF-4E4B-B2CC-7C6854D2609A",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "7D2D69CE-EAEB-4EB3-BB0F-850E9E0AC294",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0
+      },
+      {
+        "daily_meal_id" : "5885D7CD-59D0-483B-92D9-C4E1282267DB",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "1E93D308-0A57-4F8E-A071-1256E11F9E26",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"inventory\"}",
+        "position" : 0
+      }
+    ],
+    "meal_intakes" : [
+      {
+        "created_at" : 1794878676442,
+        "daily_meal_id" : "5885D7CD-59D0-483B-92D9-C4E1282267DB",
+        "id" : "FD9AB903-11EC-422A-BEA2-AB468E1190A6",
+        "revision" : 1,
+        "status" : "active"
+      }
+    ],
+    "meal_template_items" : [
+      {
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "ACB7014C-26BA-4482-99FF-91D58577E0DC",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0,
+        "template_id" : "33A56CA3-F900-488D-BDB1-294552B0A387"
+      },
+      {
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "76B496ED-8E80-4677-8207-A324C5262453",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"51f43982-d385-5b6e-bf05-a361ef852933\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0,
+        "template_id" : "D105CCA1-9216-49BC-A020-CB2E76361F3E"
+      },
+      {
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "61136906-D7B8-464E-BE2B-595E8AB318FF",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0,
+        "template_id" : "AEAA1976-C7EF-4F1E-BDAE-FCFD551A4547"
+      },
+      {
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "id" : "96F7DA8F-2B99-41C8-AE7F-53D6A6083857",
+        "payload" : "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position" : 0,
+        "template_id" : "ABB16F22-C71F-4552-BFB8-BAFB2DA4ADD8"
+      }
+    ],
+    "meal_templates" : [
+      {
+        "id" : "33A56CA3-F900-488D-BDB1-294552B0A387",
+        "slot_id" : "breakfast",
+        "time" : "08:00",
+        "title" : "Breakfast",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "id" : "D105CCA1-9216-49BC-A020-CB2E76361F3E",
+        "slot_id" : "lunch",
+        "time" : "12:30",
+        "title" : "Lunch",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "id" : "AEAA1976-C7EF-4F1E-BDAE-FCFD551A4547",
+        "slot_id" : "pre_workout",
+        "time" : "16:30",
+        "title" : "Pre-workout",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "id" : "ABB16F22-C71F-4552-BFB8-BAFB2DA4ADD8",
+        "slot_id" : "post_workout",
+        "time" : "19:30",
+        "title" : "Post-workout",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      }
+    ],
+    "mood_entries" : [
+
+    ],
+    "operations" : [
+      {
+        "created_at" : 1794878676441,
+        "id" : "34333455-143C-4F97-A728-9BA120EEDC15",
+        "kind" : "batch",
+        "request" : "{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"}{\"milli\":10000,\"unit\":\"piece\"}[]2026-11-172026-11-20cold"
+      },
+      {
+        "created_at" : 1794878676442,
+        "id" : "3832D64A-B828-4C11-B7E6-0903C13D94F8",
+        "kind" : "log",
+        "request" : "5885D7CD-59D0-483B-92D9-C4E1282267DB:1:0:false:[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"},\"id\":\"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"inventory\"}]"
+      }
+    ],
+    "plan_versions" : [
+      {
+        "created_at" : 0,
+        "id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "payload" : "{\n  \"app_version\" : \"1.0\",\n  \"base_revision\" : 0,\n  \"diet\" : {\n    \"food_definitions\" : [\n      {\n        \"basis\" : {\n          \"milli\" : 1000,\n          \"unit\" : \"piece\"\n        },\n        \"estimated\" : true,\n        \"id\" : \"00000000-0000-4000-8000-000000000001\",\n        \"name\" : \"Egg · cooked\",\n        \"nutrition\" : {\n          \"carbs\" : 0.4,\n          \"fat\" : 4.8,\n          \"kcal\" : 72,\n          \"protein\" : 6.3\n        },\n        \"source\" : \"Illustrative fixture; confirm reference before real use\",\n        \"state\" : \"cooked\"\n      }\n    ],\n    \"meal_templates\" : [\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"breakfast\",\n        \"time\" : \"08:00\",\n        \"title\" : \"Breakfast\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"51f43982-d385-5b6e-bf05-a361ef852933\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"lunch\",\n        \"time\" : \"12:30\",\n        \"title\" : \"Lunch\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"pre_workout\",\n        \"time\" : \"16:30\",\n        \"title\" : \"Pre-workout\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"post_workout\",\n        \"time\" : \"19:30\",\n        \"title\" : \"Post-workout\"\n      }\n    ],\n    \"targets\" : {\n      \"carbs\" : 275,\n      \"fat\" : 65,\n      \"kcal\" : 2400,\n      \"protein\" : 180\n    }\n  },\n  \"effective_from\" : \"2026-11-17\",\n  \"effective_to\" : \"2026-11-23\",\n  \"exported_at\" : \"2026-11-17T00:00:00Z\",\n  \"mode\" : \"replace_future_window\",\n  \"plan_id\" : \"00000000-0000-4000-8000-000000000003\",\n  \"revision\" : 1,\n  \"schema_version\" : 1,\n  \"timezone\" : \"Asia/Shanghai\",\n  \"training\" : {\n    \"anchor_date\" : \"2026-11-17\",\n    \"cycle_length\" : 2,\n    \"days\" : [\n      {\n        \"exercises\" : [\n          {\n            \"equipment\" : \"barbell\",\n            \"id\" : \"00000000-0000-4000-8000-000000000002\",\n            \"load_basis\" : \"total\",\n            \"name\" : \"Bench press\",\n            \"sets\" : [\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              }\n            ]\n          },\n          {\n            \"equipment\" : \"barbell\",\n            \"id\" : \"00000000-0000-4000-8000-000000000004\",\n            \"load_basis\" : \"total\",\n            \"name\" : \"Row\",\n            \"sets\" : [\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              }\n            ]\n          }\n        ],\n        \"minutes\" : 45,\n        \"summary\" : \"Illustrative plan — customize before use\",\n        \"title\" : \"Training\"\n      },\n      {\n        \"exercises\" : [\n\n        ],\n        \"minutes\" : 0,\n        \"summary\" : \"Rest day\",\n        \"title\" : \"Rest\"\n      }\n    ]\n  },\n  \"type\" : \"prp_plan\",\n  \"units\" : {\n    \"food_quantity\" : \"milli\",\n    \"nutrients\" : \"decimal\",\n    \"training_weight\" : \"mg\"\n  }\n}",
+        "payload_hash" : "8f3ed0ea37277efba20cf32adccd8a370d24f5d0b36e796c62a578332b47aac6",
+        "plan_id" : "00000000-0000-4000-8000-000000000003",
+        "revision" : 1,
+        "source" : "test"
+      }
+    ],
+    "plans" : [
+      {
+        "created_at" : 0,
+        "current_revision" : 1,
+        "cycle_length" : 2,
+        "effective_from" : "2026-11-17",
+        "effective_to" : "2026-11-23",
+        "id" : "00000000-0000-4000-8000-000000000003",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "updated_at" : 0
+      }
+    ],
+    "prep_batches" : [
+      {
+        "completed_date" : "2026-11-17",
+        "created_at" : 1794878676441,
+        "expiry_date" : "2026-11-20",
+        "food_id" : "00000000-0000-4000-8000-000000000001",
+        "food_snapshot" : "{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"Egg · cooked\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Illustrative fixture; confirm reference before real use\",\"state\":\"cooked\"}",
+        "id" : "127A5587-8F46-4198-853F-0EA33151545F",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "recipe" : "[]",
+        "storage" : "cold",
+        "unit" : "piece",
+        "yield_milli" : 10000
+      }
+    ],
+    "profiles" : [
+      {
+        "created_at" : 1794878676416,
+        "id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "preferences" : "{}",
+        "singleton" : 1,
+        "timezone" : "Asia/Shanghai",
+        "updated_at" : 1794878676416
+      }
+    ],
+    "scheduled_workouts" : [
+      {
+        "id" : "FD80C54D-91BA-4A29-8BEB-DAEEA9103F03",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "finished",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      },
+      {
+        "id" : "C202C1E6-8CEB-4844-B76F-EA60C71D33C9",
+        "local_date" : "2026-11-18",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "12E11D94-90B2-4A9F-9BFA-04A61B7DC4FD"
+      },
+      {
+        "id" : "5483BEE5-A8B1-4542-B4CD-E5C2B8020DFA",
+        "local_date" : "2026-11-19",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      },
+      {
+        "id" : "F7A6E030-6A40-4260-861E-409A4EBBB3BB",
+        "local_date" : "2026-11-20",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "12E11D94-90B2-4A9F-9BFA-04A61B7DC4FD"
+      },
+      {
+        "id" : "3FD95510-AD5F-4221-A077-7108CB6C7974",
+        "local_date" : "2026-11-21",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      },
+      {
+        "id" : "ED5358E5-EE4F-4025-BB8B-C71C7BEA1AF0",
+        "local_date" : "2026-11-22",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "12E11D94-90B2-4A9F-9BFA-04A61B7DC4FD"
+      },
+      {
+        "id" : "933F6D85-7212-43F8-A9EE-45D1ED79F0EE",
+        "local_date" : "2026-11-23",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "slot_id" : "main",
+        "source_revision" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0",
+        "status" : "planned",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      }
+    ],
+    "session_exercises" : [
+      {
+        "equipment" : "barbell",
+        "exercise_id" : "00000000-0000-4000-8000-000000000002",
+        "id" : "FA2A2507-696A-42CE-A287-7E379421FBD7",
+        "load_basis" : "total",
+        "name" : "Bench press",
+        "position" : 0,
+        "prescription" : "{\"equipment\":\"barbell\",\"id\":\"00000000-0000-4000-8000-000000000002\",\"loadBasis\":\"total\",\"name\":\"Bench press\",\"sets\":[{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}]}",
+        "session_id" : "84A7A429-6A12-4836-888C-C9C025D4D5C2"
+      },
+      {
+        "equipment" : "barbell",
+        "exercise_id" : "00000000-0000-4000-8000-000000000004",
+        "id" : "2FEAEB2A-D75D-45F2-8F26-69EC2249552F",
+        "load_basis" : "total",
+        "name" : "Row",
+        "position" : 1,
+        "prescription" : "{\"equipment\":\"barbell\",\"id\":\"00000000-0000-4000-8000-000000000004\",\"loadBasis\":\"total\",\"name\":\"Row\",\"sets\":[{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}]}",
+        "session_id" : "84A7A429-6A12-4836-888C-C9C025D4D5C2"
+      }
+    ],
+    "session_segments" : [
+      {
+        "ended_at" : 1794873600000,
+        "id" : "F72F14F3-5C69-45E4-BF92-A36D58AF836B",
+        "session_id" : "84A7A429-6A12-4836-888C-C9C025D4D5C2",
+        "started_at" : 1794873600000
+      }
+    ],
+    "shopping_items" : [
+
+    ],
+    "workout_sessions" : [
+      {
+        "current_index" : 1,
+        "elapsed_ms" : 0,
+        "finished_at" : 1794873600000,
+        "id" : "84A7A429-6A12-4836-888C-C9C025D4D5C2",
+        "local_date" : "2026-11-17",
+        "profile_id" : "5D83E531-78B2-41E1-A849-BF9345377D2C",
+        "rest_until" : null,
+        "scheduled_workout_id" : "FD80C54D-91BA-4A29-8BEB-DAEEA9103F03",
+        "started_at" : 1794873600000,
+        "status" : "finished",
+        "timezone" : "Asia/Shanghai",
+        "title" : "Training"
+      }
+    ],
+    "workout_sets" : [
+      {
+        "actual_reps" : 9,
+        "actual_weight_mg" : 42000000,
+        "completed" : 1,
+        "completed_at" : 1794873600000,
+        "id" : "1760AD2E-5EE8-4B3E-B15F-4C00819D3965",
+        "session_exercise_id" : "FA2A2507-696A-42CE-A287-7E379421FBD7",
+        "set_index" : 0,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      },
+      {
+        "actual_reps" : null,
+        "actual_weight_mg" : null,
+        "completed" : 0,
+        "completed_at" : null,
+        "id" : "A2911B80-9786-47AE-8C8E-DBBF53E97CD8",
+        "session_exercise_id" : "FA2A2507-696A-42CE-A287-7E379421FBD7",
+        "set_index" : 1,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      },
+      {
+        "actual_reps" : null,
+        "actual_weight_mg" : null,
+        "completed" : 0,
+        "completed_at" : null,
+        "id" : "0CBAAB50-13E4-42DD-82C0-7BED9117F63E",
+        "session_exercise_id" : "FA2A2507-696A-42CE-A287-7E379421FBD7",
+        "set_index" : 2,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      },
+      {
+        "actual_reps" : null,
+        "actual_weight_mg" : null,
+        "completed" : 0,
+        "completed_at" : null,
+        "id" : "1C40610C-B4C7-4DDE-B650-B255EF140CB6",
+        "session_exercise_id" : "2FEAEB2A-D75D-45F2-8F26-69EC2249552F",
+        "set_index" : 0,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      },
+      {
+        "actual_reps" : null,
+        "actual_weight_mg" : null,
+        "completed" : 0,
+        "completed_at" : null,
+        "id" : "9ED09393-C615-475E-B99B-1DD1D5F95C3E",
+        "session_exercise_id" : "2FEAEB2A-D75D-45F2-8F26-69EC2249552F",
+        "set_index" : 1,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      },
+      {
+        "actual_reps" : null,
+        "actual_weight_mg" : null,
+        "completed" : 0,
+        "completed_at" : null,
+        "id" : "AB0EE7B2-9514-4760-8901-65CA8D3607A8",
+        "session_exercise_id" : "2FEAEB2A-D75D-45F2-8F26-69EC2249552F",
+        "set_index" : 2,
+        "target" : "{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}",
+        "voided" : 0
+      }
+    ],
+    "workout_target_sets" : [
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 0,
+        "template_exercise_id" : "E2BF0907-6182-4F31-990A-9AF5682FF20F",
+        "weight_mg" : 40000000
+      },
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 1,
+        "template_exercise_id" : "E2BF0907-6182-4F31-990A-9AF5682FF20F",
+        "weight_mg" : 40000000
+      },
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 2,
+        "template_exercise_id" : "E2BF0907-6182-4F31-990A-9AF5682FF20F",
+        "weight_mg" : 40000000
+      },
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 0,
+        "template_exercise_id" : "AABE78BA-13EF-4642-9678-821860E42900",
+        "weight_mg" : 40000000
+      },
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 1,
+        "template_exercise_id" : "AABE78BA-13EF-4642-9678-821860E42900",
+        "weight_mg" : 40000000
+      },
+      {
+        "reps" : 10,
+        "rest_seconds" : 90,
+        "set_index" : 2,
+        "template_exercise_id" : "AABE78BA-13EF-4642-9678-821860E42900",
+        "weight_mg" : 40000000
+      }
+    ],
+    "workout_template_exercises" : [
+      {
+        "exercise_id" : "00000000-0000-4000-8000-000000000002",
+        "id" : "E2BF0907-6182-4F31-990A-9AF5682FF20F",
+        "position" : 0,
+        "prescription" : "{\"equipment\":\"barbell\",\"id\":\"00000000-0000-4000-8000-000000000002\",\"loadBasis\":\"total\",\"name\":\"Bench press\",\"sets\":[{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}]}",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      },
+      {
+        "exercise_id" : "00000000-0000-4000-8000-000000000004",
+        "id" : "AABE78BA-13EF-4642-9678-821860E42900",
+        "position" : 1,
+        "prescription" : "{\"equipment\":\"barbell\",\"id\":\"00000000-0000-4000-8000-000000000004\",\"loadBasis\":\"total\",\"name\":\"Row\",\"sets\":[{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}},{\"reps\":10,\"restSeconds\":90,\"weight\":{\"milligrams\":40000000}}]}",
+        "template_id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443"
+      }
+    ],
+    "workout_templates" : [
+      {
+        "cycle_day" : 0,
+        "id" : "106CE9B9-17BA-44C7-8AA9-F60C81DCF443",
+        "minutes" : 45,
+        "summary" : "Illustrative plan — customize before use",
+        "title" : "Training",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      },
+      {
+        "cycle_day" : 1,
+        "id" : "12E11D94-90B2-4A9F-9BFA-04A61B7DC4FD",
+        "minutes" : 0,
+        "summary" : "Rest day",
+        "title" : "Rest",
+        "version_id" : "DA7EB3B4-C01D-42ED-81A2-F59726551DB0"
+      }
+    ]
+  },
+  "type" : "prp_backup"
+}

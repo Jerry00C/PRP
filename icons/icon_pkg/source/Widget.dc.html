@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PRP 大号小组件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#536b4c}a:hover{color:#34493e}
+</style>
+</helmet>
+<div style="width: 364px; height: 382px; box-sizing: border-box; padding: 12px 14px 14px; border-radius: 24px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px; overflow: hidden">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 16px; padding: 0 2px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <svg viewBox="0 0 1024 1024" width="16" height="16" aria-hidden="true"><rect width="1024" height="1024" rx="228" style="fill: {{t.accent}}"/><path d="M512 200 L824 512 L512 824 L200 512 Z" fill="none" style="stroke: {{t.lime}}" stroke-width="80" stroke-linejoin="round"/><path d="M512 384 L640 512 L512 640 L384 512 Z" style="fill: {{t.paper}}"/></svg>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px">PRP</span>
+    </div>
+    <span style="font-size: 11px; color: {{t.muted}}">周五 · 11月20日</span>
+  </div>
+
+  <a href="#train" style="display: flex; flex-direction: column; gap: 8px; background: {{t.card}}; color: {{t.paper}}; border-radius: 18px; padding: 10px 14px; text-decoration: none">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 9px; letter-spacing: 1.6px; color: {{t.lime}}; font-weight: 700">TRAIN · 今天</span>
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <strong style="font-size: 19px; font-weight: 600; line-height: 1.15">Push</strong>
+          <span style="font-size: 10px; color: {{t.lime}}">胸 · 肩 · 三头 · 55 min</span>
+        </div>
+      </div>
+      <span style="display: flex; align-items: center; gap: 4px; background: {{t.lime}}; color: {{t.btnInk}}; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 600">开始
+        <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" style="stroke: {{t.btnInk}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 8px">
+      <sc-for list="{{exercises}}" as="e" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 8px; height: 15px; font-size: 11px">
+          <span style="width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid {{t.lime}}; flex: none"></span>
+          <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</span>
+          <span style="color: {{t.lime}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{e.sets}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </a>
+
+  <a href="#diet" style="display: flex; flex-direction: column; gap: 6px; background: {{t.tile}}; color: {{t.ink}}; border-radius: 18px; padding: 10px 12px; text-decoration: none">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 9px; letter-spacing: 1.6px; color: {{t.muted}}; font-weight: 700; flex: 1">DIET · 今天</span>
+      <span style="font-size: 10px; color: {{t.muted}}">{{diet.meals}}</span>
+      <span style="display: flex; align-items: baseline; gap: 3px">
+        <strong style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{diet.kcal}}</strong>
+        <span style="font-size: 9px; color: {{t.muted}}; font-variant-numeric: tabular-nums">/ {{diet.kcalTarget}} kcal</span>
+      </span>
+    </div>
+    <div style="height: 6px; border-radius: 3px; background: {{t.bg}}; overflow: hidden"><div style="height: 100%; width: {{diet.kcalPct}}%; background: {{t.bar}}; border-radius: 3px"></div></div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px">
+      <sc-for list="{{diet.macros}}" as="m" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 10px">
+            <span style="color: {{t.muted}}">{{m.label}}</span>
+            <span style="font-variant-numeric: tabular-nums; white-space: nowrap"><strong style="font-weight: 600">{{m.val}}</strong><span style="color: {{t.muted}}"> / {{m.target}}g</span></span>
+          </div>
+          <div style="height: 3px; border-radius: 2px; background: {{t.bg}}; overflow: hidden"><div style="height: 100%; width: {{m.pct}}%; background: {{t.bar}}; opacity: 0.75"></div></div>
+        </div>
+      </sc-for>
+    </div>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 6px; border: 1px solid {{t.line}}; border-radius: 18px; padding: 9px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span style="font-size: 9px; letter-spacing: 1.6px; color: {{t.muted}}; font-weight: 700; flex: 1">FINANCE · 花费</span>
+      <span style="display: flex; align-items: baseline; gap: 4px; background: {{t.tile}}; border-radius: 9px; padding: 4px 8px">
+        <span style="font-size: 9px; color: {{t.muted}}">今天</span>
+        <strong style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">S$10.50</strong>
+      </span>
+      <span style="display: flex; align-items: baseline; gap: 4px; background: {{t.tile}}; border-radius: 9px; padding: 4px 8px">
+        <span style="font-size: 9px; color: {{t.muted}}">本周</span>
+        <strong style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">S$218.40</strong>
+      </span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 20px); grid-auto-flow: column; column-gap: 14px; row-gap: 2px">
+      <sc-for list="{{spends}}" as="s" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 6px; min-width: 0">
+          <span style="width: 16px; height: 16px; border-radius: 5px; background: {{t.tile}}; display: grid; place-items: center; font-size: 8px; font-weight: 600; flex: none">{{s.tag}}</span>
+          <span style="flex: 1; min-width: 0; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
+          <span style="font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap">{{s.amt}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","bright","energy","low","quiet"],"default":"calm"},"dark":{"editor":"boolean","default":false},"$preview":{"width":364,"height":382}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const mood = this.props.mood ?? 'calm';
+    // 与 App 内心情配色一致：bg, paper, ink, accent, lime, tile, line, muted(加深以保证对比度)
+    const P = {
+      calm:   { light: ['#fffefa', '#fffefa', '#34493e', '#536b4c', '#e0e8ce', '#ecefe5', '#e4e7de', '#5f6a5d'], dark: ['#1c2520', '#eef2e8', '#eef2e8', '#536b4c', '#e0e8ce', '#28332c', '#2f3d34', '#a9b4a8'], card: ['#536b4c', '#34493e'] },
+      bright: { light: ['#fffdf7', '#fffdf7', '#65502e', '#a6813b', '#f0e2b9', '#f3ebd8', '#eee4ce', '#76664a'], dark: ['#231c11', '#f7efdc', '#f7efdc', '#a6813b', '#f0e2b9', '#33291a', '#3b3020', '#c2b393'], card: ['#65502e', '#5a4627'] },
+      energy: { light: ['#fffaf6', '#fffaf6', '#774636', '#b46c4d', '#f4d8c8', '#f8e6dc', '#efded3', '#82604f'], dark: ['#261813', '#fbeee6', '#fbeee6', '#b46c4d', '#f4d8c8', '#36231b', '#402a21', '#cbad9f'], card: ['#774636', '#6a3d2f'] },
+      low:    { light: ['#fbfcff', '#fbfcff', '#3b526d', '#637e9d', '#dce6f0', '#e7edf5', '#dee5ed', '#566679'], dark: ['#141c25', '#e9eff6', '#e9eff6', '#637e9d', '#dce6f0', '#1f2a36', '#26323f', '#a3b1c2'], card: ['#3b526d', '#34495f'] },
+      quiet:  { light: ['#fdfbff', '#fdfbff', '#57486b', '#87729f', '#e9dff2', '#eee8f4', '#e6deec', '#6c5f7d'], dark: ['#1d1824', '#f2ecf8', '#f2ecf8', '#87729f', '#e9dff2', '#2a2333', '#322a3c', '#b9adc6'], card: ['#57486b', '#4c3f5e'] }
+    };
+    const p = P[mood] || P.calm, c = dark ? p.dark : p.light;
+    const t = { bg: c[0], paper: dark ? p.light[1] : c[1], ink: c[2], accent: c[3], lime: c[4], tile: c[5], line: c[6], muted: c[7], card: dark ? p.card[1] : p.card[0], btnInk: p.light[2], bar: dark ? c[4] : c[3] };
+    return {
+      t,
+      exercises: [
+        { name: '杠铃卧推', sets: '3 × 10 · 40 kg' },
+        { name: '上斜哑铃卧推', sets: '3 × 12 · 16 kg' },
+        { name: '绳索夹胸', sets: '3 × 15 · 10 kg' }
+      ],
+      diet: {
+        meals: '早 · 午 已记',
+        kcal: '1,420', kcalTarget: '2,650', kcalPct: 54,
+        macros: [
+          { label: 'P', val: 112, target: 200, pct: 56 },
+          { label: 'C', val: 150, target: 283, pct: 53 },
+          { label: 'F', val: 41, target: 80, pct: 51 }
+        ]
+      },
+      spends: [
+        { tag: '餐', name: '海南鸡饭', amt: '-6.50' },
+        { tag: '交', name: 'MRT 通勤', amt: '-1.80' },
+        { tag: '餐', name: '楼下 Kopi', amt: '-2.20' },
+        { tag: '购', name: 'Amazon 耳机', amt: '-US$59' },
+        { tag: '娱', name: '电影票', amt: '-27.00' },
+        { tag: '交', name: '巴士', amt: '-4.81' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

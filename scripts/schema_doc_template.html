@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRP — Data Schema &amp; API</title>
+<style>
+:root{
+  --bg:#f7f6f3;--panel:#fff;--ink:#1f2328;--sub:#5d6670;--faint:#8b949e;--line:#e4e1da;
+  --accent:#3e6f5a;--accent-soft:#e7f0eb;--warn:#a2620b;--warn-soft:#fbf1e1;--del:#a33a3a;--del-soft:#f8e8e8;
+  --health:#3e6f5a;--finance:#8a5a1f;--mind:#5b4f8a;--widget:#3d6383;--account:#8a3f5a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#16181b;--panel:#1e2125;--ink:#e6e6e3;--sub:#a5adb5;--faint:#7c848c;--line:#30343a;
+  --accent:#7fb89c;--accent-soft:#23332b;--warn:#e0a54c;--warn-soft:#33291b;--del:#e07b7b;--del-soft:#3a2424;
+  --health:#7fb89c;--finance:#d4a066;--mind:#a99be0;--widget:#7fa9cf;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+code,.mono{font-family:var(--mono);font-size:.86em}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:var(--panel)}
+nav h1{font-size:16px;margin:0 0 2px}
+nav .meta{color:var(--faint);font-size:12px;margin-bottom:18px}
+nav a{display:block;color:var(--sub);text-decoration:none;padding:4px 8px;border-radius:6px;font-size:14px}
+nav a:hover{background:var(--accent-soft);color:var(--ink)}
+nav .grp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:16px 8px 4px}
+main{padding:32px 44px 80px;max-width:1120px}
+h2{font-size:24px;margin:48px 0 6px;padding-top:8px}
+h2:first-child{margin-top:0}
+h3{font-size:17px;margin:28px 0 8px}
+p.lead{color:var(--sub);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sub);font-size:12px;letter-spacing:.03em}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;line-height:18px;white-space:nowrap}
+.m-Health{color:var(--health)}.m-Finance{color:var(--finance)}.m-Mind{color:var(--mind)}.m-Widget{color:var(--widget)}.m-Account{color:var(--account)}
+.new{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.gone{background:var(--del-soft);color:var(--del);border-color:transparent}
+.note{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav{position:static;height:auto}.grid2,.grid3{grid-template-columns:1fr}main{padding:24px 18px}}
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0}
+.flow .box{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flow .box b{display:block;font-size:14px}
+.flow .box span{font-size:12.5px;color:var(--sub)}
+.flow .arrow{display:flex;align-items:center;padding:0 8px;color:var(--faint);font-size:18px}
+.pkg{border-left:4px solid var(--line)}
+.pkg.h{border-left-color:var(--health)}.pkg.f{border-left-color:var(--finance)}.pkg.m{border-left-color:var(--mind)}.pkg.w{border-left-color:var(--widget)}
+.pkg ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--sub)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font:12.5px/1.55 var(--mono);margin:8px 0}
+/* generated */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar input{flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:14px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--sub);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--faint);font-size:13px}
+.type{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.type>summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.type>summary::-webkit-details-marker{display:none}
+.type>summary .nm{font:600 15px var(--mono)}
+.type>summary .kd{font-size:12px;color:var(--faint)}
+.type>summary .dc{color:var(--sub);font-size:13px;flex-basis:100%}
+.type .body{padding:0 16px 12px}
+.type td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.type td.t{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.type td.d{color:var(--sub);font-size:13px}
+.file{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+.owner{margin:18px 0 6px;font:600 14px var(--mono);display:flex;gap:8px;align-items:center}
+.fn{padding:7px 12px;border-left:2px solid var(--line);margin:2px 0 2px 2px}
+.fn .sig{font:12.5px/1.5 var(--mono);word-break:break-word}
+.fn .sig .k{color:var(--faint)}.fn .sig .n{color:var(--accent);font-weight:600}.fn .sig .r{color:var(--finance)}
+.fn .doc{font-size:12.5px;color:var(--sub)}
+.target{margin-top:26px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;display:flex;gap:10px;align-items:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>PRP · Schema &amp; API</h1>
+  <div class="meta">生成于 {{DATE}} · 从 Packages/*/Sources 读取</div>
+  <div class="grp">总览</div>
+  <a href="#overview">架构与数据流</a>
+  <a href="#changes">最近的变更</a>
+  <div class="grp">存储</div>
+  <a href="#files">数据库文件</a>
+  <a href="#health-db">Health 表</a>
+  <a href="#finance-db">Finance 表</a>
+  <a href="#mind-db">Mind 表</a>
+  <a href="#migrations">迁移记录</a>
+  <div class="grp">数据</div>
+  <a href="#models">数据类型（{{NMODELS}}）</a>
+  <a href="#exchange">导入 / 导出文件</a>
+  <div class="grp">API</div>
+  <a href="#pattern">调用约定</a>
+  <a href="#controllers">App 控制器</a>
+  <a href="#api">规则与存储函数（{{NAPIS}}）</a>
+</nav>
+<main>
+
+<!-- ───────────────────────── overview ───────────────────────── -->
+<h2 id="overview">架构与数据流</h2>
+<p class="lead">离线 iOS App（SwiftUI，iOS 16+）。每个模块是一个本地 Swift 包，各自一个 SQLite 文件，互不改写对方的数据。</p>
+
+<div class="flow">
+  <div class="box"><b>View</b><span>SwiftUI 页面，只读 controller 的 <code>@Published</code> 状态</span></div>
+  <div class="arrow">→</div>
+  <div class="box"><b>Controller</b><span>HealthController / FinanceController / MindController，<code>@MainActor</code></span></div>
+  <div class="arrow">→</div>
+  <div class="box"><b>Rules（纯函数）</b><span><code>(input, state) → Result&lt;Changes, Error&gt;</code>，不碰数据库</span></div>
+  <div class="arrow">→</div>
+  <div class="box"><b>Store.apply(changes)</b><span>一个事务：先删再写，然后重新读 state</span></div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="card pkg h"><span class="pill m-Health">PRPHealth</span>
+    <ul>
+      <li><code>HealthModel</code> — 训练、饮食、模板等持久化类型，<code>HealthState</code> / <code>HealthChanges</code></li>
+      <li><code>HealthDomain</code> — Train / Diet / Mine 的规则和页面数据</li>
+      <li><code>HealthRuntime</code> — 进行中的训练（<code>TrainingRuntime</code>、<code>ActiveSession</code>、Finish）</li>
+      <li><code>HealthExchange</code> — prp_library / prp_plan 导入，prp_records 导出</li>
+      <li><code>HealthStore</code> — <code>-health.sqlite</code></li>
+    </ul></div>
+  <div class="card pkg f"><span class="pill m-Finance">PRPFinance</span>
+    <ul>
+      <li><code>FinanceModel</code> — 钱袋（币种、账户、分类、流水、预算）和家当（区域、物品、规格、记录、结算）</li>
+      <li><code>FinanceDomain</code> — 记账、账单、统计、预算、家当、结算、导出；只读引用 Health 的食材和餐食</li>
+      <li><code>FinanceStore</code> — <code>-finance.sqlite</code></li>
+    </ul></div>
+  <div class="card pkg m"><span class="pill m-Mind">PRPMind</span>
+    <ul>
+      <li><code>MindModel</code> — 心情（自带 5 个 + 自定义，最多 20 个）和一念记录</li>
+      <li><code>MindDomain</code> — 记录、编辑、按天分组、20 套配色（<code>MindRules.palettes</code>），App 主题跟随今天最新的心情</li>
+      <li><code>MindStore</code> — <code>-mind.sqlite</code></li>
+    </ul></div>
+  <div class="card pkg w"><span class="pill m-Widget">PRPWidget</span>
+    <ul>
+      <li><code>WidgetModel</code> — <code>WidgetSnapshot</code>，写在 App Group <code>group.com.personal.prp</code> 的 <code>widget.json</code></li>
+      <li><code>WidgetBuilder</code> — 从 HealthState + FinanceState 生成快照</li>
+      <li><code>WidgetUI</code> — 大号小组件</li>
+    </ul></div>
+</div>
+
+<h3>通用约定</h3>
+<div class="card"><table>
+<tr><th style="width:190px">项目</th><th>约定</th></tr>
+<tr><td>日期</td><td><code>"YYYY-MM-DD"</code> 字符串（本地日期）。时间戳是带时区偏移的 ISO 8601 字符串；Mind 的 <code>at</code> 是 <code>Date</code> + <code>timeZone</code>。</td></tr>
+<tr><td>ID</td><td>字符串。导入的数据用文件里的 id；App 里新建的用 controller 的 <code>newId</code>（前缀 + 时间 + 序号）。餐食 id 固定为 <code>"日期:餐次"</code>。</td></tr>
+<tr><td>表结构</td><td>每张表 = 主键 + 需要查询 / 排序的列 + <code>payload</code>（类型的 JSON，<code>sortedKeys</code>）。字段增减只改 Swift 类型，不需要迁移；只有新表或删数据才加迁移。</td></tr>
+<tr><td>迁移</td><td><code>PRAGMA user_version</code> 记版本，按顺序在一个事务里运行。</td></tr>
+<tr><td>金额</td><td>Finance 用 <code>Decimal</code>；基准币种固定 CNY，<code>rateToBase</code> = 1 单位等于多少 CNY。</td></tr>
+<tr><td>重量 / 速度</td><td>存 kg、km/h、%；显示单位（kg/lb、km/h/mph）只影响显示。</td></tr>
+<tr><td>跨模块</td><td>Finance 只读 Health 的 <code>ingredients</code> 和 <code>meals</code>（结算扣库存），从不写 Health。Mind 只影响主题。</td></tr>
+</table></div>
+
+<!-- ───────────────────────── changes ───────────────────────── -->
+<h2 id="changes">最近的变更</h2>
+<p class="lead">相对于 Health / Finance spec 的第一版（2026-11-20、11-21）。</p>
+<div class="card"><table>
+<tr><th style="width:110px">日期</th><th style="width:90px">模块</th><th>变更</th></tr>
+<tr><td>2026-11-28</td><td><span class="pill m-Health">Health</span></td><td>餐次可配置：<code>MealSession</code> 从枚举改为字符串，<code>MealType</code> 列表存在 meta <code>mealTypes</code>；<code>manualDietDays</code>、<code>TrainingSession.editedManually</code> 标记手动修改。</td></tr>
+<tr><td>2026-11-29</td><td><span class="pill m-Health">Health</span></td><td>瑜伽 = 一个视频（<code>SessionVideo</code>，可选）+ <code>completed</code> / <code>note</code>；跑步 = 计时器 + <code>speedLog</code> / <code>heartLog</code>，<code>RunSetting.segments</code>。导入 / 导出 schemaVersion 4 → 5。迁移 3 删除旧的瑜伽和跑步数据。</td></tr>
+<tr><td>2026-11-29</td><td><span class="pill m-Mind">Mind</span></td><td><span class="pill new">新模块</span> 一念：<code>MindMood</code>、<code>MindEntry</code>，独立的 <code>-mind.sqlite</code>；旧的首页心情由 <code>MindRules.legacy</code> 导入。</td></tr>
+<tr><td>2026-11-29</td><td><span class="pill m-Finance">Finance</span></td><td>家当自定义区域：<code>AreaId</code> 从枚举改为字符串，<code>StockArea</code>，迁移 2 新增 <code>stock_areas</code> 表。</td></tr>
+<tr><td>2026-12-06</td><td><span class="pill m-Health">Health</span></td><td><span class="pill new">新表</span> <code>templates</code>（迁移 4）：<code>SessionTemplate</code>、<code>MealTemplate</code>、<code>DayTemplate</code>、<code>WeekTemplate</code>、<code>MacroWeekTemplate</code>，按 <code>kind</code> 区分。</td></tr>
+<tr><td>2026-12-06</td><td><span class="pill m-Health">Health</span></td><td><code>SpeedEntry</code> / <code>HeartEntry</code> 新增 <code>fromSec</code> / <code>toSec</code>（Finish 时填写时间段）；<code>ActiveSession.countdown</code>（<code>Countdown</code>）；<code>FinishInput.runRanges</code>。</td></tr>
+<tr><td>2026-12-06</td><td><span class="pill m-Health">Health</span></td><td><span class="pill gone">删除</span> Prep（冷冻备餐）：迁移 5 删除 <code>frozen_preps</code> / <code>frozen_usages</code>，<code>HealthState</code> 不再有 frozen 字段。<code>FrozenPrep</code> 类型保留给 Finance 结算的 <code>prepRatio</code>，App 传入空数组。</td></tr>
+<tr><td>2026-12-18</td><td><span class="pill m-Account">Account</span></td><td><span class="pill new">新模块</span> Supabase 账号：登录、邀请码注册、退出（保留手机数据）、删除账号；改密码只在后台（<code>admin/index.html</code>）。<code>PRPAccount</code> 包直接调 REST，没有 SDK。</td></tr>
+<tr><td>2026-12-14</td><td><span class="pill m-Health">Health</span></td><td>前几天进行中的训练在当天卡片上显示 Resume（<code>SessionButton.resume</code>）；没有数据结构变化。</td></tr>
+</table></div>
+
+<!-- ───────────────────────── storage ───────────────────────── -->
+<h2 id="files">数据库文件</h2>
+<p class="lead">都在 <code>Application Support/PRP/</code>。UI 测试用 <code>ui-tests/&lt;id&gt;.sqlite</code>，同样的后缀规则。</p>
+<div class="card"><table>
+<tr><th>文件</th><th>由谁打开</th><th>内容</th><th>版本</th></tr>
+<tr><td><code>prp.sqlite</code></td><td><code>DatabaseStore</code>（App 目标）</td><td>V1 留下的核心库：profile、设置（当前 tab 等）、旧的心情记录（只在第一次打开 Mind 时读一次）。PIN 在 Keychain，不在库里。</td><td>旧迁移，冻结</td></tr>
+<tr><td><code>prp-health.sqlite</code></td><td><code>HealthStore</code></td><td>训练、饮食、目标、体重、模板、进行中的训练</td><td>5</td></tr>
+<tr><td><code>prp-finance.sqlite</code></td><td><code>FinanceStore</code></td><td>钱袋和家当</td><td>2</td></tr>
+<tr><td><code>prp-mind.sqlite</code></td><td><code>MindStore</code></td><td>心情和一念记录</td><td>1</td></tr>
+<tr><td>Supabase（云端）</td><td><code>PRPAccount</code> + Edge Functions</td><td>账号：<code>auth.users</code>、<code>public.profiles</code>（名字、管理员）、<code>public.invite_codes</code>（一人一个邀请码）。Session 存在 Keychain。详见 <code>supabase/README.md</code>。</td><td>迁移 20261218</td></tr>
+<tr><td><code>widget.json</code></td><td><code>SharedStore</code>（App Group）</td><td><code>WidgetSnapshot</code>，App 每次数据变化时重写</td><td>—</td></tr>
+</table></div>
+
+<h3 id="health-db"><span class="pill m-Health">Health</span> 表</h3>
+<div class="card"><table>
+<tr><th style="width:150px">表</th><th>列（除 payload）</th><th>payload 类型</th><th>索引 / 说明</th></tr>
+<tr><td><code>meta</code></td><td>key, value</td><td>—</td><td>键：<code>seededAt</code>、<code>macroTarget</code>（MacroTarget JSON）、<code>mealTypes</code>（[MealType]）、<code>manualDietDays</code>（[String]）</td></tr>
+<tr><td><code>categories</code></td><td>id</td><td>ExerciseCategory</td><td>动作</td></tr>
+<tr><td><code>exercises</code></td><td>id, category_id</td><td>Exercise</td><td>变体；idx(category_id)</td></tr>
+<tr><td><code>supersets</code></td><td>id</td><td>SupersetExercise</td><td></td></tr>
+<tr><td><code>ingredients</code></td><td>id</td><td>Ingredient</td><td>食物库</td></tr>
+<tr><td><code>sessions</code></td><td>id, date, ord, status</td><td>TrainingSession</td><td>idx(date)；unique(date, ord)</td></tr>
+<tr><td><code>workouts</code></td><td>id, session_id, ord</td><td>Workout</td><td>unique(session_id, ord)；实际记录在 <code>actual</code></td></tr>
+<tr><td><code>meals</code></td><td>id, date, meal_session</td><td>Meal</td><td>unique(date, meal_session)</td></tr>
+<tr><td><code>day_targets</code></td><td>date</td><td>DailyMacroTarget</td><td>某天的 macro 目标</td></tr>
+<tr><td><code>weights</code></td><td>date, kg</td><td>（无 payload）</td><td></td></tr>
+<tr><td><code>active</code></td><td>id = 1</td><td>ActiveSession</td><td>最多一行：进行中的训练</td></tr>
+<tr><td><code>templates</code> <span class="pill new">v4</span></td><td>id, kind</td><td>按 kind：<code>session</code> SessionTemplate · <code>meal</code> MealTemplate · <code>day</code> DayTemplate · <code>week</code> WeekTemplate · <code>macroWeek</code> MacroWeekTemplate</td><td>idx(kind)</td></tr>
+<tr><td><code>frozen_preps</code>, <code>frozen_usages</code></td><td colspan="3"><span class="pill gone">v5 删除</span></td></tr>
+</table>
+<p class="file" style="margin:10px 0 0">清空 Health（Home → 🗑）：删除上面所有数据表和 meta 的 macroTarget / mealTypes / manualDietDays；保留 <code>seededAt</code> 和显示单位。</p></div>
+
+<h3 id="finance-db"><span class="pill m-Finance">Finance</span> 表</h3>
+<div class="card"><table>
+<tr><th style="width:150px">表</th><th>列（除 payload）</th><th>payload 类型</th><th>索引 / 说明</th></tr>
+<tr><td><code>meta</code></td><td>key, value</td><td>—</td><td>键：<code>seededAt</code>、<code>settings</code>、<code>budget</code>、<code>prepMap</code>、<code>activeAreas</code>、<code>builtInCurrencies</code>、<code>lastCutoff</code>、<code>startedOn</code></td></tr>
+<tr><td><code>currencies</code></td><td>code</td><td>Currency</td><td></td></tr>
+<tr><td><code>accounts</code></td><td>id, currency</td><td>Account</td><td></td></tr>
+<tr><td><code>categories</code></td><td>id</td><td>FinanceCategory</td><td></td></tr>
+<tr><td><code>entries</code></td><td>id, date, account_id</td><td>Entry</td><td>idx(date)、idx(account_id)；家当明细在 <code>lines</code></td></tr>
+<tr><td><code>stock_items</code></td><td>id, area</td><td>StockItem</td><td>idx(area)</td></tr>
+<tr><td><code>stock_links</code></td><td>item_id, ingredient_id</td><td>（无 payload）</td><td>家当物品 ↔ Health 食材，每个物品最多一个</td></tr>
+<tr><td><code>stock_specs</code></td><td>id, item_id, spec</td><td>StockSpec</td><td>unique(item_id, spec)</td></tr>
+<tr><td><code>stock_logs</code></td><td>id, item_id, date</td><td>StockLog</td><td>idx(item_id, date)</td></tr>
+<tr><td><code>settlements</code></td><td>id, cutoff</td><td>Settlement</td><td>按截止日结算</td></tr>
+<tr><td><code>stock_areas</code> <span class="pill new">v2</span></td><td>id, ord</td><td>StockArea</td><td>只存自己加的区域和改过的自带区域</td></tr>
+</table></div>
+
+<h3 id="mind-db"><span class="pill m-Mind">Mind</span> 表</h3>
+<div class="card"><table>
+<tr><th style="width:150px">表</th><th>列（除 payload）</th><th>payload 类型</th><th>索引 / 说明</th></tr>
+<tr><td><code>meta</code></td><td>key, value</td><td>—</td><td><code>seededAt</code></td></tr>
+<tr><td><code>moods</code></td><td>id, ord</td><td>MindMood</td><td>自带 5 个：calm 平静 · bright 开心 · energy 活力 · low 低落 · quiet 安静</td></tr>
+<tr><td><code>entries</code></td><td>id, at, date, mood_id</td><td>MindEntry</td><td>idx(at)、idx(date)</td></tr>
+</table></div>
+
+<h3 id="migrations">迁移记录</h3>
+<div class="grid3">
+<div class="card"><span class="pill m-Health">Health</span><table style="margin-top:8px">
+<tr><td>1</td><td>基础表</td></tr>
+<tr><td>2</td><td><code>active</code></td></tr>
+<tr><td>3</td><td>删除旧的瑜伽 / 跑步 session、瑜伽动作和引用它们的超级组</td></tr>
+<tr><td>4</td><td><code>templates</code></td></tr>
+<tr><td>5</td><td>删除 <code>frozen_*</code></td></tr></table></div>
+<div class="card"><span class="pill m-Finance">Finance</span><table style="margin-top:8px">
+<tr><td>1</td><td>基础表</td></tr>
+<tr><td>2</td><td><code>stock_areas</code></td></tr></table></div>
+<div class="card"><span class="pill m-Mind">Mind</span><table style="margin-top:8px">
+<tr><td>1</td><td>meta、moods、entries</td></tr></table></div>
+</div>
+
+<!-- ───────────────────────── models ───────────────────────── -->
+<h2 id="models">数据类型</h2>
+<p class="lead">从 <code>HealthModel</code>、<code>HealthRuntime/ActiveSession.swift</code>、<code>FinanceModel</code>、<code>MindModel</code>、<code>WidgetModel</code> 读取。点开看字段；<code>?</code> 表示可以没有。</p>
+<div class="toolbar" id="mt">
+  <input id="mq" placeholder="搜索类型或字段，例如 fromSec、Meal、area" autocomplete="off">
+  <span class="chip on" data-m="">全部</span><span class="chip" data-m="Health">Health</span><span class="chip" data-m="Health · runtime">Runtime</span><span class="chip" data-m="Finance">Finance</span><span class="chip" data-m="Mind">Mind</span><span class="chip" data-m="Widget">Widget</span><span class="chip" data-m="Account">Account</span><span class="chip" data-m="Account">Account</span>
+  <span class="chip" id="mexp">全部展开</span>
+  <span class="count" id="mc"></span>
+</div>
+<div id="models-list"></div>
+
+<!-- ───────────────────────── exchange ───────────────────────── -->
+<h2 id="exchange">导入 / 导出文件</h2>
+<p class="lead">示例文件在 <code>docs/seed/</code>。导入只接受这里列出的 <code>type</code> 和 <code>schemaVersion</code>。</p>
+
+<div class="grid2">
+<div class="card"><b>prp_library</b> <span class="pill m-Health">导入</span> <span class="pill note">v5</span>
+<p class="file">HealthImport.parse → preview → changes · 示例 docs/seed/PRP_library.json</p>
+<pre>{
+  "type": "prp_library", "schemaVersion": 5,
+  "categories":  [ExerciseCategory],
+  "exercises":   [Exercise],          // setting.type: setsReps | timed | run
+  "supersets":   [SupersetExercise],
+  "ingredients": [Ingredient]
+}</pre>
+同 id 内容不同 → 冲突，默认保留 App 的（<code>ImportOptions.overwriteLibrary</code>）。</div>
+
+<div class="card"><b>prp_plan</b> <span class="pill m-Health">导入</span> <span class="pill note">v5</span>
+<p class="file">示例 docs/seed/PRP_plan_week1.json</p>
+<pre>{
+  "type": "prp_plan", "schemaVersion": 5,
+  "macroTarget": MacroTarget?,
+  "dailyMacroTargets": [DailyMacroTarget],
+  "sessions": [TrainingSession],     // status: planned
+  "workouts": [Workout],
+  "meals":    [Meal]                 // id = "日期:餐次"
+}</pre>
+只写选定日期范围内、今天及以后的数据；已记录的 session 和餐不覆盖；引用的 id 必须在库里。</div>
+
+<div class="card"><b>prp_records</b> <span class="pill m-Health">导出</span> <span class="pill note">v5</span>
+<p class="file">HealthExport.records(state:range:exportedAt:) → RecordsFile</p>
+<pre>{
+  "type": "prp_records", "schemaVersion": 5,
+  "exportedAt": "…", "period": { "from": "…", "to": "…" },
+  "sessions": [TrainingSession], "workouts": [Workout],
+  "meals": [{ id, date, mealSession, status, skipped?, note?,
+              items, plannedMacro, logged? }],
+  "weights": [WeightEntry],
+  "macroTargets": { "default": Macro?, "daily": [DailyMacroTarget] },
+  "mealTypes": [MealType],
+  "refs": { categories (无 video), exercises, supersets, ingredients }
+}</pre>
+模板（<code>templates</code>）目前不导出。</div>
+
+<div class="card"><b>prp_finance_seed</b> <span class="pill m-Finance">初始数据</span> <span class="pill note">v1</span>
+<p class="file">FinanceSeed.changes(_:today:now:) · 示例 docs/seed/PRP_finance_seed.json</p>
+<pre>{
+  "type": "prp_finance_seed", "schemaVersion": 1,
+  "settings": FinanceSettings,
+  "currencies": [Currency],
+  "categories": [FinanceCategory],
+  "stock": { "areas", "activeAreas", "items": [StockItem],
+             "ingredientLinks": [StockIngredientLink],
+             "prepMap": { key: PrepMapping }, "specs", "lastCutoff" }
+}</pre>
+只在第一次打开时用；不含账户、流水、预算。</div>
+
+<div class="card"><b>prp_dollar_bills / prp_dollar_report</b> <span class="pill m-Finance">导出</span>
+<p class="file">FinanceExport.billsCSV / billsJSON / reportCSV / reportJSON</p>
+账单每行：<code>date, time, direction, category, area, note, amount, currency, account, accountAmount, accountCurrency, amount_&lt;显示币种&gt;</code>。<br>
+报表每行：<code>direction, category, total, count, share, byPeriod{周或月: 金额}</code>。CSV 表头是中文。</div>
+
+<div class="card"><b>widget.json</b> <span class="pill m-Widget">App → 小组件</span>
+<p class="file">WidgetSnapshot（App Group group.com.personal.prp）</p>
+<pre>{ mood, date?, train?: { date, title, type, minutes?, muscles?,
+  exercises: [{ name, sets }], deeplink, done? },
+  diet: { mealsLogged, mealsShort?, kcal, kcalTarget?,
+          protein/carb/fat: [吃了, 目标], deeplink },
+  finance: { currency, today, week, recent, symbols? },
+  tomorrow?, updatedAt }</pre></div>
+</div>
+
+<!-- ───────────────────────── API ───────────────────────── -->
+<h2 id="pattern">调用约定</h2>
+<div class="card">
+<pre>// 1. 规则：纯函数，读 state，返回要写的变化
+let r: Result&lt;HealthChanges, RuleError&gt; = DietSave.applyDay(templateId, date: d, state: state)
+
+// 2. Controller 提交：失败显示 error，成功写库并重新读 state
+model.commit(r, toast: "已加到 12/18")      // → store.apply(changes) → state = store.loadState()
+
+// 3. 进行中的训练：TrainingRuntime 是值类型，改完后存到 active 表
+let (rt, changes) = try TrainingRuntime.start(id, state: state, at: now).get()
+store.apply(changes, active: .save(json))  // .keep / .save(String) / .clear</pre>
+<table>
+<tr><th style="width:190px">类型</th><th>说明</th></tr>
+<tr><td><code>HealthChanges</code></td><td>每种数据一组 <code>deleteXxxIds</code> + 一组 upsert；先删后写。<code>macroTarget</code> / <code>mealTypes</code> 有值才替换。模板的删除共用 <code>deleteTemplateIds</code>。</td></tr>
+<tr><td><code>FinanceChanges</code></td><td>同上；<code>linksForItems[itemId] = nil</code> 表示去掉链接；<code>settings</code> / <code>budget</code> / <code>activeAreas</code> 等有值才写 meta。</td></tr>
+<tr><td><code>MindChanges</code></td><td>moods、deleteMoodIds、entries、deleteEntryIds。</td></tr>
+<tr><td><code>RuleError</code> / <code>FinanceError</code> / <code>RuntimeError</code></td><td>都带一条给用户看的中文 <code>message</code>。</td></tr>
+</table></div>
+
+<h2 id="controllers">App 控制器</h2>
+<p class="lead">在 <code>PRP/Application/</code>。View 只调用这些方法；方法里调用规则、提交变化、控制弹窗。</p>
+<div class="card"><table>
+<tr><th style="width:170px">控制器</th><th>主要方法</th></tr>
+<tr><td><span class="pill m-Health">HealthController</span></td><td>
+<b>Train</b>：<code>start(_:)</code> <code>resume()</code> <code>exitSession()</code> <code>finishSession()</code> <code>setCountdown(_:)</code> <code>createSession</code> <code>editSession</code> <code>saveSessionEditor</code> <code>deleteSession</code> <code>adjust</code> <code>adjustSuperset</code> <code>openYogaRecord</code> <code>saveYogaRecord</code> <code>editRecord</code> <code>saveRecordEditor</code> <code>deleteRecord</code><br>
+<b>训练后保存</b>：<code>openSaveFlow</code> <code>saveFlowNext</code> <code>saveFlowVariant</code> <code>saveFlowTemplate</code> <code>applySessionTemplate</code><br>
+<b>Diet</b>：<code>logMeal</code> <code>undoMeal</code> <code>toggleSkip</code> <code>arrange</code> <code>editMeal</code> <code>saveMeal</code> <code>openDayPlan</code> <code>saveDayPlan</code> <code>clearDay</code> <code>deleteMeal</code> 餐次 <code>addMealType</code> <code>renameMealType</code> <code>setMealTypeHidden</code> <code>moveMealTypes</code> <code>deleteMealType</code><br>
+<b>饮食保存</b>：<code>openMealSave</code> <code>openDaySave</code> <code>openWeekSave</code> <code>dietSaveNext</code> <code>saveDietTemplate</code> <code>askApply</code> → <code>performApply</code>（「全部替换？」确认）<br>
+<b>Mine</b>：<code>saveCategory</code> <code>addVariant</code> <code>deleteVariant</code> <code>deleteCategory</code> <code>addSuperset</code> <code>saveSuperset</code> <code>deleteSuperset</code> <code>saveFood</code> <code>deleteFood</code> <code>saveTotalTarget</code> <code>saveDayTarget</code> <code>clearDayTarget</code><br>
+<b>其他</b>：<code>load(seed:)</code> <code>commit</code> <code>clearAll()</code> 导入 / 导出（<code>importFlow</code> / <code>exportFlow</code>）</td></tr>
+<tr><td><span class="pill m-Finance">FinanceController</span></td><td>
+<b>钱袋设置</b>：<code>addCurrency</code> <code>saveRates</code> <code>deleteCurrency</code> <code>setDisplay</code> <code>addCategory</code> <code>deleteCategory</code> <code>saveBudget</code> <code>saveAccount</code> <code>deleteAccount</code><br>
+<b>记一笔</b>：<code>openRecord</code> <code>recordKey</code> <code>switchRecordCurrency</code> <code>pickRecordAccount</code> <code>setActualMode</code> <code>saveRecord(again:)</code> <code>openItemPicker</code> <code>fillLines</code> <code>addLinesToRecord</code> <code>deleteEntry</code><br>
+<b>家当</b>：<code>openStock</code> <code>openArea</code> <code>saveArea</code> <code>setAreaHidden</code> <code>deleteArea</code> <code>moveAreas</code> <code>addStockItem</code> <code>saveItemSettings</code> <code>deleteItem</code> <code>adjust</code> <code>useAll</code> <code>addSpec</code> <code>setSpecStatus</code><br>
+<b>结算 / 导出</b>：<code>openSettle</code> <code>setCutoff</code> <code>confirmSettle</code> <code>startExport</code> <code>exportPreview</code> <code>exportFile</code></td></tr>
+<tr><td><span class="pill m-Mind">MindController</span></td><td><code>load(legacy:)</code>、首页点心情记录、编辑 / 删除记录、心情增改 / 隐藏 / 排序 / 删除；<code>onTodayMood</code> 通知 App 换主题。</td></tr>
+</table></div>
+
+<h2 id="api">规则与存储函数</h2>
+<p class="lead">所有 <code>public</code> 函数，按目标和类型分组。签名直接取自源码。</p>
+<div class="toolbar" id="at">
+  <input id="aq" placeholder="搜索函数、类型或参数，例如 applyDay、RunRanges、today:" autocomplete="off">
+  <span class="chip on" data-m="">全部</span><span class="chip" data-m="Health">Health</span><span class="chip" data-m="Finance">Finance</span><span class="chip" data-m="Mind">Mind</span><span class="chip" data-m="Widget">Widget</span><span class="chip" data-m="Account">Account</span><span class="chip" data-m="Account">Account</span>
+  <span class="count" id="ac"></span>
+</div>
+<div id="api-list"></div>
+
+</main>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const NOTES = {
+  FrozenPrep: ["gone", "Health 不再存储（迁移 5）。类型只留给 Finance 结算的 prepRatio，App 传入空数组。"],
+  FrozenAllocation: ["gone", "同 FrozenPrep，已不存储。"],
+  FrozenUsage: ["gone", "同 FrozenPrep，已不存储。"],
+  FrozenPrepType: ["gone", "同 FrozenPrep。"],
+  SessionTemplate: ["new", "templates 表，kind = session"],
+  MealTemplate: ["new", "templates 表，kind = meal"],
+  DayTemplate: ["new", "templates 表，kind = day"],
+  WeekTemplate: ["new", "templates 表，kind = week"],
+  MacroWeekTemplate: ["new", "templates 表，kind = macroWeek"],
+  TemplateItem: ["new", ""], DayMeals: ["new", ""], Countdown: ["new", "跑步倒计时（2026-12-06）"],
+  StockArea: ["new", "stock_areas 表（2026-11-29）"], AreaId: ["new", "原来是枚举，现在是字符串 id"],
+  MindMood: ["new", ""], MindEntry: ["new", ""],
+};
+const NEW_FIELDS = { SpeedEntry: ["fromSec", "toSec"], HeartEntry: ["fromSec", "toSec"], ActiveSession: ["countdown"], FinishInput: ["runRanges"] };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const modCls = m => "m-" + m.split(" ")[0];
+
+// ── models
+const ml = document.getElementById("models-list");
+let mMod = "";
+function renderModels(open) {
+  const q = document.getElementById("mq").value.trim().toLowerCase();
+  let groups = {}, n = 0;
+  for (const t of DATA.models) {
+    if (mMod && t.module !== mMod) continue;
+    const hay = (t.name + " " + t.doc + " " + t.fields.map(f => f.name + " " + f.type + " " + f.doc).join(" ")
+      + " " + t.cases.map(c => c.text).join(" ")).toLowerCase();
+    if (q && !hay.includes(q)) continue;
+    (groups[t.module] ??= []).push(t); n++;
+  }
+  let h = "";
+  for (const [mod, ts] of Object.entries(groups)) {
+    h += `<div class="target"><span class="pill ${modCls(mod)}">${esc(mod)}</span><span class="count">${ts.length} 个类型</span></div>`;
+    for (const t of ts) {
+      const note = NOTES[t.name];
+      const full = t.parent ? t.parent + "." + t.name : t.name;
+      h += `<details class="type"${open || (q && q.length > 1) ? " open" : ""}><summary><span class="nm">${esc(full)}</span>
+        <span class="kd">${[t.kind, t.conforms.split(",").map(x => x.trim()).filter(x => x && !/^(Sendable|Equatable|Identifiable|Hashable)$/.test(x)).join(", "),
+          t.fields.length ? t.fields.length + " 个字段" : t.cases.length ? "cases" : ""].filter(Boolean).map(esc).join(" · ")}</span>
+        ${note ? `<span class="pill ${note[0]}">${note[0] === "new" ? "新" : "已删除"}</span>` : ""}
+        <span class="file">${esc(t.file)}</span>
+        ${t.doc || (note && note[1]) ? `<span class="dc">${esc(t.doc)}${note && note[1] ? (t.doc ? " · " : "") + esc(note[1]) : ""}</span>` : ""}</summary><div class="body">`;
+      if (t.fields.length) {
+        h += `<table><tr><th>字段</th><th>类型</th><th>说明</th></tr>`;
+        for (const f of t.fields) {
+          const isNew = (NEW_FIELDS[t.name] || []).includes(f.name);
+          h += `<tr><td>${esc(f.name)}${isNew ? ' <span class="pill new">新</span>' : ""}</td><td class="t">${esc(f.type)}${f.default ? ` <span class="file">= ${esc(f.default)}</span>` : ""}</td><td class="d">${esc(f.doc)}</td></tr>`;
+        }
+        h += `</table>`;
+      }
+      if (t.cases.length) {
+        h += `<table><tr><th>case</th><th>说明</th></tr>` + t.cases.map(c => `<tr><td>${esc(c.text)}</td><td class="d">${esc(c.doc)}</td></tr>`).join("") + `</table>`;
+      }
+      h += `</div></details>`;
+    }
+  }
+  ml.innerHTML = h || `<p class="count">没有匹配的类型</p>`;
+  document.getElementById("mc").textContent = `${n} 个类型`;
+}
+let mOpen = false;
+document.getElementById("mq").addEventListener("input", () => renderModels(mOpen));
+document.querySelectorAll("#mt .chip[data-m]").forEach(c => c.onclick = () => {
+  document.querySelectorAll("#mt .chip[data-m]").forEach(x => x.classList.toggle("on", x === c));
+  mMod = c.dataset.m; renderModels(mOpen);
+});
+document.getElementById("mexp").onclick = e => { mOpen = !mOpen; e.target.textContent = mOpen ? "全部收起" : "全部展开"; renderModels(mOpen); };
+
+// ── api
+const al = document.getElementById("api-list");
+let aMod = "";
+function sigHTML(sig) {
+  const m = sig.match(/^((?:static\s+)?(?:mutating\s+)?func\s+)([A-Za-z_][A-Za-z0-9_]*)(.*)$/);
+  if (!m) return esc(sig);
+  let rest = m[3], ret = "";
+  const i = rest.lastIndexOf(") ->");
+  if (i >= 0 && rest.slice(0, i + 1).split("(").length === rest.slice(0, i + 1).split(")").length) { ret = rest.slice(i + 1); rest = rest.slice(0, i + 1); }
+  return `<span class="k">${esc(m[1])}</span><span class="n">${esc(m[2])}</span>${esc(rest)}<span class="r">${esc(ret)}</span>`;
+}
+function renderAPI() {
+  const q = document.getElementById("aq").value.trim().toLowerCase();
+  const byTarget = {}; let n = 0;
+  for (const f of DATA.apis) {
+    if (aMod && f.module !== aMod) continue;
+    if (q && !(f.owner + " " + f.sig + " " + f.doc + " " + f.file).toLowerCase().includes(q)) continue;
+    ((byTarget[f.target] ??= {mod: f.module, owners: {}}).owners[f.owner || "(顶层)"] ??= []).push(f); n++;
+  }
+  let h = "";
+  for (const [target, g] of Object.entries(byTarget)) {
+    const cnt = Object.values(g.owners).reduce((a, b) => a + b.length, 0);
+    h += `<div class="target"><span class="pill ${modCls(g.mod)}">${esc(g.mod)}</span>${esc(target)}<span class="count">${cnt}</span></div>`;
+    for (const [owner, fs] of Object.entries(g.owners)) {
+      h += `<div class="owner">${esc(owner)} <span class="file">${esc(fs[0].file)}</span></div>`;
+      for (const f of fs) h += `<div class="fn"><div class="sig">${sigHTML(f.sig)}</div>${f.doc ? `<div class="doc">${esc(f.doc)}</div>` : ""}</div>`;
+    }
+  }
+  al.innerHTML = h || `<p class="count">没有匹配的函数</p>`;
+  document.getElementById("ac").textContent = `${n} 个函数`;
+}
+document.getElementById("aq").addEventListener("input", renderAPI);
+document.querySelectorAll("#at .chip[data-m]").forEach(c => c.onclick = () => {
+  document.querySelectorAll("#at .chip[data-m]").forEach(x => x.classList.toggle("on", x === c));
+  aMod = c.dataset.m; renderAPI();
+});
+renderModels(false); renderAPI();
+</script>
+</body>
+</html>

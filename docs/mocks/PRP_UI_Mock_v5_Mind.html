@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v5 · 一念</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:14px;border:2px dashed var(--new);border-radius:5px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+/* phone */
+.phone{width:375px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.nav .l{display:flex;gap:10px;align-items:center;font-size:12px}
+.nav .l a{color:var(--accent)}.nav .l b{letter-spacing:2px;font-size:12px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.page{padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h1{font-size:28px;font-weight:600;letter-spacing:-1px;margin:0}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+
+/* components */
+.card{background:var(--paper);border-radius:20px;padding:18px}
+.card.soft{background:var(--soft)}
+.card.dash{background:none;border:1px dashed var(--line);padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper)}
+.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tiny{font-size:10px;color:var(--muted)}
+.kind{font-size:10px;letter-spacing:1.4px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--accent);color:var(--paper)}
+.pill.edit{background:#fbf3df;color:#8a6a2a}
+.btn{display:inline-block;font-size:13px;font-weight:600;padding:10px 15px;border-radius:10px;background:var(--accent);color:var(--paper);text-align:center;white-space:nowrap}
+.btn.light{background:var(--lime);color:var(--ink);font-weight:500}
+.btn.ghost{background:var(--soft);color:var(--ink);font-weight:500}
+.btn.small{font-size:12px;padding:8px 12px}
+.btn.block{display:block;width:100%}
+.btn.danger{background:none;color:var(--warn);padding-left:0;font-weight:500}
+.link{color:var(--accent);font-size:12px}
+.warn{color:var(--warn)}
+.chip{display:inline-block;font-size:11px;padding:7px 11px;border-radius:999px;background:var(--soft);margin:0 4px 6px 0}
+.chip.on{background:var(--accent);color:var(--paper)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg div{flex:1;text-align:center;font-size:12px;padding:9px 0;border-radius:9px;color:var(--muted)}
+.seg div.on{background:var(--paper);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:11px;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:10px;font-size:14px}
+.input.big{font-size:17px;font-weight:500}
+.input.ph{color:#a4ab9f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days{display:flex;gap:6px}
+.days div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}
+.days div b{display:block;font-size:20px;font-weight:500;margin:4px 0}
+.days div.on{background:var(--accent);color:var(--paper)}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-left:10px;position:relative}
+.wk:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.wk h4{margin:4px 0 2px;font-size:15px}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .li:last-child{border-bottom:0}
+.handle{color:#a4ab9f;font-size:14px;width:14px}
+.x{color:var(--warn);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--accent);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.toggle.off{background:#cfd4c8}.toggle.off:after{right:auto;left:3px}
+.meal-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.meal-row.sup{color:var(--muted)}
+.dimmed{position:absolute;inset:0;background:rgba(19,43,35,.33);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--paper);border-radius:20px;padding:22px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:20px;margin:0}
+.under{opacity:.55}
+/* new / changed marker */
+.nw{outline:2px dashed var(--new);outline-offset:3px;border-radius:12px;position:relative}
+.nw>.tag{position:absolute;top:-11px;right:-8px;background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;z-index:2}
+.choice{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.choice.primary{border-color:var(--accent)}
+.choice b{font-size:14px}
+.callout{background:#fbf3df;border-radius:12px;padding:10px 12px;font-size:12px;color:#6e5525;line-height:1.55}
+/* v4 additions */
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.vid .th{width:64px;height:40px;border-radius:8px;background:#2d3a33;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.vid b{font-size:13px;display:block;line-height:1.35}
+.seglist{display:flex;flex-direction:column;gap:4px}
+.seglist div{display:flex;justify-content:space-between;font-size:12px;padding:7px 10px;border-radius:10px;color:var(--muted)}
+.seglist div.on{background:var(--lime);color:var(--ink);font-weight:600}
+.seglist div.past{text-decoration:line-through;text-decoration-color:#c9cec3}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.log div:last-child{border-bottom:0}
+.log div span:first-child{color:var(--muted);width:48px}
+.log div.new{font-weight:600}
+.ta{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:10px;font-size:13px;line-height:1.5}
+.datagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:18px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dcard h3{margin:0;font-size:15px}
+.dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard .two>div{min-width:0}
+.dcard .lbl{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.dcard .lbl.new{color:#8a6a2a}
+pre.code{margin:0;background:#f3f4ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#2f3d35}
+pre.code.new{background:#fdf8ea;border-color:#ecdcae}
+pre.code del{color:var(--warn);text-decoration:line-through}
+pre.code ins{text-decoration:none;background:#f4e3b5;border-radius:3px}
+.rules{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.rules li{margin-bottom:4px}
+</style>
+<style>
+/* v5 additions */
+.home-head{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.home-head .logo{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;letter-spacing:3px}
+.home-head .logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0}
+.moods{display:flex;gap:6px}
+.moods div{flex:1;text-align:center;border-radius:15px;padding:10px 0 8px;color:var(--muted);font-size:11px}
+.moods div b{display:block;font-size:20px;font-weight:400;margin-bottom:4px}
+.moods div.on{background:var(--lime);color:var(--ink)}
+.tiles{display:flex;gap:13px}
+.tile{flex:1;border-radius:22px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.tile.live{background:var(--accent);color:var(--paper)}
+.tile .main{padding:18px 16px 8px}
+.tile .sym{font-size:22px;margin-bottom:12px}
+.tile .nm{font-size:16px;font-weight:500}
+.tile .st{font-size:10px;color:var(--lime);padding:0 16px 10px;display:flex;justify-content:space-between}
+.tile .acts{display:flex;gap:4px;padding:8px;border-top:1px solid rgba(255,255,255,.15)}
+.tile .acts span{flex:1;text-align:center;font-size:12px;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.12)}
+.tile.off{opacity:.65}.tile.off .acts{border-top:1px solid var(--line)}.tile.off .acts span{background:rgba(236,239,229,.5)}
+.entry{background:var(--paper);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.entry .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.entry p{margin:0;font-size:13px;line-height:1.6}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.mchip.low{background:#e6e9ef;color:#4b5868}
+.week{display:flex;gap:6px}
+.week div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:7px 0 6px;font-size:10px;color:var(--muted)}
+.week div b{display:block;font-size:17px;font-weight:400;margin:3px 0 1px;color:var(--ink)}
+.week div.on{background:var(--accent);color:var(--paper)}.week div.on b{color:var(--paper)}
+.dayhead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 2px 0}
+.dayhead b{color:var(--ink);font-size:13px}
+.moodpick{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.moodpick div{text-align:center;border-radius:14px;padding:9px 0 7px;background:var(--soft);font-size:11px;color:var(--muted)}
+.moodpick div b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
+.moodpick div.on{background:var(--accent);color:var(--paper)}
+.ta.big{min-height:150px;font-size:14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;width:100%;background:var(--paper);border-radius:26px 26px 0 0;padding:16px 20px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.grab{width:38px;height:5px;border-radius:3px;background:#d6dbcf;margin:0 auto 2px}
+.qlist{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.qlist li{margin-bottom:8px}
+.qlist .rec{color:var(--accent);font-weight:600}
+.mini{display:flex;flex-direction:column;gap:7px;padding:0 14px 14px}
+.mini div{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.35}
+.mini div b{font-weight:400;font-size:14px;width:16px;flex:none;line-height:1.1}
+.mini div span{flex:1;min-width:0;white-space:nowrap}
+.mini div i{font-style:normal;color:var(--lime);flex:none;font-variant-numeric:tabular-nums}
+.addbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:76px;border-radius:20px;background:var(--accent);color:var(--paper);font-size:18px;font-weight:600;letter-spacing:.5px}
+.addbig b{font-size:26px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1100px}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.6}
+.opt b{font-size:16px;display:block;margin-bottom:2px}
+.opt.rec{border:2px solid var(--accent)}
+.opt .why{color:var(--muted);font-size:12px}
+.addcard{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;background:var(--lime);color:var(--ink);position:relative}
+.addcard .plus{width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:28px;font-weight:300;flex:none;box-shadow:0 6px 14px rgba(83,107,76,.28)}
+.addcard b{font-size:17px;display:block;letter-spacing:.3px}
+.addcard .tiny{font-size:11px}
+.addcard .syms{margin-left:auto;font-size:15px;letter-spacing:5px;color:var(--accent);opacity:.55}
+.addB{width:100%;border:1.5px dashed var(--accent);border-radius:22px;padding:22px 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);background:var(--paper)}
+.addB .plus{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:24px;font-weight:300}
+.addB b{font-size:15px}
+.addC{width:100%;border-radius:22px;padding:16px;background:var(--accent);color:var(--paper);display:flex;flex-direction:column;gap:12px}
+.addC .r{display:flex;justify-content:space-between;align-items:center}
+.addC .r b{font-size:16px}
+.addC .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.addC .ms div{background:rgba(255,255,255,.12);border-radius:12px;text-align:center;padding:8px 0 6px;font-size:10px;color:var(--lime)}
+.addC .ms div b{display:block;font-size:17px;font-weight:400;color:var(--paper);margin-bottom:2px}
+.variant{display:flex;flex-direction:column;gap:8px;width:335px}
+.variant .vh{font-size:12px;font-weight:600;color:var(--muted)}
+.variant .vh.rec{color:var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(5,230px);gap:14px}
+.pc{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.pm{display:flex;gap:4px}.pm div{flex:1;text-align:center;border-radius:11px;padding:6px 0 5px;font-size:10px}.pm b{display:block;font-size:15px;font-weight:400}
+.pt{border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pt i{font-style:normal;font-size:10px;font-weight:400}
+.pe{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.pch{font-size:9px;border-radius:999px;padding:2px 7px}
+.pb{font-size:11px;font-weight:600;border-radius:8px;padding:6px 10px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.dot{aspect-ratio:1;border-radius:50%;display:block}
+.dot.on{outline:2.5px solid #34493e;outline-offset:2px}
+</style>
+</head><body>
+
+<header class="top">
+  <h1>PRP UI Mock v5 · 一念：随时记下心情（第 3 版）</h1>
+  <p>只画这次新增的界面，其余不变（以 App 现状为准）。配色和组件按 App 当前的 calm 主题。日期示例：今天 11/29 周日。</p>
+  <p>已定（2026-11-29）：模块名「一念」（原 Mind）；「添加心情」用样式 A；输入框提示语「想说点什么…（可不写）」；首页选心情 = 记一条，可以写一句（可不写）；心情必选；现在的 5 个心情，可以自己加；时间能改；首页一念卡片只显示最近 3 条（心情和时间，不显示文字）；一念页只有一个大的「＋ 添加心情」，没有补记、没有一周心情条；不做导出、清除、搜索 / 筛选，不加单独的锁。</p>
+  <div class="toc">
+    <a href="#home">1 首页</a><a href="#page">2 一念页</a><a href="#edit">3 添加 / 改 / 删</a><a href="#custom">4 自己加心情</a><a href="#names">5 名字和提示语</a><a href="#data">6 数据</a><a href="#colors">7 心情配色</a>
+  </div>
+  <div class="legend"><span><i></i>新增或改动的部分</span><span><b class="num">1</b>对应右侧说明</span></div>
+</header>
+
+<!-- ============ 1 HOME ============ -->
+<section id="home">
+  <h2>1 · 首页：点一个心情就记下一条，可以顺手写一句</h2>
+  <p class="lead">心情一行样子不变。每点一次就记一条（时间 = 现在），下面弹出一个框可以写一句，不写直接「完成」。一念卡片显示最近 3 条。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">首页</div>
+    <div class="phone">
+      <div class="status"><span>21:38</span><span>●●● ▮</span></div>
+      <div class="home-head"><div class="logo"><i>◇</i>PRP</div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><span class="sub">今天心情</span><span class="sub">11/29</span></div>
+        <div class="moods nw"><span class="tag">1</span><div class="on"><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+        <div class="tiles" style="align-items:flex-start"><div class="tile live"><div class="main"><div class="sym">↗</div><div class="nm">Health</div><div class="tiny" style="color:var(--lime)">Train · Diet · Mine</div></div>
+            <div class="st"><span>4 sessions · 7d</span><span>210 min</span></div>
+            <div class="acts"><span>↓</span><span>↑</span><span>🗑</span></div></div><div class="tile live nw"><span class="tag">3</span><div class="main" style="padding-bottom:10px"><div class="sym">◌</div><div class="nm">一念</div></div>
+            <div class="mini"><div><b>◡</b><span>平静</span><i>今 14:05</i></div><div><b>◡</b><span>平静</span><i>今 08:52</i></div><div><b>☾</b><span>安静</span><i>昨 16:20</i></div></div></div></div>
+        <div class="card" style="height:130px"><span class="sub">钱袋 · 家当（不变）</span></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">点了「低落」· 已记下</div>
+    <div class="phone" style="height:740px">
+      <div class="status"><span>21:40</span><span>●●● ▮</span></div>
+      <div class="home-head"><div class="logo"><i>◇</i>PRP</div><div class="lock">◈</div></div>
+      <div class="page under">
+        <div class="row"><span class="sub">今天心情</span><span class="sub">11/29</span></div>
+        <div class="moods"><div><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div class="on"><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+        <div class="card" style="height:160px"></div>
+      </div>
+      <div class="dimmed" style="align-items:flex-end;padding:0">
+        <div class="sheet" style="position:relative">
+          <div class="grab"></div>
+          <div class="row nw"><span class="tag">2</span><span class="sub">✓ 已记下 · 21:40</span><span class="btn small">完成</span></div>
+          <div class="moodpick"><div><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div class="on"><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+          <div class="field nw"><span class="tag">4</span>
+            <div class="ta big" style="color:#a4ab9f">想说点什么…（可不写）</div>
+            <div class="row"><span class="tiny">可以换行，最多 2000 字</span><span class="tiny">0 / 2000</span></div></div>
+          <div class="row nw"><span class="tag">5</span><span class="btn danger">删掉这条</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">完成之后</div>
+    <div class="phone">
+      <div class="status"><span>21:41</span><span>●●● ▮</span></div>
+      <div class="home-head"><div class="logo"><i>◇</i>PRP</div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><span class="sub">今天心情</span><span class="sub">11/29</span></div>
+        <div class="moods"><div><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div class="on"><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+        <div class="tiles" style="align-items:flex-start"><div class="tile live"><div class="main"><div class="sym">↗</div><div class="nm">Health</div><div class="tiny" style="color:var(--lime)">Train · Diet · Mine</div></div>
+            <div class="st"><span>4 sessions · 7d</span><span>210 min</span></div>
+            <div class="acts"><span>↓</span><span>↑</span><span>🗑</span></div></div><div class="tile live"><div class="main" style="padding-bottom:10px"><div class="sym">◌</div><div class="nm">一念</div></div>
+            <div class="mini"><div><b>☁</b><span>低落</span><i>今 21:40</i></div><div><b>◡</b><span>平静</span><i>今 14:05</i></div><div><b>◡</b><span>平静</span><i>今 08:52</i></div></div></div></div>
+        <div class="card" style="height:130px"><span class="sub">钱袋 · 家当（不变）</span></div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">1</b> 心情一行：现在的 5 个 + 自己加的（这里加了「焦虑」），放不下就左右滑。高亮 = 今天最后一条的心情。</li>
+        <li><b class="num">2</b> 点一下心情就马上记下一条（时间是现在），同时弹出这个框。没有标题，只有「✓ 已记下 · 时间」和「完成」。点完成或往下滑关掉，这条都留着。</li>
+        <li><b class="num">3</b> 一念卡片：只有名字和<b>最近 3 条</b>，每条是心情符号、心情名、「今 / 昨」+ 时间（更早的写日期，如「11/27」）。不显示写的那句话，点进 一念页再看。没有统计、没有导入 / 导出 / 清除按钮。</li>
+        <li><b class="num">4</b> 输入框没有标题，里面是灰色提示语（候选见第 5 节）。可以不写。框里换心情改的是刚记的这一条。</li>
+        <li><b class="num">5</b> 「删掉这条」= 刚才点错了，把这条删掉（原来的「撤销这条」和「点错了，这条不要」是同一个按钮和它的说明，现在合成一个）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 PAGE ============ -->
+<section id="page">
+  <h2>2 · 一念页：一个大按钮 + 所有记录</h2>
+  <p class="lead">没有大标题（顶上已经写着「一念」），没有一周心情条。最上面是铺满整行的「＋ 添加心情」，下面按天分组，最新的在上。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">一念页</div>
+    <div class="phone">
+      <div class="status"><span>21:42</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>一念</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="addcard nw"><span class="tag">6</span><div class="plus">＋</div><div><b>添加心情</b><span class="tiny">现在 21:42</span></div><span class="syms">◡☼ϟ☁☾</span></div>
+        <div class="dayhead"><b>今天 · 11/29 周日</b><span class="link nw" style="font-size:12px"><span class="tag">8</span>心情 ⚙</span></div>
+        <div class="entry nw"><span class="tag">7</span><div class="meta"><span>21:40</span><span class="mchip low">☁ 低落</span></div><p>晚上有点累，白天开会太多，脑子停不下来。想早点睡，明天上午不排事。</p></div>
+        <div class="entry"><div class="meta"><span>14:05</span><span class="mchip">◡ 平静</span></div><p>午饭后散步，太阳很好。</p></div>
+        <div class="entry"><div class="meta"><span>11:20</span><span class="mchip">≋ 焦虑</span></div></div>
+        <div class="dayhead"><b>昨天 · 11/28 周六</b></div>
+        <div class="entry"><div class="meta"><span>16:20</span><span class="mchip">☾ 安静</span></div><p>一个人在咖啡店坐了两个小时，读完了那本书的最后三章。</p></div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">一念页 · 还没有记录</div>
+    <div class="phone">
+      <div class="status"><span>21:42</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>一念</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="addcard"><div class="plus">＋</div><div><b>添加心情</b><span class="tiny">现在 21:42</span></div><span class="syms">◡☼ϟ☁☾</span></div>
+        <div class="row"><span></span><span class="link">心情 ⚙</span></div>
+        <div class="card dash stack" style="gap:10px;align-items:center;text-align:center;padding:28px 18px">
+          <div style="font-size:26px">◌</div>
+          <b>还没有记录</b>
+          <span class="sub">点上面的按钮，或在首页点一个心情。</span>
+        </div>
+      </div>
+    </div></div>
+
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">6</b> 「添加心情」铺满左右：圆形 ＋、文字和现在的时间，右边淡淡的心情符号。点整块都行，打开第 3 节的框。（选定样式 A）</li>
+        <li><b class="num">7</b> 每条：时间、心情、写的那句（列表里最多 4 行）；没写字的只有时间和心情。点一条打开修改。往下滑加载更早的。</li>
+        <li><b class="num">8</b> 「心情 ⚙」：管理心情（第 4 节），放在第一天标题的右边，不占地方。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 EDIT ============ -->
+<section id="edit">
+  <h2>3 · 添加 / 改 / 删</h2>
+  <p class="lead">同一个框，没有标题。添加：先选心情，可以写一句，时间默认是现在（要补以前的，点时间改）。点开一条：改心情、那句话、时间，或删掉。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">＋ 添加心情</div>
+    <div class="phone" style="height:740px">
+      <div class="status"><span>22:10</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>一念</b></div><div class="lock">◈</div></div>
+      <div class="page under"><div class="addcard"><div class="plus">＋</div><div><b>添加心情</b><span class="tiny">现在 21:42</span></div><span class="syms">◡☼ϟ☁☾</span></div><div class="card" style="height:200px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0">
+        <div class="sheet" style="position:relative">
+          <div class="grab"></div>
+          <div class="row"><span class="link">取消</span><span class="btn small" style="opacity:.45">保存</span></div>
+          <div class="moodpick nw"><span class="tag">10</span><div><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+          <div class="ta big" style="color:#a4ab9f">想说点什么…（可不写）</div>
+          <div class="row nw"><span class="tag">11</span><span class="sub">时间</span><span class="pill">现在 22:10 · 改</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">点开一条 · 改 / 删</div>
+    <div class="phone" style="height:740px">
+      <div class="status"><span>22:12</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>一念</b></div><div class="lock">◈</div></div>
+      <div class="page under"><div class="addcard"><div class="plus">＋</div><div><b>添加心情</b><span class="tiny">现在 21:42</span></div><span class="syms">◡☼ϟ☁☾</span></div><div class="card" style="height:200px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0">
+        <div class="sheet" style="position:relative">
+          <div class="grab"></div>
+          <div class="row"><span class="link">取消</span><span class="btn small">保存</span></div>
+          <div class="moodpick"><div><b>◡</b>平静</div><div><b>☼</b>开心</div><div><b>ϟ</b>活力</div><div class="on"><b>☁</b>低落</div><div><b>☾</b>安静</div><div><b>≋</b>焦虑</div></div>
+          <div class="ta big">晚上有点累，白天开会太多，脑子停不下来。想早点睡，明天上午不排事。<br>写完好一点了。</div>
+          <div class="row"><span class="sub">时间</span><span class="pill">今天 21:40 · 改</span></div>
+          <div class="row nw"><span class="tag">12</span><span class="btn danger">删掉这条</span><span class="tiny">→ 点一下变成</span><span class="btn small" style="background:var(--warn)">确认删掉？</span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">10</b> 添加时心情不预选，选了「保存」才能点。</li>
+        <li><b class="num">11</b> 时间默认是现在；点「改」可以选更早的日期和时间（补记就是这样），不能选将来。</li>
+        <li><b class="num">12</b> 改：心情、那句话、时间都能改，不留痕。<b>删掉要点两次</b>：第一次点「删掉这条」，它变成红色的「确认删掉？」；再点一次才真的删，点别处就取消。防止手滑删掉以前的记录。首页刚记完的「删掉这条」点一次就删（刚点错的，不用再确认）。</li>
+      </ol>
+      <div class="q">写了字没保存就关掉：问「放弃这条？」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 CUSTOM ============ -->
+<section id="custom">
+  <h2>4 · 自己加心情（没变）</h2>
+  <p class="lead">「心情 ⚙」。自带的 5 个不能删、可以隐藏；自己加的写一个符号和名字，可以改、隐藏、删除，顺序可以拖。首页和所有选心情的地方都用这个列表。</p>
+  <div class="boards">
+
+    <div class="col"><div class="cap">心情 ⚙</div>
+    <div class="phone">
+      <div class="status"><span>22:12</span><span>●●● ▮</span></div>
+      <div class="nav"><div class="l"><a>‹ Home</a><b>一念</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><span class="link">‹ 一念</span><b>心情</b><span class="btn small light">＋ 新心情</span></div>
+        <div class="card list" style="padding:6px 16px">
+          <div class="li"><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">◡</b><span style="flex:1">平静</span><span class="tiny">自带</span><div class="toggle"></div></div>
+          <div class="li"><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">☼</b><span style="flex:1">开心</span><span class="tiny">自带</span><div class="toggle"></div></div>
+          <div class="li"><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">ϟ</b><span style="flex:1">活力</span><span class="tiny">自带</span><div class="toggle"></div></div>
+          <div class="li"><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">☁</b><span style="flex:1">低落</span><span class="tiny">自带</span><div class="toggle"></div></div>
+          <div class="li"><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">☾</b><span style="flex:1">安静</span><span class="tiny">自带</span><div class="toggle off"></div></div>
+          <div class="li nw"><span class="tag">13</span><span class="handle">≡</span><b style="width:26px;font-size:18px;font-weight:400">≋</b><span style="flex:1">焦虑</span><span class="link">编辑</span><div class="toggle"></div></div>
+        </div>
+        <div class="tiny">开关 = 在首页和选择里显示。隐藏的心情，以前的记录照常显示。</div>
+      </div>
+    </div></div>
+
+    <div class="col"><div class="cap">＋ 新心情 / 编辑</div>
+    <div class="phone">
+      <div class="status"><span>22:13</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>心情</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed">
+        <div class="dialog">
+          <h2>新心情</h2>
+          <div class="grid2" style="grid-template-columns:90px 1fr">
+            <div class="field"><label>符号</label><div class="input big" style="text-align:center">≋</div></div>
+            <div class="field"><label>名字</label><div class="input big">焦虑</div></div>
+          </div>
+          <div class="tiny">符号：一个 emoji 或字符（例如 😤 ✦ ≋）。名字 1–6 个字，不能和已有的重名。</div>
+          <div class="row"><span class="btn danger">删除</span><div class="row" style="gap:6px"><span class="btn ghost">取消</span><span class="btn">保存</span></div></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">13</b> 自己加的心情可以改符号和名字（以前的记录跟着变）、隐藏、删除。被记录用过的不能删，只能隐藏（提示「有 5 条记录用了它，只能隐藏」）。最多 20 个心情（含自带的）。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 NAMES ============ -->
+<section id="names">
+  <h2>5 · 名字和提示语（已定）</h2>
+  <div class="opts">
+    <div class="opt rec"><b>一念</b>首页卡片、页面顶部都叫「一念」。<div class="why">一个念头，很短，适合随手记。代码和数据表里仍叫 mind。</div></div>
+    <div class="opt rec"><b>想说点什么…（可不写）</b>输入框里的灰色提示语，没有标题。<div class="why">最轻，不逼你解释原因。</div></div>
+    <div class="opt rec"><b>添加心情 · 样式 A</b>浅绿卡片 + 深绿圆形 ＋，铺满整行。<div class="why">和首页选中心情时的浅绿一致。</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 DATA ============ -->
+<section id="data">
+  <h2>6 · 数据</h2>
+  <p class="lead">一念有自己的数据库文件 <code>prp-mind.sqlite</code>（和 Health、Finance 一样各一个；代码在 <code>Packages/PRPMind</code>）。首页心情改成从一念记录里读；旧的「一天一个心情」升级时变成当天的一条记录。</p>
+  <div class="datagrid">
+    <div class="dcard">
+      <h3>现在：首页心情</h3>
+      <pre class="code">mood_entries(
+  profile_id, local_date,      -- 一天一行（主键）
+  timezone, mood,              -- 只能是 5 个之一
+  created_at, updated_at)</pre>
+      <div class="sub">升级后不再写这张表（留着不删，作为备份）。</div>
+    </div>
+    <div class="dcard">
+      <h3>新加</h3>
+      <pre class="code new"><ins>entries(                       -- 每条记录（prp-mind.sqlite）
+  id TEXT PRIMARY KEY,         -- mind_时间戳
+  at REAL, date TEXT,          -- 记录时间；那天（按当时时区，分组用）
+  mood_id TEXT,
+  payload TEXT)                -- {id, at, timeZone, date, moodId, text?}；text 最多 2000 字
+INDEX (at), INDEX (date)
+
+moods(                         -- 心情列表
+  id TEXT PRIMARY KEY,         -- 自带 5 个用原来的 id；新的 mood_时间戳
+  ord INTEGER,
+  payload TEXT)                -- {id, symbol, name, order, hidden, builtIn}</ins></pre>
+    </div>
+    <div class="dcard">
+      <h3>升级时（一次性）</h3>
+      <ol class="rules">
+        <li>第一次打开：建 <code>prp-mind.sqlite</code>，写入自带的 5 个心情（顺序和以前一样）。</li>
+        <li><code>mood_entries</code>（主数据库）每一天 → 一条记录：时间 = 最后修改时间，心情不变，文字空。只做一次（记在 meta 的 legacyImported）。</li>
+        <li>不改 Health、Finance。</li>
+      </ol>
+    </div>
+    <div class="dcard">
+      <h3>规则</h3>
+      <ol class="rules">
+        <li>每条必须有心情（列表里的一个，隐藏的也行）；文字去掉首尾空格后 0–2000 字。</li>
+        <li>时间不能晚于现在；按记录时间那天分组。</li>
+        <li>首页高亮 = 今天最后一条（按时间）的心情；一念卡片 = 按时间最新的 3 条（心情 + 今 / 昨 / 日期 + 时间，不显示文字）。App 的配色跟着今天最后一条的心情（自己加的心情用「平静」的配色）。</li>
+        <li>一天可以记任意多条；改、删不留痕。</li>
+        <li>没有导入、导出、清除；小组件不显示一念。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 COLORS ============ -->
+<section id="colors">
+  <h2>7 · 自己加的心情可以选配色（20 个）</h2>
+  <p class="lead">App 的颜色跟着今天最后一条的心情走。自带的 5 个心情用原来的配色（前 5 个）；自己加的心情在「新心情 / 编辑」里从这 20 个里选一个，默认「雾青」。都是同一种风格：浅底、白纸、深色字，一个主色加一个浅色高亮。</p>
+  <div class="boards">
+    <div class="pgrid"><div class="pc" style="background:#f5f6f1;color:#34493e">
+  <div class="row"><b style="font-size:15px">鼠尾草</b><span style="font-size:10px;color:#606b5e">自带 · 平静</span></div>
+  <div class="pm"><div style="background:#e0e8ce;color:#34493e"><b>≋</b>焦虑</div><div style="color:#606b5e"><b>◡</b>平静</div><div style="color:#606b5e"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#536b4c;color:#fffefa"><span>◌ 一念</span><i style="color:#e0e8ce">今 21:40</i></div>
+  <div class="pe" style="background:#fffefa;border:1px solid #e4e7de"><div class="row"><span style="font-size:10px;color:#606b5e">21:40</span><span class="pch" style="background:#e0e8ce;color:#34493e">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#536b4c;color:#fffefa">保存</span><span class="pb" style="background:#ecefe5;color:#34493e">取消</span><span style="flex:1"></span><span class="sw" style="background:#536b4c"></span><span class="sw" style="background:#e0e8ce"></span><span class="sw" style="background:#ecefe5"></span></div>
+</div><div class="pc" style="background:#faf6ec;color:#65502e">
+  <div class="row"><b style="font-size:15px">麦穗</b><span style="font-size:10px;color:#75674f">自带 · 开心</span></div>
+  <div class="pm"><div style="background:#f0e2b9;color:#65502e"><b>≋</b>焦虑</div><div style="color:#75674f"><b>◡</b>平静</div><div style="color:#75674f"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#a6813b;color:#fffdf7"><span>◌ 一念</span><i style="color:#f0e2b9">今 21:40</i></div>
+  <div class="pe" style="background:#fffdf7;border:1px solid #eee4ce"><div class="row"><span style="font-size:10px;color:#75674f">21:40</span><span class="pch" style="background:#f0e2b9;color:#65502e">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#a6813b;color:#fffdf7">保存</span><span class="pb" style="background:#f3ebd8;color:#65502e">取消</span><span style="flex:1"></span><span class="sw" style="background:#a6813b"></span><span class="sw" style="background:#f0e2b9"></span><span class="sw" style="background:#f3ebd8"></span></div>
+</div><div class="pc" style="background:#fcf2ed;color:#774636">
+  <div class="row"><b style="font-size:15px">陶土</b><span style="font-size:10px;color:#806356">自带 · 活力</span></div>
+  <div class="pm"><div style="background:#f4d8c8;color:#774636"><b>≋</b>焦虑</div><div style="color:#806356"><b>◡</b>平静</div><div style="color:#806356"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#b46c4d;color:#fffaf6"><span>◌ 一念</span><i style="color:#f4d8c8">今 21:40</i></div>
+  <div class="pe" style="background:#fffaf6;border:1px solid #efded3"><div class="row"><span style="font-size:10px;color:#806356">21:40</span><span class="pch" style="background:#f4d8c8;color:#774636">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#b46c4d;color:#fffaf6">保存</span><span class="pb" style="background:#f8e6dc;color:#774636">取消</span><span style="flex:1"></span><span class="sw" style="background:#b46c4d"></span><span class="sw" style="background:#f4d8c8"></span><span class="sw" style="background:#f8e6dc"></span></div>
+</div><div class="pc" style="background:#f0f4f8;color:#3b526d">
+  <div class="row"><b style="font-size:15px">雾蓝</b><span style="font-size:10px;color:#607086">自带 · 低落</span></div>
+  <div class="pm"><div style="background:#dce6f0;color:#3b526d"><b>≋</b>焦虑</div><div style="color:#607086"><b>◡</b>平静</div><div style="color:#607086"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#637e9d;color:#fbfcff"><span>◌ 一念</span><i style="color:#dce6f0">今 21:40</i></div>
+  <div class="pe" style="background:#fbfcff;border:1px solid #dee5ed"><div class="row"><span style="font-size:10px;color:#607086">21:40</span><span class="pch" style="background:#dce6f0;color:#3b526d">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#637e9d;color:#fbfcff">保存</span><span class="pb" style="background:#e7edf5;color:#3b526d">取消</span><span style="flex:1"></span><span class="sw" style="background:#637e9d"></span><span class="sw" style="background:#dce6f0"></span><span class="sw" style="background:#e7edf5"></span></div>
+</div><div class="pc" style="background:#f5f2f8;color:#57486b">
+  <div class="row"><b style="font-size:15px">薰衣草</b><span style="font-size:10px;color:#72627f">自带 · 安静</span></div>
+  <div class="pm"><div style="background:#e9dff2;color:#57486b"><b>≋</b>焦虑</div><div style="color:#72627f"><b>◡</b>平静</div><div style="color:#72627f"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#87729f;color:#fdfbff"><span>◌ 一念</span><i style="color:#e9dff2">今 21:40</i></div>
+  <div class="pe" style="background:#fdfbff;border:1px solid #e6deec"><div class="row"><span style="font-size:10px;color:#72627f">21:40</span><span class="pch" style="background:#e9dff2;color:#57486b">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#87729f;color:#fdfbff">保存</span><span class="pb" style="background:#eee8f4;color:#57486b">取消</span><span style="flex:1"></span><span class="sw" style="background:#87729f"></span><span class="sw" style="background:#e9dff2"></span><span class="sw" style="background:#eee8f4"></span></div>
+</div><div class="pc" style="background:#f0f7f7;color:#3d5c5a">
+  <div class="row"><b style="font-size:15px">雾青</b><span style="font-size:10px;color:#5e7472">第 6 个</span></div>
+  <div class="pm"><div style="background:#d4eae9;color:#3d5c5a"><b>≋</b>焦虑</div><div style="color:#5e7472"><b>◡</b>平静</div><div style="color:#5e7472"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#4f7f7c;color:#f7ffff"><span>◌ 一念</span><i style="color:#d4eae9">今 21:40</i></div>
+  <div class="pe" style="background:#f7ffff;border:1px solid #dce9e9"><div class="row"><span style="font-size:10px;color:#5e7472">21:40</span><span class="pch" style="background:#d4eae9;color:#3d5c5a">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#4f7f7c;color:#f7ffff">保存</span><span class="pb" style="background:#e6f2f1;color:#3d5c5a">取消</span><span style="flex:1"></span><span class="sw" style="background:#4f7f7c"></span><span class="sw" style="background:#d4eae9"></span><span class="sw" style="background:#e6f2f1"></span></div>
+</div><div class="pc" style="background:#f7f9ee;color:#5d6336">
+  <div class="row"><b style="font-size:15px">苔绿</b><span style="font-size:10px;color:#747959">第 7 个</span></div>
+  <div class="pm"><div style="background:#ebefcf;color:#5d6336"><b>≋</b>焦虑</div><div style="color:#747959"><b>◡</b>平静</div><div style="color:#747959"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#77803f;color:#fefff7"><span>◌ 一念</span><i style="color:#ebefcf">今 21:40</i></div>
+  <div class="pe" style="background:#fefff7;border:1px solid #eaecd9"><div class="row"><span style="font-size:10px;color:#747959">21:40</span><span class="pch" style="background:#ebefcf;color:#5d6336">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#77803f;color:#fefff7">保存</span><span class="pb" style="background:#f2f5e3;color:#5d6336">取消</span><span style="flex:1"></span><span class="sw" style="background:#77803f"></span><span class="sw" style="background:#ebefcf"></span><span class="sw" style="background:#f2f5e3"></span></div>
+</div><div class="pc" style="background:#eff8f4;color:#3a5f4e">
+  <div class="row"><b style="font-size:15px">松针</b><span style="font-size:10px;color:#5b766a">第 8 个</span></div>
+  <div class="pm"><div style="background:#d2ece0;color:#3a5f4e"><b>≋</b>焦虑</div><div style="color:#5b766a"><b>◡</b>平静</div><div style="color:#5b766a"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#3e6e58;color:#f7fffb"><span>◌ 一念</span><i style="color:#d2ece0">今 21:40</i></div>
+  <div class="pe" style="background:#f7fffb;border:1px solid #dbebe4"><div class="row"><span style="font-size:10px;color:#5b766a">21:40</span><span class="pch" style="background:#d2ece0;color:#3a5f4e">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#3e6e58;color:#f7fffb">保存</span><span class="pb" style="background:#e5f3ec;color:#3a5f4e">取消</span><span style="flex:1"></span><span class="sw" style="background:#3e6e58"></span><span class="sw" style="background:#d2ece0"></span><span class="sw" style="background:#e5f3ec"></span></div>
+</div><div class="pc" style="background:#eff8f6;color:#396057">
+  <div class="row"><b style="font-size:15px">薄荷</b><span style="font-size:10px;color:#5a7770">第 9 个</span></div>
+  <div class="pm"><div style="background:#d1eee7;color:#396057"><b>≋</b>焦虑</div><div style="color:#5a7770"><b>◡</b>平静</div><div style="color:#5a7770"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#4e9282;color:#f7fffd"><span>◌ 一念</span><i style="color:#d1eee7">今 21:40</i></div>
+  <div class="pe" style="background:#f7fffd;border:1px solid #daebe7"><div class="row"><span style="font-size:10px;color:#5a7770">21:40</span><span class="pch" style="background:#d1eee7;color:#396057">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#4e9282;color:#f7fffd">保存</span><span class="pb" style="background:#e4f4f0;color:#396057">取消</span><span style="flex:1"></span><span class="sw" style="background:#4e9282"></span><span class="sw" style="background:#d1eee7"></span><span class="sw" style="background:#e4f4f0"></span></div>
+</div><div class="pc" style="background:#edf5fa;color:#315268">
+  <div class="row"><b style="font-size:15px">天青</b><span style="font-size:10px;color:#556c7d">第 10 个</span></div>
+  <div class="pm"><div style="background:#cbe3f3;color:#315268"><b>≋</b>焦虑</div><div style="color:#556c7d"><b>◡</b>平静</div><div style="color:#556c7d"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#4f8db8;color:#f7fcff"><span>◌ 一念</span><i style="color:#cbe3f3">今 21:40</i></div>
+  <div class="pe" style="background:#f7fcff;border:1px solid #d7e5ef"><div class="row"><span style="font-size:10px;color:#556c7d">21:40</span><span class="pch" style="background:#cbe3f3;color:#315268">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#4f8db8;color:#f7fcff">保存</span><span class="pb" style="background:#e1eef7;color:#315268">取消</span><span style="flex:1"></span><span class="sw" style="background:#4f8db8"></span><span class="sw" style="background:#cbe3f3"></span><span class="sw" style="background:#e1eef7"></span></div>
+</div><div class="pc" style="background:#eef5f9;color:#335366">
+  <div class="row"><b style="font-size:15px">深海</b><span style="font-size:10px;color:#566d7b">第 11 个</span></div>
+  <div class="pm"><div style="background:#cce4f2;color:#335366"><b>≋</b>焦虑</div><div style="color:#566d7b"><b>◡</b>平静</div><div style="color:#566d7b"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#3a6a86;color:#f7fcff"><span>◌ 一念</span><i style="color:#cce4f2">今 21:40</i></div>
+  <div class="pe" style="background:#f7fcff;border:1px solid #d8e6ee"><div class="row"><span style="font-size:10px;color:#566d7b">21:40</span><span class="pch" style="background:#cce4f2;color:#335366">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#3a6a86;color:#f7fcff">保存</span><span class="pb" style="background:#e2eff6;color:#335366">取消</span><span style="flex:1"></span><span class="sw" style="background:#3a6a86"></span><span class="sw" style="background:#cce4f2"></span><span class="sw" style="background:#e2eff6"></span></div>
+</div><div class="pc" style="background:#eff0f8;color:#3a3e5f">
+  <div class="row"><b style="font-size:15px">靛蓝</b><span style="font-size:10px;color:#5b5e76">第 12 个</span></div>
+  <div class="pm"><div style="background:#d2d4ec;color:#3a3e5f"><b>≋</b>焦虑</div><div style="color:#5b5e76"><b>◡</b>平静</div><div style="color:#5b5e76"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#5c63a3;color:#f7f8ff"><span>◌ 一念</span><i style="color:#d2d4ec">今 21:40</i></div>
+  <div class="pe" style="background:#f7f8ff;border:1px solid #dbddeb"><div class="row"><span style="font-size:10px;color:#5b5e76">21:40</span><span class="pch" style="background:#d2d4ec;color:#3a3e5f">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#5c63a3;color:#f7f8ff">保存</span><span class="pb" style="background:#e5e6f3;color:#3a3e5f">取消</span><span style="flex:1"></span><span class="sw" style="background:#5c63a3"></span><span class="sw" style="background:#d2d4ec"></span><span class="sw" style="background:#e5e6f3"></span></div>
+</div><div class="pc" style="background:#f7f0f6;color:#5d3c55">
+  <div class="row"><b style="font-size:15px">李子</b><span style="font-size:10px;color:#745d6f">第 13 个</span></div>
+  <div class="pm"><div style="background:#ebd3e6;color:#5d3c55"><b>≋</b>焦虑</div><div style="color:#745d6f"><b>◡</b>平静</div><div style="color:#745d6f"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#86517a;color:#fff7fd"><span>◌ 一念</span><i style="color:#ebd3e6">今 21:40</i></div>
+  <div class="pe" style="background:#fff7fd;border:1px solid #eadce7"><div class="row"><span style="font-size:10px;color:#745d6f">21:40</span><span class="pch" style="background:#ebd3e6;color:#5d3c55">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#86517a;color:#fff7fd">保存</span><span class="pb" style="background:#f2e6ef;color:#5d3c55">取消</span><span style="flex:1"></span><span class="sw" style="background:#86517a"></span><span class="sw" style="background:#ebd3e6"></span><span class="sw" style="background:#f2e6ef"></span></div>
+</div><div class="pc" style="background:#f8eff2;color:#603945">
+  <div class="row"><b style="font-size:15px">玫瑰</b><span style="font-size:10px;color:#775b63">第 14 个</span></div>
+  <div class="pm"><div style="background:#edd1d9;color:#603945"><b>≋</b>焦虑</div><div style="color:#775b63"><b>◡</b>平静</div><div style="color:#775b63"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#ab6479;color:#fff7fa"><span>◌ 一念</span><i style="color:#edd1d9">今 21:40</i></div>
+  <div class="pe" style="background:#fff7fa;border:1px solid #ebdbe0"><div class="row"><span style="font-size:10px;color:#775b63">21:40</span><span class="pch" style="background:#edd1d9;color:#603945">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#ab6479;color:#fff7fa">保存</span><span class="pb" style="background:#f4e4e9;color:#603945">取消</span><span style="flex:1"></span><span class="sw" style="background:#ab6479"></span><span class="sw" style="background:#edd1d9"></span><span class="sw" style="background:#f4e4e9"></span></div>
+</div><div class="pc" style="background:#faeeed;color:#6a362f">
+  <div class="row"><b style="font-size:15px">珊瑚</b><span style="font-size:10px;color:#7e5853">第 15 个</span></div>
+  <div class="pm"><div style="background:#f4cfca;color:#6a362f"><b>≋</b>焦虑</div><div style="color:#7e5853"><b>◡</b>平静</div><div style="color:#7e5853"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#c26a5f;color:#fff8f7"><span>◌ 一念</span><i style="color:#f4cfca">今 21:40</i></div>
+  <div class="pe" style="background:#fff8f7;border:1px solid #f0d9d6"><div class="row"><span style="font-size:10px;color:#7e5853">21:40</span><span class="pch" style="background:#f4cfca;color:#6a362f">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#c26a5f;color:#fff8f7">保存</span><span class="pb" style="background:#f7e3e0;color:#6a362f">取消</span><span style="flex:1"></span><span class="sw" style="background:#c26a5f"></span><span class="sw" style="background:#f4cfca"></span><span class="sw" style="background:#f7e3e0"></span></div>
+</div><div class="pc" style="background:#fcf4eb;color:#704c29">
+  <div class="row"><b style="font-size:15px">杏子</b><span style="font-size:10px;color:#82694f">第 16 个</span></div>
+  <div class="pm"><div style="background:#f4dfca;color:#704c29"><b>≋</b>焦虑</div><div style="color:#82694f"><b>◡</b>平静</div><div style="color:#82694f"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#c98a4b;color:#fffbf7"><span>◌ 一念</span><i style="color:#f4dfca">今 21:40</i></div>
+  <div class="pe" style="background:#fffbf7;border:1px solid #f0e3d5"><div class="row"><span style="font-size:10px;color:#82694f">21:40</span><span class="pch" style="background:#f4dfca;color:#704c29">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#c98a4b;color:#fffbf7">保存</span><span class="pb" style="background:#f9ecdf;color:#704c29">取消</span><span style="flex:1"></span><span class="sw" style="background:#c98a4b"></span><span class="sw" style="background:#f4dfca"></span><span class="sw" style="background:#f9ecdf"></span></div>
+</div><div class="pc" style="background:#fbf9ec;color:#6f662a">
+  <div class="row"><b style="font-size:15px">芥末</b><span style="font-size:10px;color:#827b50">第 17 个</span></div>
+  <div class="pm"><div style="background:#f4eeca;color:#6f662a"><b>≋</b>焦虑</div><div style="color:#827b50"><b>◡</b>平静</div><div style="color:#827b50"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#a39432;color:#fffef7"><span>◌ 一念</span><i style="color:#f4eeca">今 21:40</i></div>
+  <div class="pe" style="background:#fffef7;border:1px solid #f0edd5"><div class="row"><span style="font-size:10px;color:#827b50">21:40</span><span class="pch" style="background:#f4eeca;color:#6f662a">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#a39432;color:#fffef7">保存</span><span class="pb" style="background:#f9f5df;color:#6f662a">取消</span><span style="flex:1"></span><span class="sw" style="background:#a39432"></span><span class="sw" style="background:#f4eeca"></span><span class="sw" style="background:#f9f5df"></span></div>
+</div><div class="pc" style="background:#f8f3ef;color:#604a39">
+  <div class="row"><b style="font-size:15px">茶褐</b><span style="font-size:10px;color:#77675b">第 18 个</span></div>
+  <div class="pm"><div style="background:#edddd1;color:#604a39"><b>≋</b>焦虑</div><div style="color:#77675b"><b>◡</b>平静</div><div style="color:#77675b"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#7c5c43;color:#fffbf7"><span>◌ 一念</span><i style="color:#edddd1">今 21:40</i></div>
+  <div class="pe" style="background:#fffbf7;border:1px solid #ebe2db"><div class="row"><span style="font-size:10px;color:#77675b">21:40</span><span class="pch" style="background:#edddd1;color:#604a39">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#7c5c43;color:#fffbf7">保存</span><span class="pb" style="background:#f4ebe4;color:#604a39">取消</span><span style="flex:1"></span><span class="sw" style="background:#7c5c43"></span><span class="sw" style="background:#edddd1"></span><span class="sw" style="background:#f4ebe4"></span></div>
+</div><div class="pc" style="background:#f6f4f1;color:#574e42">
+  <div class="row"><b style="font-size:15px">沙丘</b><span style="font-size:10px;color:#706961">第 19 个</span></div>
+  <div class="pm"><div style="background:#e9e0d6;color:#574e42"><b>≋</b>焦虑</div><div style="color:#706961"><b>◡</b>平静</div><div style="color:#706961"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#8c7b66;color:#fffcf7"><span>◌ 一念</span><i style="color:#e9e0d6">今 21:40</i></div>
+  <div class="pe" style="background:#fffcf7;border:1px solid #e7e3df"><div class="row"><span style="font-size:10px;color:#706961">21:40</span><span class="pch" style="background:#e9e0d6;color:#574e42">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#8c7b66;color:#fffcf7">保存</span><span class="pb" style="background:#f0ece8;color:#574e42">取消</span><span style="flex:1"></span><span class="sw" style="background:#8c7b66"></span><span class="sw" style="background:#e9e0d6"></span><span class="sw" style="background:#f0ece8"></span></div>
+</div><div class="pc" style="background:#f1f4f6;color:#494c50">
+  <div class="row"><b style="font-size:15px">石墨</b><span style="font-size:10px;color:#66696b">第 20 个</span></div>
+  <div class="pm"><div style="background:#d6dfe9;color:#494c50"><b>≋</b>焦虑</div><div style="color:#66696b"><b>◡</b>平静</div><div style="color:#66696b"><b>☼</b>开心</div></div>
+  <div class="pt" style="background:#5f6469;color:#f7fbff"><span>◌ 一念</span><i style="color:#d6dfe9">今 21:40</i></div>
+  <div class="pe" style="background:#f7fbff;border:1px solid #dfe3e7"><div class="row"><span style="font-size:10px;color:#66696b">21:40</span><span class="pch" style="background:#d6dfe9;color:#494c50">≋ 焦虑</span></div><span style="font-size:12px">晚上有点累</span></div>
+  <div class="row" style="gap:6px"><span class="pb" style="background:#5f6469;color:#f7fbff">保存</span><span class="pb" style="background:#e8ecf0;color:#494c50">取消</span><span style="flex:1"></span><span class="sw" style="background:#5f6469"></span><span class="sw" style="background:#d6dfe9"></span><span class="sw" style="background:#e8ecf0"></span></div>
+</div></div>
+  </div>
+  <div class="boards" style="margin-top:24px">
+    <div class="col"><div class="cap">「新心情」里选配色</div>
+    <div class="phone">
+      <div class="status"><span>22:13</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>心情</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed">
+        <div class="dialog">
+          <h2>新心情</h2>
+          <div class="grid2" style="grid-template-columns:90px 1fr">
+            <div class="field"><label>符号</label><div class="input big" style="text-align:center">≋</div></div>
+            <div class="field"><label>名字</label><div class="input big">焦虑</div></div>
+          </div>
+          <div class="field nw"><span class="tag">14</span><label>配色 · 雾青</label><div class="dots"><span class="dot" style="background:#536b4c" title="鼠尾草"></span><span class="dot" style="background:#a6813b" title="麦穗"></span><span class="dot" style="background:#b46c4d" title="陶土"></span><span class="dot" style="background:#637e9d" title="雾蓝"></span><span class="dot" style="background:#87729f" title="薰衣草"></span><span class="dot on" style="background:#4f7f7c" title="雾青"></span><span class="dot" style="background:#77803f" title="苔绿"></span><span class="dot" style="background:#3e6e58" title="松针"></span><span class="dot" style="background:#4e9282" title="薄荷"></span><span class="dot" style="background:#4f8db8" title="天青"></span><span class="dot" style="background:#3a6a86" title="深海"></span><span class="dot" style="background:#5c63a3" title="靛蓝"></span><span class="dot" style="background:#86517a" title="李子"></span><span class="dot" style="background:#ab6479" title="玫瑰"></span><span class="dot" style="background:#c26a5f" title="珊瑚"></span><span class="dot" style="background:#c98a4b" title="杏子"></span><span class="dot" style="background:#a39432" title="芥末"></span><span class="dot" style="background:#7c5c43" title="茶褐"></span><span class="dot" style="background:#8c7b66" title="沙丘"></span><span class="dot" style="background:#5f6469" title="石墨"></span></div></div>
+          <div class="tiny">符号：一个 emoji 或字符。名字 1–6 个字，不能重名。</div>
+          <div class="row"><span class="btn danger">删除</span><div class="row" style="gap:6px"><span class="btn ghost">取消</span><span class="btn" style="background:#4f7f7c">保存</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="notes">
+      <h3>说明</h3>
+      <ol>
+        <li><b class="num">14</b> 20 个圆点是各配色的主色，点一个选中（外圈加粗），名字显示在上面；保存按钮马上变成这个颜色，方便看效果。自带的 5 个心情不能改配色。</li>
+      </ol>
+      <div class="q">数据：心情多一个 <code>color</code>（20 个之一的 id，如 <code>mist</code>）；以前加的心情没有这个字段，用「鼠尾草」（就是现在的样子）。</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

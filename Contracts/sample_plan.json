@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "type": "prp_plan",
+  "exported_at": "2026-11-17T00:00:00Z",
+  "app_version": "1.0",
+  "plan_id": "00000000-0000-4000-8000-000000000003",
+  "revision": 1,
+  "base_revision": 0,
+  "effective_from": "2026-11-17",
+  "effective_to": "2026-11-23",
+  "timezone": "Asia/Shanghai",
+  "mode": "replace_future_window",
+  "units": {
+    "training_weight": "mg",
+    "food_quantity": "milli",
+    "nutrients": "decimal"
+  },
+  "training": {
+    "anchor_date": "2026-11-17",
+    "cycle_length": 2,
+    "days": [
+      {
+        "title": "Training",
+        "summary": "Illustrative plan — customize before use",
+        "minutes": 45,
+        "exercises": [
+          {
+            "id": "00000000-0000-4000-8000-000000000002",
+            "name": "Bench press",
+            "equipment": "barbell",
+            "load_basis": "total",
+            "sets": [
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              },
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              },
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "name": "Row",
+            "equipment": "barbell",
+            "load_basis": "total",
+            "sets": [
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              },
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              },
+              {
+                "reps": 10,
+                "weight": {
+                  "milligrams": 40000000
+                },
+                "rest_seconds": 90
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Rest",
+        "summary": "Rest day",
+        "minutes": 0,
+        "exercises": []
+      }
+    ]
+  },
+  "diet": {
+    "targets": {
+      "kcal": 2400,
+      "protein": 180,
+      "carbs": 275,
+      "fat": 65
+    },
+    "food_definitions": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "Egg · cooked",
+        "state": "cooked",
+        "basis": {
+          "milli": 1000,
+          "unit": "piece"
+        },
+        "nutrition": {
+          "kcal": 72,
+          "protein": 6.3,
+          "carbs": 0.4,
+          "fat": 4.8
+        },
+        "source": "Illustrative fixture; confirm reference before real use",
+        "estimated": true
+      }
+    ],
+    "meal_templates": [
+      {
+        "slot_id": "breakfast",
+        "title": "Breakfast",
+        "time": "08:00",
+        "items": [
+          {
+            "id": "cb66f553-763d-5ec2-aefc-4fdcf749f8d8",
+            "food": {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "Egg · cooked",
+              "state": "cooked",
+              "basis": {
+                "milli": 1000,
+                "unit": "piece"
+              },
+              "nutrition": {
+                "kcal": 72,
+                "protein": 6.3,
+                "carbs": 0.4,
+                "fat": 4.8
+              },
+              "source": "Illustrative fixture; confirm reference before real use",
+              "estimated": true
+            },
+            "quantity": {
+              "milli": 2000,
+              "unit": "piece"
+            },
+            "source": "external",
+            "batch_ids": []
+          }
+        ]
+      },
+      {
+        "slot_id": "lunch",
+        "title": "Lunch",
+        "time": "12:30",
+        "items": [
+          {
+            "id": "51f43982-d385-5b6e-bf05-a361ef852933",
+            "food": {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "Egg · cooked",
+              "state": "cooked",
+              "basis": {
+                "milli": 1000,
+                "unit": "piece"
+              },
+              "nutrition": {
+                "kcal": 72,
+                "protein": 6.3,
+                "carbs": 0.4,
+                "fat": 4.8
+              },
+              "source": "Illustrative fixture; confirm reference before real use",
+              "estimated": true
+            },
+            "quantity": {
+              "milli": 2000,
+              "unit": "piece"
+            },
+            "source": "external",
+            "batch_ids": []
+          }
+        ]
+      },
+      {
+        "slot_id": "pre_workout",
+        "title": "Pre-workout",
+        "time": "16:30",
+        "items": [
+          {
+            "id": "281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56",
+            "food": {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "Egg · cooked",
+              "state": "cooked",
+              "basis": {
+                "milli": 1000,
+                "unit": "piece"
+              },
+              "nutrition": {
+                "kcal": 72,
+                "protein": 6.3,
+                "carbs": 0.4,
+                "fat": 4.8
+              },
+              "source": "Illustrative fixture; confirm reference before real use",
+              "estimated": true
+            },
+            "quantity": {
+              "milli": 2000,
+              "unit": "piece"
+            },
+            "source": "external",
+            "batch_ids": []
+          }
+        ]
+      },
+      {
+        "slot_id": "post_workout",
+        "title": "Post-workout",
+        "time": "19:30",
+        "items": [
+          {
+            "id": "b6462b7e-67af-52a2-ab98-53fed0095dd7",
+            "food": {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "name": "Egg · cooked",
+              "state": "cooked",
+              "basis": {
+                "milli": 1000,
+                "unit": "piece"
+              },
+              "nutrition": {
+                "kcal": 72,
+                "protein": 6.3,
+                "carbs": 0.4,
+                "fat": 4.8
+              },
+              "source": "Illustrative fixture; confirm reference before real use",
+              "estimated": true
+            },
+            "quantity": {
+              "milli": 2000,
+              "unit": "piece"
+            },
+            "source": "external",
+            "batch_ids": []
+          }
+        ]
+      }
+    ]
+  }
+}

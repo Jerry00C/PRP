@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP UI Mock v7 · 训练与饮食计划</title>
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;
+  --warn:#b0643f;--skipbg:#f9ece7;--new:#d6ad55;--board:#e9ebe3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+header.top{padding:36px 40px 10px;max-width:1500px;margin:0 auto}
+header.top h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}
+header.top p{color:var(--muted);margin:4px 0;line-height:1.7;max-width:980px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:22px;height:14px;border:2px dashed var(--new);border-radius:5px}
+section{max-width:1500px;margin:0 auto;padding:26px 40px 10px}
+section>h2{font-size:22px;margin:16px 0 4px;letter-spacing:-.4px}
+section>.lead{color:var(--muted);margin:0 0 16px;line-height:1.6;max-width:1000px}
+.boards{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.4px;padding-left:4px}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:380px;font-size:13px;line-height:1.65}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ol{margin:0;padding-left:20px}.notes li{margin:0 0 7px}
+.notes .q{background:#fbf3df;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:12px}
+.num{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--new);color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+
+/* phone */
+.phone{width:375px;background:var(--bg);border-radius:44px;border:10px solid #1d211e;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.nav .l{display:flex;gap:10px;align-items:center;font-size:12px}
+.nav .l a{color:var(--accent)}.nav .l b{letter-spacing:2px;font-size:12px}
+.lock{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.page{padding:14px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h1{font-size:28px;font-weight:600;letter-spacing:-1px;margin:0}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 15px 18px;gap:4px}
+.tabbar div{flex:1;text-align:center;font-size:11px;color:var(--muted);padding:6px 0;border-radius:13px}
+.tabbar div.on{background:var(--lime);color:var(--ink)}
+.tabbar b{display:block;font-size:18px;font-weight:400;margin-bottom:2px}
+
+/* components */
+.card{background:var(--paper);border-radius:20px;padding:18px}
+.card.soft{background:var(--soft)}
+.card.dash{background:none;border:1px dashed var(--line);padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper)}
+.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tiny{font-size:10px;color:var(--muted)}
+.kind{font-size:10px;letter-spacing:1.4px;font-weight:600;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--accent);color:var(--paper)}
+.pill.edit{background:#fbf3df;color:#8a6a2a}
+.btn{display:inline-block;font-size:13px;font-weight:600;padding:10px 15px;border-radius:10px;background:var(--accent);color:var(--paper);text-align:center;white-space:nowrap}
+.btn.light{background:var(--lime);color:var(--ink);font-weight:500}
+.btn.ghost{background:var(--soft);color:var(--ink);font-weight:500}
+.btn.small{font-size:12px;padding:8px 12px}
+.btn.block{display:block;width:100%}
+.btn.danger{background:none;color:var(--warn);padding-left:0;font-weight:500}
+.link{color:var(--accent);font-size:12px}
+.warn{color:var(--warn)}
+.chip{display:inline-block;font-size:11px;padding:7px 11px;border-radius:999px;background:var(--soft);margin:0 4px 6px 0}
+.chip.on{background:var(--accent);color:var(--paper)}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg div{flex:1;text-align:center;font-size:12px;padding:9px 0;border-radius:9px;color:var(--muted)}
+.seg div.on{background:var(--paper);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.field label{font-size:11px;color:var(--muted)}
+.input{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:10px;font-size:14px}
+.input.big{font-size:17px;font-weight:500}
+.input.ph{color:#a4ab9f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days{display:flex;gap:6px}
+.days div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:8px 0;font-size:10px;color:var(--muted)}
+.days div b{display:block;font-size:20px;font-weight:500;margin:4px 0}
+.days div.on{background:var(--accent);color:var(--paper)}
+.wk{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-left:10px;position:relative}
+.wk:before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;background:var(--line)}
+.wk h4{margin:4px 0 2px;font-size:15px}
+.list .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .li:last-child{border-bottom:0}
+.handle{color:#a4ab9f;font-size:14px;width:14px}
+.x{color:var(--warn);font-size:15px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--accent);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.toggle.off{background:#cfd4c8}.toggle.off:after{right:auto;left:3px}
+.meal-row{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.meal-row.sup{color:var(--muted)}
+.dimmed{position:absolute;inset:0;background:rgba(19,43,35,.33);display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--paper);border-radius:20px;padding:22px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:12px}
+.dialog h2{font-size:20px;margin:0}
+.under{opacity:.55}
+/* new / changed marker */
+.nw{outline:2px dashed var(--new);outline-offset:3px;border-radius:12px;position:relative}
+.nw>.tag{position:absolute;top:-11px;right:-8px;background:var(--new);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:1px 6px;z-index:2}
+.choice{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.choice.primary{border-color:var(--accent)}
+.choice b{font-size:14px}
+.callout{background:#fbf3df;border-radius:12px;padding:10px 12px;font-size:12px;color:#6e5525;line-height:1.55}
+/* v4 additions */
+.vid{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px}
+.vid .th{width:64px;height:40px;border-radius:8px;background:#2d3a33;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.vid b{font-size:13px;display:block;line-height:1.35}
+.seglist{display:flex;flex-direction:column;gap:4px}
+.seglist div{display:flex;justify-content:space-between;font-size:12px;padding:7px 10px;border-radius:10px;color:var(--muted)}
+.seglist div.on{background:var(--lime);color:var(--ink);font-weight:600}
+.seglist div.past{text-decoration:line-through;text-decoration-color:#c9cec3}
+.log{display:flex;flex-direction:column}
+.log div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.log div:last-child{border-bottom:0}
+.log div span:first-child{color:var(--muted);width:48px}
+.log div.new{font-weight:600}
+.ta{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:10px;font-size:13px;line-height:1.5}
+.datagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:18px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dcard h3{margin:0;font-size:15px}
+.dcard .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard .two>div{min-width:0}
+.dcard .lbl{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--muted);margin-bottom:4px}
+.dcard .lbl.new{color:#8a6a2a}
+pre.code{margin:0;background:#f3f4ee;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#2f3d35}
+pre.code.new{background:#fdf8ea;border-color:#ecdcae}
+pre.code del{color:var(--warn);text-decoration:line-through}
+pre.code ins{text-decoration:none;background:#f4e3b5;border-radius:3px}
+.rules{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.rules li{margin-bottom:4px}
+</style>
+<style>
+/* v5 additions */
+.home-head{display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0}
+.home-head .logo{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700;letter-spacing:3px}
+.home-head .logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0}
+.moods{display:flex;gap:6px}
+.moods div{flex:1;text-align:center;border-radius:15px;padding:10px 0 8px;color:var(--muted);font-size:11px}
+.moods div b{display:block;font-size:20px;font-weight:400;margin-bottom:4px}
+.moods div.on{background:var(--lime);color:var(--ink)}
+.tiles{display:flex;gap:13px}
+.tile{flex:1;border-radius:22px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.tile.live{background:var(--accent);color:var(--paper)}
+.tile .main{padding:18px 16px 8px}
+.tile .sym{font-size:22px;margin-bottom:12px}
+.tile .nm{font-size:16px;font-weight:500}
+.tile .st{font-size:10px;color:var(--lime);padding:0 16px 10px;display:flex;justify-content:space-between}
+.tile .acts{display:flex;gap:4px;padding:8px;border-top:1px solid rgba(255,255,255,.15)}
+.tile .acts span{flex:1;text-align:center;font-size:12px;padding:7px 0;border-radius:8px;background:rgba(255,255,255,.12)}
+.tile.off{opacity:.65}.tile.off .acts{border-top:1px solid var(--line)}.tile.off .acts span{background:rgba(236,239,229,.5)}
+.entry{background:var(--paper);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.entry .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.entry p{margin:0;font-size:13px;line-height:1.6}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--ink)}
+.mchip.low{background:#e6e9ef;color:#4b5868}
+.week{display:flex;gap:6px}
+.week div{flex:1;background:var(--soft);border-radius:14px;text-align:center;padding:7px 0 6px;font-size:10px;color:var(--muted)}
+.week div b{display:block;font-size:17px;font-weight:400;margin:3px 0 1px;color:var(--ink)}
+.week div.on{background:var(--accent);color:var(--paper)}.week div.on b{color:var(--paper)}
+.dayhead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 2px 0}
+.dayhead b{color:var(--ink);font-size:13px}
+.moodpick{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.moodpick div{text-align:center;border-radius:14px;padding:9px 0 7px;background:var(--soft);font-size:11px;color:var(--muted)}
+.moodpick div b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
+.moodpick div.on{background:var(--accent);color:var(--paper)}
+.ta.big{min-height:150px;font-size:14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;width:100%;background:var(--paper);border-radius:26px 26px 0 0;padding:16px 20px 26px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.grab{width:38px;height:5px;border-radius:3px;background:#d6dbcf;margin:0 auto 2px}
+.qlist{margin:0;padding-left:20px;font-size:13px;line-height:1.65}
+.qlist li{margin-bottom:8px}
+.qlist .rec{color:var(--accent);font-weight:600}
+.mini{display:flex;flex-direction:column;gap:7px;padding:0 14px 14px}
+.mini div{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.35}
+.mini div b{font-weight:400;font-size:14px;width:16px;flex:none;line-height:1.1}
+.mini div span{flex:1;min-width:0;white-space:nowrap}
+.mini div i{font-style:normal;color:var(--lime);flex:none;font-variant-numeric:tabular-nums}
+.addbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:76px;border-radius:20px;background:var(--accent);color:var(--paper);font-size:18px;font-weight:600;letter-spacing:.5px}
+.addbig b{font-size:26px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:1100px}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.6}
+.opt b{font-size:16px;display:block;margin-bottom:2px}
+.opt.rec{border:2px solid var(--accent)}
+.opt .why{color:var(--muted);font-size:12px}
+.addcard{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:22px;background:var(--lime);color:var(--ink);position:relative}
+.addcard .plus{width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:28px;font-weight:300;flex:none;box-shadow:0 6px 14px rgba(83,107,76,.28)}
+.addcard b{font-size:17px;display:block;letter-spacing:.3px}
+.addcard .tiny{font-size:11px}
+.addcard .syms{margin-left:auto;font-size:15px;letter-spacing:5px;color:var(--accent);opacity:.55}
+.addB{width:100%;border:1.5px dashed var(--accent);border-radius:22px;padding:22px 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);background:var(--paper)}
+.addB .plus{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:24px;font-weight:300}
+.addB b{font-size:15px}
+.addC{width:100%;border-radius:22px;padding:16px;background:var(--accent);color:var(--paper);display:flex;flex-direction:column;gap:12px}
+.addC .r{display:flex;justify-content:space-between;align-items:center}
+.addC .r b{font-size:16px}
+.addC .ms{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.addC .ms div{background:rgba(255,255,255,.12);border-radius:12px;text-align:center;padding:8px 0 6px;font-size:10px;color:var(--lime)}
+.addC .ms div b{display:block;font-size:17px;font-weight:400;color:var(--paper);margin-bottom:2px}
+.variant{display:flex;flex-direction:column;gap:8px;width:335px}
+.variant .vh{font-size:12px;font-weight:600;color:var(--muted)}
+.variant .vh.rec{color:var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(5,230px);gap:14px}
+.pc{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.pm{display:flex;gap:4px}.pm div{flex:1;text-align:center;border-radius:11px;padding:6px 0 5px;font-size:10px}.pm b{display:block;font-size:15px;font-weight:400}
+.pt{border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}.pt i{font-style:normal;font-size:10px;font-weight:400}
+.pe{border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.pch{font-size:9px;border-radius:999px;padding:2px 7px}
+.pb{font-size:11px;font-weight:600;border-radius:8px;padding:6px 10px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.dot{aspect-ratio:1;border-radius:50%;display:block}
+.dot.on{outline:2.5px solid #34493e;outline-offset:2px}
+.boxes{display:flex;gap:8px;overflow:hidden}
+.box{flex:0 0 132px;background:var(--lime);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.box b{font-size:13px}.box span{font-size:11px;color:var(--muted)}.box i{font-style:normal;font-size:10px;color:var(--muted)}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--accent)}
+.ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.ck.on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.divider{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-top:4px;position:relative}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#cfd5c7}
+/* history */
+.hfold{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;position:relative}
+.hfold b{display:block;font-size:14px}.hico{width:34px;height:34px;border-radius:10px;background:var(--lime);display:grid;place-items:center;font-size:16px}
+.hcount{font-size:12px;color:var(--accent);font-weight:600}
+.hcard{display:flex;gap:12px;background:var(--paper);border-radius:16px;padding:12px;position:relative}
+.hcard.skip{opacity:.55}
+.hdate{width:46px;flex:none;text-align:center;border-right:1px solid var(--line);padding-right:10px}
+.hdate b{display:block;font-size:22px;line-height:1.1}.hdate span{font-size:9px;color:var(--muted)}
+.hbody{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.hvar{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--muted)}
+.hvar.this{background:var(--accent);color:var(--paper)}
+.feel{font-size:10px;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--muted)}
+.feel.easy{background:#e3eedb;color:#4f6b45}.feel.mid{background:#f4ecd6;color:#86682c}.feel.hard{background:#f6e3da;color:#a65b3c}
+.sets{display:flex;flex-wrap:wrap;gap:4px}.sets span{font-size:11px;font-variant-numeric:tabular-nums;background:var(--soft);border-radius:7px;padding:3px 7px}
+.sets span.best{background:var(--lime);font-weight:700}
+/* countdown */
+.cdrow{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 14px;position:relative}
+.cdlbl{font-size:11px;color:var(--muted);font-weight:600}
+.cdnum{font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.cdnum.edit{color:var(--accent);border-bottom:2px solid var(--accent)}.cdnum i{font-style:normal;font-weight:300;animation:none}
+.cdbar{flex:1;height:5px;border-radius:3px;background:var(--soft);overflow:hidden}.cdbar i{display:block;height:100%;background:var(--accent)}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:15px;flex:none}
+.ib.on{background:var(--accent);color:var(--paper)}
+/* template cards */
+.tscroll{display:flex;gap:10px;overflow:hidden;margin-right:-20px;padding-bottom:2px}
+.tcard{flex:0 0 178px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--accent)}
+.tcard.r{border-top-color:#637e9d}.tcard.y{border-top-color:#87729f}
+.tcard b{font-size:15px}.tcard ul{margin:0;padding-left:14px;font-size:11px;color:var(--muted);line-height:1.55}
+.tpill{font-size:10px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--lime)}
+.tcard.r .tpill{background:#dce6f0}
+.tplus{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:15px;flex:none}
+.orline{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--line)}
+.dcardt{flex:0 0 170px;background:var(--lime);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.dcardt b{font-size:13px}.kc{font-size:12px;color:var(--muted)}.kc b{font-size:20px;color:var(--ink)}
+.mb{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}
+.tgt{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}.tgt .bar{flex:1}
+.mealbox{background:var(--paper);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.mealbox.empty{background:none;border:1.5px dashed var(--line)}
+.confirm{background:var(--paper);border:1px solid #ecc9b8;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+/* week table */
+.wk7{background:var(--paper);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.wh,.wr{display:grid;grid-template-columns:46px 1.3fr 1fr 1fr 1fr;gap:5px;align-items:center}
+.wh span{font-size:10px;color:var(--muted);text-align:center;font-weight:600}
+.wr b{font-size:12px}.in{background:var(--soft);border-radius:9px;text-align:center;padding:7px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.in.dim{color:#a4ab9f;background:#f3f4ee}
+.wcard{flex:0 0 170px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.spark{display:flex;align-items:flex-end;gap:5px;height:44px}.spark i{flex:1;background:var(--lime);border-radius:4px 4px 2px 2px}
+.days7{display:flex;gap:5px}.days7 span{flex:1;text-align:center;font-size:9px;color:var(--muted)}
+/* v7 round 3 */
+.lastrun{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;position:relative}
+.tl{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:2px;position:relative}
+.tl i{font-style:normal;font-size:9px;color:#fff;display:grid;place-items:center;font-weight:600}
+.tlx{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}
+.rr{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rr span:first-child{color:var(--muted)}.rr.hr span:last-child{color:#a65b3c}
+.rng{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.rng .sp{flex:1;font-size:12px;background:var(--soft);border-radius:9px;padding:7px 9px}.rng .sp.hr{color:#a65b3c;background:#f8ece6}
+.rng .mm{width:44px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 0;font-size:13px}
+.rng .mm.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--lime)}
+.rng .to{color:var(--muted)}.rng .dur{width:48px;text-align:right;font-size:11px;color:var(--muted)}
+.ssname{font-size:20px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;gap:2px;position:relative}
+.ssflow{display:flex;flex-direction:column;gap:0}
+.ssm{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+.ssm b{display:block;font-size:14px}
+.badge{width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:12px;font-weight:700}
+.badge.b2{background:#87729f}
+.vchip{display:inline-block;margin-top:3px;font-size:11px;color:var(--muted);background:var(--soft);border-radius:999px;padding:2px 8px}
+.sslink{font-size:11px;color:var(--muted);padding:5px 0 5px 28px;border-left:2px dashed var(--line);margin-left:28px}
+.ssadd{border:1.5px dashed var(--line);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--accent);margin-top:8px}
+.ssset{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.ssset>div{background:var(--soft);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:11px;padding:4px}
+.stepper i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-size:16px}
+.stepper b{font-size:15px;font-variant-numeric:tabular-nums}
+.stepper.sm{width:132px}.stepper.sm i{width:26px;height:26px}.stepper.sm b{font-size:13px}.stepper b.chg{color:var(--accent);text-decoration:underline}
+.note{font-size:11px;color:#6e5525;background:#fbf3df;border-radius:12px;padding:9px 11px;position:relative}
+.stepl{display:flex;gap:6px}.stepl span{flex:1;font-size:10px;font-weight:600;color:var(--muted);padding-top:6px;border-top:3px solid var(--line)}
+.stepl span.on{color:var(--accent);border-top-color:var(--accent)}.stepl span.done{color:var(--accent);border-top-color:#a9bd9b}
+.dcmp{background:var(--soft);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:5px;position:relative;border:1.5px solid transparent}
+.dcmp.on{background:var(--paper);border-color:var(--accent)}
+.cmpg{display:grid;grid-template-columns:44px 1fr 1fr;gap:3px 8px;font-size:12px;font-variant-numeric:tabular-nums;margin-top:4px}
+.cmpg .h{font-size:10px;color:var(--muted);font-weight:600}.cmpg .k{font-size:11px;color:var(--muted)}
+.cmpg .d{color:var(--accent);font-weight:700}
+.tpreview{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px;position:relative}
+.tchip{font-size:11px;background:var(--soft);border-radius:999px;padding:3px 9px}
+.tname{font-size:22px;font-weight:700;display:flex;align-items:center;gap:8px}.tname span{font-size:14px;color:var(--muted);font-weight:400}
+.titem{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.titem b{display:block;font-size:13px}.titem .n{width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:700}
+.newb{font-size:9px;font-weight:700;color:#8a6a2a;background:#fbf3df;border-radius:999px;padding:2px 7px}
+.kindc{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.kc1{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:3px;background:var(--paper)}
+.kc1 i{font-style:normal;font-size:20px}.kc1 b{font-size:15px}.kc1 span{font-size:11px;color:var(--muted);line-height:1.4}
+.kc1.on{border-color:var(--accent);background:var(--lime)}
+.mpick{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px;position:relative;border:1.5px solid transparent}
+.mpick.on{background:var(--paper);border-color:var(--accent)}
+.mpick b{font-size:14px}.kcal{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.kcal:after{content:" kcal";font-size:10px;font-weight:400;color:var(--muted)}
+.sumbar{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:16px;padding:10px 10px 10px 14px;font-size:12px}
+.sumbar b{flex:1;font-size:16px}.sumbar .btn{background:var(--lime);color:var(--ink)}
+.macro{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px}
+.macro>div:first-child b{display:block;font-size:24px}.macro>div:first-child span{font-size:10px;color:var(--muted)}
+.mbars{flex:1;display:flex;flex-direction:column;gap:5px}.mbars div{display:flex;align-items:center;gap:6px;font-size:11px}
+.mbars i{flex:1;height:6px;background:var(--paper);border-radius:3px;overflow:hidden}.mbars em{display:block;height:100%}
+.mbars b{width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.mealed{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.ing{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.ssx{background:var(--soft);border-radius:12px;padding:9px 11px;line-height:1.5}
+.lrstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lrstats div{background:var(--soft);border-radius:12px;padding:7px 4px;text-align:center}.lrstats b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.lrstats span{font-size:9px;color:var(--muted)}.hrc{color:#a65b3c}
+.chart{width:100%;height:auto;display:block}
+.chart .ax{stroke:#dfe3d8;stroke-width:1}.chart .sp1{fill:#c9d6bd}.chart .sp2{fill:#6f8d5f}
+.chart text{font-size:10px;fill:#606b5e;text-anchor:middle;font-family:inherit}.chart .lg{text-anchor:start;font-size:9px;font-weight:600}
+.chart .v{font-size:12px;font-weight:700;fill:#34493e}.chart .v.w{fill:#fff}.chart .ic{font-size:9px}
+.chart .hrt{fill:#a65b3c}.chart .hl{fill:none;stroke:#c9705a;stroke-width:2.5;stroke-linejoin:round}.chart .hd{fill:#c9705a}
+.chart .hv{font-size:11px;font-weight:700;fill:#a65b3c}
+.lrseg{display:grid;grid-template-columns:10px 56px 1fr auto;gap:8px;align-items:center;font-size:12px;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lrseg span:nth-child(2){color:var(--muted)}.lrseg em{font-style:normal;color:#a65b3c;font-weight:600}
+.sw1,.sw2{width:10px;height:10px;border-radius:3px;background:#c9d6bd}.sw2{background:#6f8d5f}
+.hactions{display:flex;gap:8px;position:relative}
+.ha{flex:1;background:var(--soft);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}
+.ha i{font-style:normal;font-size:17px}.ha.on{background:var(--lime)}
+.mealrow{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px;position:relative}
+.mealrow b{display:block;font-size:14px}
+.savebtn{font-size:11px;font-weight:600;color:var(--accent);background:var(--paper);border-radius:999px;padding:5px 10px;white-space:nowrap}
+/* round 5 */
+.lr2{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative}
+.lrt{font-size:15px;font-weight:700;margin-top:2px}.lrfeel{font-size:10px;border-radius:999px;padding:3px 9px;background:#f4ecd6;color:#86682c}
+.lrbig{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lrbig div{display:flex;flex-direction:column;gap:1px}.lrbig b{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.lrbig small{font-size:10px;font-weight:500;color:var(--muted)}.lrbig span{font-size:9px;color:var(--muted)}
+.nowhint{display:flex;align-items:center;gap:8px;background:var(--lime);border-radius:12px;padding:8px 10px;font-size:11px;position:relative}
+.nowhint i{font-style:normal;font-weight:700;background:var(--accent);color:var(--paper);border-radius:7px;padding:2px 6px}
+.nowhint span{flex:1;color:var(--muted)}.nowhint b{font-size:12px}
+.lanes{position:relative;display:flex;flex-direction:column;gap:6px}
+.lane{display:flex;align-items:center;gap:6px}.ln{width:38px;font-size:10px;font-weight:600;color:var(--muted)}
+.lbar{flex:1;display:flex;gap:2px;height:38px}
+.lbar i{font-style:normal;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.lbar i b{font-size:12px}.lbar i em{font-style:normal;font-size:9px;opacity:.8}
+.s1{background:#dfe7d6;color:#34493e}.s2{background:#a9bd9b;color:#fff}.s3{background:#5f7d50;color:#fff}
+.h0{background:#f3f4ee;color:#a4ab9f}.h1{background:#f3d9cf;color:#a65b3c}.h3{background:#c9705a;color:#fff}
+.now{position:absolute;top:-4px;bottom:16px;width:2px;background:var(--ink);border-radius:1px}
+.now:before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.ticks{display:flex;justify-content:space-between;margin-left:44px;font-size:9px;color:var(--muted)}
+.lrfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.hsheet{gap:12px}
+.hhead{display:flex;gap:12px;align-items:flex-start;position:relative}
+.hd2{width:54px;flex:none;background:var(--ink);color:var(--paper);border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.hd2 b{font-size:22px}.hd2 span{font-size:9px;opacity:.8}
+.htitle{font-size:19px;font-weight:700;margin:3px 0 1px}.htitle small{font-size:12px;color:var(--muted);font-weight:500}
+.hhead .x{font-size:14px;color:var(--muted)}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hstats div{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.hstats b{font-size:15px;font-variant-numeric:tabular-nums}.hstats span{font-size:9px;color:var(--muted)}.hstats .pr{color:#8a6a2a}
+.hex{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;position:relative}
+.hex b{font-size:14px;display:block}
+.setg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.setg div{background:var(--soft);border-radius:9px;padding:6px 2px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;font-weight:600}
+.setg div i{display:block;font-style:normal;font-size:8px;color:var(--muted);font-weight:500}
+.setg div.best{background:var(--lime)}
+.sstab{display:grid;grid-template-columns:30px repeat(3,1fr);gap:4px;font-size:11px;text-align:center;font-variant-numeric:tabular-nums}
+.sstab span{background:var(--soft);border-radius:7px;padding:5px 0}.sstab span:nth-child(-n+4){background:none;color:var(--muted);font-size:9px;padding:0}
+.sstab .k{background:var(--accent)!important;color:var(--paper)!important;font-weight:700;font-size:10px!important;padding:5px 0!important}
+.hbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative}
+.hb{background:var(--soft);border-radius:14px;padding:9px 0;text-align:center;font-size:11px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.hb i{font-style:normal;font-size:16px;font-weight:400}.hb.on{background:var(--accent);color:var(--paper)}
+.kbar{height:7px;background:var(--soft);border-radius:4px;overflow:hidden;margin:5px 0 4px}.kbar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.mac3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mac3 div{background:var(--soft);border-radius:12px;padding:8px 9px;display:flex;flex-direction:column;gap:3px}
+.mac3 span{font-size:9px;color:var(--muted)}.mac3 b{font-size:14px;font-variant-numeric:tabular-nums}.mac3 small{font-size:9px;color:var(--muted);font-weight:500}
+.mac3 i{height:4px;background:var(--paper);border-radius:2px;overflow:hidden}.mac3 em{display:block;height:100%}
+.mtl{display:flex;flex-direction:column;gap:0;position:relative}
+.mt{display:flex;gap:10px}.mdot{width:12px;flex:none;position:relative}
+.mdot:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:var(--line)}
+.mdot:after{content:"";position:absolute;left:1px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.mbox{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:7px}
+.mbox b{font-size:14px}
+.ichips{display:flex;flex-wrap:wrap;gap:4px}.ichips span{font-size:10px;background:var(--soft);border-radius:999px;padding:3px 8px}
+.bm{width:26px;height:26px;border-radius:8px;background:var(--lime);display:grid;place-items:center;font-size:13px;color:var(--accent)}
+</style>
+</head><body>
+<header class="top">
+  <h1>PRP UI Mock v7 · 超级组、训练记录、跑步倒计时、保存计划、删除 Prep</h1>
+  <p>只画这次要改的界面，其余不变（以 App 现状为准）。配色按 calm 主题。日期示例：今天 12/05 周六。</p>
+  <p>已定（2026-12-05）：保存变体由你选、可改细节，这次训练的记录不变；保存饮食的内容由你选、可改细节；用保存的计划快捷添加时先确认，全部覆盖（已 Log 的也会取消 Log 再替换）；Prep 页和冷冻备餐数据一起删除。</p>
+  <div class="toc">
+    <a href="#ss">1 超级组</a><a href="#kb">2 键盘</a><a href="#hist">3 动作页的历史</a><a href="#cd">4 跑步倒计时</a><a href="#fin">5 训练结束：保存变体 / 训练</a><a href="#meal">6 保存饮食</a><a href="#fromhist">6b 从历史保存</a><a href="#kcal">7 保存一周热量</a><a href="#prep">8 删除 Prep</a><a href="#tpl">9 模板管理</a><a href="#data">10 数据</a><a href="#q">11 我先定的，请确认</a>
+  </div>
+  <div class="legend"><span><i></i>新增或改动的部分</span><span><b class="num">1</b>对应右侧说明</span></div>
+</header>
+
+<!-- 1 SUPERSET -->
+<section id="ss">
+  <h2>1 · 超级组：能看、能改、能删</h2>
+  <p class="lead">现在超级组建了以后在动作库里看不到。改成：动作库多一栏「超级组」，点开看详情、编辑、删除。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Mine · 动作库</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><div class="input ph" style="flex:1">搜索动作或部位</div><span class="btn ghost small">＋ 动作</span><span class="btn ghost small">＋ 超级组</span></div>
+        <div><span class="chip on">全部</span><span class="chip">力量</span><span class="chip">跑步</span><span class="chip nw">超级组<span class="tag">1</span></span></div>
+        <div class="card list" style="padding:4px 16px">
+          <div class="li"><b style="width:30px">↗</b><span style="flex:1">Barbell Bench Press<br><span class="tiny">力量 · 胸 · 3 个变体</span></span><span class="sub">PR 60 kg</span></div>
+          <div class="li"><b style="width:30px">↗</b><span style="flex:1">Incline Dumbbell Press<br><span class="tiny">力量 · 上胸 · 2 个变体</span></span><span class="sub">—</span></div>
+        </div>
+        <div class="divider nw"><span class="tag">2</span><span>超级组 · 4</span></div>
+        <div class="card list" style="padding:4px 16px">
+          <div class="li"><b style="width:30px">⇄</b><span style="flex:1">Cable Chest Fly + Scapular Push-Up<br><span class="tiny">2 个动作 · 3 轮 · 每轮休息 1:30</span></span><span class="tiny">用过 6 次</span></div>
+          <div class="li"><b style="width:30px">⇄</b><span style="flex:1">EZ-Bar Curl + Rope Pushdown<br><span class="tiny">2 个动作 · 3 轮 · 每轮休息 1:30</span></span><span class="tiny">用过 4 次</span></div>
+        </div>
+      </div></div></div>
+    <div class="col"><div class="cap">点开一个超级组</div>
+    <div class="phone" style="height:820px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>Mine</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">取消</span><span class="pill">超级组 · 用过 6 次</span><span class="btn small">保存</span></div>
+        <div class="ssname nw"><span class="tag">3</span>Cable Chest Fly + Scapular Push-Up<span class="tiny">点名字可以改</span></div>
+        <div class="ssflow">
+          <div class="ssm"><span class="badge">A1</span><div style="flex:1"><b>Cable Chest Fly</b><span class="vchip">每轮 12–15 次 · 12.5 kg</span></div><span class="handle">≡</span></div>
+          <div style="height:8px"></div>
+          <div class="ssm"><span class="badge b2">A2</span><div style="flex:1"><b>Scapular Push-Up</b><span class="vchip">每轮 10 次 · 自重</span></div><span class="handle">≡</span></div>
+          <div class="ssadd">＋ 加一个动作</div>
+        </div>
+        <div class="ssset">
+          <div><span class="tiny">轮数</span><div class="stepper"><i>−</i><b>3</b><i>＋</i></div></div>
+          <div><span class="tiny">每轮休息</span><div class="stepper"><i>−</i><b>1:15–1:30</b><i>＋</i></div></div>
+        </div>
+        <div class="tiny ssx">1 轮 = A1 做一组 → A2 做一组 → 休息。3 轮 = 每个动作各 3 组。变体自己的组数和组间休息在超级组里不用。</div>
+        <div class="note nw"><span class="tag">4</span>已有 6 次记录：动作不能换（换动作请新建超级组），名字、轮数、休息随时能改。</div>
+        <span class="btn danger" style="text-align:center">删除超级组</span>
+      </div></div>
+    </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">1</b> 筛选多一个「超级组」，只看超级组。</li>
+      <li><b class="num">2</b> 选「全部」时，所有动作列完以后，页面最下面有一条分隔线和「超级组 · 4」一栏：名字、几个动作、轮数、休息、用过几次。也可以点「超级组」筛选只看它们。</li>
+      <li><b class="num">3</b> 点开是从下面弹出的整页：名字大字（点了改）；动作按做的顺序一张张卡（A1、A2… 带颜色标签、变体和重量），每个动作写「每轮几次 · 重量」；轮数和每轮休息用 − ＋ 调，下面一句说明怎么算组。没被用过时可以加 / 删 / 拖顺序。</li>
+      <li><b class="num">4</b> 被训练用过（计划或记录）：删除提示「有 N 次训练用了它，先从训练里移除」；有记录的不能换动作，名字、轮数、休息照常能改。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 2 KEYBOARD -->
+<section id="kb">
+  <h2>2 · 训练中填数：点空白处收起键盘</h2>
+  <div class="boards"><div class="notes" style="max-width:900px"><ol>
+    <li>训练页（力量组、计时组、跑步记录、Finish 弹窗）填数字时，点输入框以外的任何地方，键盘收起；往下拖也收起。不用再点「完成」（「完成」按钮还在）。</li>
+    <li>点另一个输入框时直接跳过去，不会先收起再弹出。</li>
+    <li>同样改到：一念、记录编辑、饮食编辑这几个有输入框的弹窗。</li>
+  </ol><div class="q">纯交互修正，不改数据。</div></div></div>
+</section>
+
+<!-- 3 HISTORY -->
+<section id="hist">
+  <h2>3 · 训练中每个动作页的最下面：历史记录</h2>
+  <p class="lead">默认收起。点开后先按时间取最近 4 次（这个变体和同动作的其他变体一起），三个标签「全部 / 这个变体 / 其他变体」只是在这 4 次里分类；「更多」再取 4 次（共 8 次）。每次一张小卡片。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">收起</div>
+    <div class="phone" style="height:440px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="kind">#1 · BARBELL BENCH PRESS</div>
+        <div class="card"><b>70% PR 5×5</b><div class="sub">5 × 5 · 42.5 kg · RIR 2 · 休息 2:00</div><div class="tiny" style="margin-top:8px">…（组数和输入，和现在一样）…</div></div>
+        <div class="hfold nw"><span class="tag">5</span><div class="hico">↺</div><div style="flex:1"><b>历史记录</b><span class="tiny">上次 12/01 · 最好 45 kg × 5</span></div><span class="hcount">15 次 ›</span></div>
+      </div></div></div>
+    <div class="col"><div class="cap">点开 · 全部</div>
+    <div class="phone" style="height:860px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="row"><b>历史记录</b><span class="link">收起 ▴</span></div>
+        <div class="seg nw"><span class="tag">6</span><div class="on">全部 · 4</div><div>这个变体 · 3</div><div>其他变体 · 1</div></div>
+        <div class="hcard nw"><span class="tag">7</span>
+          <div class="hdate"><b>1</b><span>12月<br>周一</span></div>
+          <div class="hbody">
+            <div class="row"><span class="hvar this">70% PR 5×5</span><span class="feel hard">吃力</span></div>
+            <div class="sets"><span>42.5×5</span><span>42.5×5</span><span class="best">45×4</span><span>45×4</span><span>45×3</span></div>
+            <div class="tiny">最好 45×4 · 总量 1,000 kg</div>
+          </div></div>
+        <div class="hcard">
+          <div class="hdate"><b>27</b><span>11月<br>周四</span></div>
+          <div class="hbody">
+            <div class="row"><span class="hvar">3×8–12</span><span class="feel mid">适中</span></div>
+            <div class="sets"><span>30×12</span><span class="best">32.5×10</span><span>32.5×8</span></div>
+            <div class="tiny">最好 32.5×10 · 总量 945 kg</div>
+          </div></div>
+        <div class="hcard">
+          <div class="hdate"><b>24</b><span>11月<br>周一</span></div>
+          <div class="hbody">
+            <div class="row"><span class="hvar this">70% PR 5×5</span><span class="feel easy">轻松</span></div>
+            <div class="sets"><span>40×5</span><span>40×5</span><span>40×5</span><span>40×5</span><span class="best">42.5×5</span></div>
+            <div class="tiny">最好 42.5×5 · 总量 1,013 kg</div>
+          </div></div>
+        <div class="hcard skip">
+          <div class="hdate"><b>20</b><span>11月<br>周四</span></div>
+          <div class="hbody"><div class="row"><span class="hvar this">70% PR 5×5</span><span class="feel">跳过</span></div><div class="tiny">Knee felt off</div></div></div>
+        <span class="btn ghost block nw"><span class="tag">8</span>更多 · 再 4 次</span>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">5</b> 收起时一行：上次是哪天、这个动作最好的一组、一共几次。点开 / 收起。</li>
+      <li><b class="num">6</b> 先按时间取最近 4 次（这个变体和同动作其他变体一起）；三个标签只是在这些里面分类：「全部」看 4 次，「这个变体」「其他变体」看其中的那几次。</li>
+      <li><b class="num">7</b> 每次一张卡：左边日期，右边变体名（这个变体是深色标签，其他变体浅色）、感受、每组一个小块（重量 × 次数；最好那组高亮），下面最好一组和总量。计时组写秒数；跑步写「30:12 · 5.2 km · ♥142」。跳过的变灰、写原因。超级组每个动作分开看。</li>
+      <li><b class="num">8</b> 「更多」再取 4 次：全部变成 8 次，两个分类也跟着多。没有更多就不显示。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 4 COUNTDOWN -->
+<section id="cd">
+  <h2>4 · 跑步页：倒计时、上一次的记录、结束时填时间段</h2>
+  <p class="lead">倒计时一行，占的地方小，数字和以前一样大；只有自定义：停着时点数字直接输入时间。正计时放大。两个互不影响。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">跑步页 · 倒计时在走</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="card soft stack" style="gap:4px"><span class="kind">计划 · 30 min</span><div class="seglist"><div class="past"><span>Warm-up 5′</span><span>6.0 km/h · 1%</span></div><div class="on"><span>Z2 20′</span><span>11.5 km/h · 2%</span></div><div><span>Cooldown 5′</span><span>6.0 km/h</span></div></div></div>
+        <div class="cdrow nw"><span class="tag">8</span><span class="cdlbl">倒计时</span><span class="cdnum">2:45</span><span class="cdbar"><i style="width:69%"></i></span><span class="ib">⏸</span><span class="ib">↺</span></div>
+        <div style="text-align:center;padding:6px 0"><div class="timer" style="font-size:72px;letter-spacing:-2px">14:12</div><span class="tiny">正计时</span></div>
+        <div class="grid2"><span class="btn ghost">⏸ Pause</span><span class="btn ghost">End</span></div>
+        <div class="grid2"><span class="btn light">＋ 速度 / 坡度</span><span class="btn light">♥ 心率</span></div>
+      </div></div></div>
+    <div class="col"><div class="cap">清零后 · 点数字输入</div>
+    <div class="phone" style="height:520px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="cdrow nw"><span class="tag">9</span><span class="cdlbl">倒计时</span><span class="cdnum edit">04:00<i>|</i></span><span style="flex:1"></span><span class="ib on">▶</span><span class="ib">↺</span></div>
+        <div style="text-align:center;padding:6px 0"><div class="timer" style="font-size:72px;letter-spacing:-2px">14:12</div><span class="tiny">正计时</span></div>
+        <div class="card soft" style="text-align:center"><span class="tiny">数字键盘 · 输入 mm:ss（例如 400 = 4:00）</span></div>
+      </div></div></div>
+    <div class="col"><div class="cap">跑步页往下 · 上一次的记录</div>
+    <div class="phone" style="height:700px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="tiny" style="text-align:center">…（倒计时、正计时、按钮、这次的速度 / 心率记录）…</div>
+        <div class="lr2 nw"><span class="tag">R1</span>
+          <div class="row"><div><span class="kind">上一次</span><div class="lrt">Z2 30 · 12/01 周一</div></div><span class="lrfeel">适中</span></div>
+          <div class="lrbig"><div><b>30:12</b><span>时长</span></div><div><b>5.2<small> km</small></b><span>距离</span></div><div><b>10.4<small> km/h</small></b><span>平均速度</span></div><div><b class="hrc">142</b><span>平均心率</span></div></div>
+          <div class="nowhint nw"><span class="tag">R1b</span><i>⏱ 19′</i><span>上次这个时候</span><b>11.5 km/h · 2%</b><b class="hrc">♥ 142</b></div>
+          <div class="lanes">
+            <div class="lane"><span class="ln">速度</span><div class="lbar">
+              <i class="s1" style="flex:5"><b>6.0</b><em>1%</em></i><i class="s3" style="flex:20"><b>11.5</b><em>2%</em></i><i class="s1" style="flex:5"><b>6.0</b><em>0%</em></i></div></div>
+            <div class="lane"><span class="ln hrc">心率</span><div class="lbar">
+              <i class="h0" style="flex:5"><b>—</b></i><i class="h3" style="flex:20"><b>142</b></i><i class="h1" style="flex:5"><b>118</b></i></div></div>
+            <div class="now" style="left:calc(44px + (100% - 44px) * 19 / 30)"></div>
+            <div class="ticks"><span>0′</span><span>5′</span><span>10′</span><span>15′</span><span>20′</span><span>25′</span><span>30′</span></div>
+          </div>
+          <div class="lrfoot"><span>3 段速度 · 2 段心率</span><span class="link">看每段 ▾</span></div>
+        </div>
+      </div></div></div>
+    <div class="col"><div class="cap">结束时 · 填时间段</div>
+    <div class="phone" style="height:860px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">‹ 上一步</span><b>每条记录管多久</b><span class="link">跳过</span></div>
+        <div class="tiny">按记录的时间先填好了：到下一条为止。拖或改数字，单位是分钟。总时长 31:00。</div>
+        <div class="tl nw" style="height:22px"><span class="tag">R2</span><i style="flex:5;background:#c9d6bd">6.0</i><i style="flex:8;background:#7d9a6c">11.5</i><i style="flex:18;background:#5c7b4c">12.0</i></div>
+        <div class="tlx"><span>0′</span><span>5′</span><span>13′</span><span>31′</span></div>
+        <b style="font-size:13px">速度 / 坡度</b>
+        <div class="rng"><span class="sp">6.0 km/h · 1%</span><span class="mm">0</span><span class="to">–</span><span class="mm">5</span><span class="dur">5 min</span></div>
+        <div class="rng"><span class="sp">11.5 km/h · 2%</span><span class="mm">5</span><span class="to">–</span><span class="mm on">13</span><span class="dur">8 min</span></div>
+        <div class="rng"><span class="sp">12.0 km/h · 2%</span><span class="mm">13</span><span class="to">–</span><span class="mm">31</span><span class="dur">18 min</span></div>
+        <b style="font-size:13px">心率</b>
+        <div class="rng"><span class="sp hr">♥ 138</span><span class="mm">6</span><span class="to">–</span><span class="mm">13</span><span class="dur">7 min</span></div>
+        <div class="rng"><span class="sp hr">♥ 151</span><span class="mm">13</span><span class="to">–</span><span class="mm">31</span><span class="dur">18 min</span></div>
+        <div class="row"><span></span><span class="btn">保存</span></div>
+      </div></div>
+    </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">8</b> 一行：「倒计时」、剩余时间（字号和以前一样）、进度条、⏸ 暂停 / ▶ 继续、↺ 清零。正计时字放大到 72。</li>
+      <li><b class="num">9</b> 没在走（第一次、清零后、时间到）时点数字就能输入，数字键盘，最多 99:59；▶ 开始。清零 = 回到上次输入的时间。</li>
+      <li>到 0：响铃 + 震动，后台时发通知；显示「时间到」，▶ 重新开始。Exit / App 被关掉回来时暂停在当时的剩余时间。不存进训练记录。</li>
+      <li><b class="num">R1</b> 跑步页最下面一块：<b>同一个跑步计划</b>（同一个变体）上一次完成的记录，只显示最近一次。上面是名字、日期、感受和四个大数字（时长、距离、平均速度、平均心率）；下面两条横道，和时间对齐：「速度」一段一块（颜色越深越快，块里写速度和坡度），「心率」一段一块（颜色越深心率越高，写 bpm）。「看每段 ▾」展开每段的文字列表。以前没填时间段的，按记录的时间点切段。</li>
+      <li><b class="num">R1b</b> 跑的时候有一条竖线跟着正计时走，上面一行写「上次这个时候」的速度、坡度和心率，方便对比。</li>
+      <li><b class="num">R2</b> 跑步 Finish（时长、距离、感受）之后多一页「每条记录管多久」：每条速度 / 心率记录一个时间段（从第几分钟到第几分钟），按记录时间预填到下一条为止，可以改；同一种记录的时间段不能重叠，不能超过总时长；可以留空档。点「跳过」就用预填的。</li>
+
+    </ol></div>
+  </div>
+</section>
+
+<!-- 5 FINISH -->
+<section id="fin">
+  <h2>5 · 训练结束：保存变体、保存这次训练</h2>
+  <p class="lead">Finish 保存记录以后，弹出一个分几页的框。这次训练的记录不会被改；这里存的是以后用的变体和训练计划，细节都可以改。每页都能「跳过」，随时「关闭」。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">第 1 页 · 选要保存的变体</div>
+    <div class="phone" style="height:820px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="tiny">训练已保存 ✓</span><span class="link">关闭</span></div>
+        <div class="stepl"><span class="on">1 选变体</span><span>2 改细节</span><span>3 存训练</span></div>
+        <b style="font-size:18px">这次有 3 个动作和计划不一样</b>
+        <span class="sub">打开的会存成以后用的变体（下一页可以改）。这次的记录不变。</span>
+        <div class="dcmp nw on"><span class="tag">9</span>
+          <div class="row"><b>Bench Press</b><div class="toggle"></div></div>
+          <span class="tiny">70% PR 5×5</span>
+          <div class="cmpg"><span></span><span class="h">计划</span><span class="h">实际</span>
+            <span class="k">重量</span><span>42.5 kg</span><span class="d">45 kg</span>
+            <span class="k">次数</span><span>5×5</span><span class="d">5·5·5·4·4</span></div></div>
+        <div class="dcmp on">
+          <div class="row"><b>Incline DB Press</b><div class="toggle"></div></div>
+          <span class="tiny">3×8–12</span>
+          <div class="cmpg"><span></span><span class="h">计划</span><span class="h">实际</span>
+            <span class="k">组数</span><span>3</span><span class="d">4</span>
+            <span class="k">重量</span><span>20 kg</span><span>20 kg</span></div></div>
+        <div class="dcmp">
+          <div class="row"><b>Cable Fly <span class="tiny">超级组 A1</span></b><div class="toggle off"></div></div>
+          <div class="cmpg"><span></span><span class="h">计划</span><span class="h">实际</span>
+            <span class="k">次数</span><span>12–15</span><span class="d">15·15·14</span></div></div>
+        <div class="row"><span class="btn ghost">都不存</span><span class="btn">下一步 · 2 个 ›</span></div>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">第 2 页 · 每个变体改细节</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">‹ 上一步</span><b>Bench Press · 1 / 2</b><span class="link">跳过这个</span></div>
+        <div class="stepl"><span class="done">1 选变体</span><span class="on">2 改细节</span><span>3 存训练</span></div>
+        <div class="seg nw"><span class="tag">10</span><div class="on">存为新变体</div><div>更新「70% PR 5×5」</div></div>
+        <div class="field"><label>变体名字</label><div class="input">75% PR 5×5</div></div>
+        <div class="tiny">下面按这次实际预填，改的是「以后用的计划」，这次的记录不变。</div>
+        <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+          <div class="field"><label>组数</label><div class="input">5</div></div>
+          <div class="field"><label>次数</label><div class="input">5</div></div>
+          <div class="field"><label>重量 kg</label><div class="input">45</div></div>
+          <div class="field"><label>RIR</label><div class="input">2</div></div>
+          <div class="field"><label>休息 s</label><div class="input">120</div></div>
+          <div class="field"><label>PR 测试</label><div class="toggle off"></div></div>
+        </div>
+        <div class="row"><span></span><span class="btn">下一个 ›</span></div>
+      </div></div>
+    </div></div>
+
+    <div class="col"><div class="cap">第 3 页 · 存这次训练</div>
+    <div class="phone" style="height:820px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">‹ 上一步</span><span class="link">关闭</span></div>
+        <div class="stepl"><span class="done">1 选变体</span><span class="done">2 改细节</span><span class="on">3 存训练</span></div>
+        <b style="font-size:18px">把这次训练存起来？</b>
+        <span class="sub">以后新建训练时，在最上面一点就能加进来。</span>
+        <div class="tpreview nw"><span class="tag">11</span>
+          <div class="row"><span class="tpill">力量</span><div class="row" style="gap:6px"><span class="tchip">⏱ 60 min</span><span class="tchip">16:30</span></div></div>
+          <div class="tname">Chest A<span>✎</span></div>
+          <div class="titem"><span class="handle">≡</span><span class="n">1</span><div style="flex:1"><b>Bench Press</b><span class="tiny">75% PR 5×5 · 45 kg</span></div><span class="newb">新</span><span class="x">×</span></div>
+          <div class="titem"><span class="handle">≡</span><span class="n">2</span><div style="flex:1"><b>Incline DB Press</b><span class="tiny">4×8–12 · 20 kg</span></div><span class="newb">新</span><span class="x">×</span></div>
+          <div class="titem"><span class="handle">≡</span><span class="n">3</span><div style="flex:1"><b>超级组</b><span class="tiny">Cable Fly + Scapular Push-Up · 3 轮</span></div><span class="x">×</span></div>
+          <div class="ssadd">＋ 加动作</div>
+        </div>
+        <div class="row"><span class="btn ghost">不存</span><span class="btn">存为训练模板</span></div>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">以后 · 新建训练时快捷添加</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>Train</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">取消</span><b>新建训练 · 12/08 周一</b><span></span></div>
+        <div class="row nw"><span class="tag">12</span><b style="font-size:13px">用保存的训练</b><span class="link">全部 4 ›</span></div>
+        <div class="tscroll">
+          <div class="tcard w"><div class="row"><span class="tpill">力量</span><span class="tiny">60 min</span></div><b>Chest A</b>
+            <ul><li>Bench Press · 75% PR 5×5</li><li>Incline DB · 4×8–12</li><li>超级组 · Fly + Push-Up</li></ul>
+            <div class="row"><span class="tiny">12/05 存 · 用过 2 次</span><span class="tplus">＋</span></div></div>
+          <div class="tcard w"><div class="row"><span class="tpill">力量</span><span class="tiny">70 min</span></div><b>Back B</b>
+            <ul><li>Lat Pulldown · 4×10</li><li>Row · 3×8–12</li><li>+2 项</li></ul>
+            <div class="row"><span class="tiny">11/30 存</span><span class="tplus">＋</span></div></div>
+          <div class="tcard r"><div class="row"><span class="tpill">跑步</span><span class="tiny">30 min</span></div><b>Z2 30</b>
+            <ul><li>Warm-up 5′ · Z2 20′ · Cooldown 5′</li></ul>
+            <div class="row"><span class="tiny">11/28 存</span><span class="tplus">＋</span></div></div>
+        </div>
+        <div class="orline"><span>或者从空的开始</span></div>
+        <div class="seg"><div class="on">力量</div><div>瑜伽</div><div>跑步</div></div>
+        <div class="field"><label>标题</label><div class="input ph">例如 Arms</div></div>
+        <span class="btn block">创建并添加动作 →</span>
+      </div></div>
+    </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">9</b> 只列出「实际和计划不一样」的动作（组数、次数、重量、时长、跑步分段）。默认都不勾，你勾要存的。跳过的、没做完的动作不列。一个都不一样时直接到第 3 页。</li>
+      <li><b class="num">10</b> 每个勾上的一页：选「存为新变体」（名字默认「原名 · 12/05」）或「更新原变体」（原变体被别的计划用着时会提示「会影响 N 次以后的计划」）。所有字段按实际预填，可以改。跑步变体是分段（名字 分钟 速度 坡度）。</li>
+      <li><b class="num">11</b> 存这次训练：预览长得和以后「新建训练」里的卡片一样。名字点 ✎ 改（默认是这次的标题），时长和开始时间是小标签，点了改；动作默认用上一页新存的变体（标「新」），可以删、加、拖顺序。瑜伽存视频；跑步存跑步计划。</li>
+      <li><b class="num">12</b> 新建训练最上面是保存过的训练：每个一张卡，颜色分力量 / 跑步 / 瑜伽，写时长、前几个动作、哪天存的、用过几次；横着滑，最近存或最近用的在前。点卡片或「＋」就在那天加一个新的训练（不替换那天已有的训练），再打开编辑页可以改。</li>
+    </ol>
+    <div class="q">也可以在 Mine → 训练历史的详情里「存为训练模板」（以前做过的训练）。</div></div>
+  </div>
+</section>
+
+<!-- 6 MEALS -->
+<section id="meal">
+  <h2>6 · 饮食：保存一餐 / 一天 / 一周，以后快捷添加</h2>
+  <p class="lead">今天和以前的日子，Diet 页多一个「保存…」。一周结束后（周日起），周标题旁多一个「保存这一周」。存的时候选内容、改细节；以后安排饮食时用方块快捷添加。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Diet · 一天</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="title"><h1>Diet</h1><span class="link nw"><span class="tag">13</span>本周 · 保存这一周</span></div>
+        <div class="days"><div>一<b>1</b></div><div>二<b>2</b></div><div>三<b>3</b></div><div>四<b>4</b></div><div>五<b>5</b></div><div class="on">六<b>6</b></div><div>日<b>7</b></div></div>
+        <div class="row"><b>12/06 周六</b><div class="row" style="gap:6px"><span class="btn light small">编辑整天 ↗</span><span class="btn small nw"><span class="tag">14</span>保存…</span></div></div>
+        <div class="card"><div class="row"><b>早餐</b><span class="pill done">✓ Logged</span></div><div class="meal-row"><span>燕麦</span><span>60 g</span></div><div class="meal-row"><span>鸡蛋</span><span>2 个</span></div></div>
+        <div class="card"><div class="row"><b>午餐</b><span class="pill done">✓ Logged</span></div><div class="meal-row"><span>鸡胸肉</span><span>180 g</span></div><div class="meal-row"><span>米饭</span><span>200 g</span></div></div>
+        <div class="card"><div class="row"><b>晚餐</b><span class="pill">不吃</span></div></div>
+      </div></div></div>
+
+    <div class="col"><div class="cap">保存… · 第 1 步 选什么</div>
+    <div class="phone" style="height:820px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="tiny">12/06 周六</span><span class="link">关闭</span></div>
+        <div class="stepl"><span class="on">1 选内容</span><span>2 改细节</span></div>
+        <b style="font-size:18px">保存这一天的饮食</b>
+        <div class="kindc nw"><span class="tag">15</span>
+          <div class="kc1"><i>🍽</i><b>单餐</b><span>存一餐，以后放进某一餐</span></div>
+          <div class="kc1 on"><i>☀︎</i><b>整天</b><span>存几餐，以后放进某一天</span></div>
+        </div>
+        <div class="row"><b style="font-size:13px">包括哪些餐</b><div class="row" style="gap:10px"><span class="link">只选已 Log 的</span><span class="link">全选</span></div></div>
+        <div class="mpick on nw"><span class="tag">16</span><span class="ck on">✓</span><div style="flex:1"><div class="row"><b>早餐</b><span class="pill done" style="padding:1px 7px">✓ Logged</span></div><span class="tiny">燕麦 60 g · 鸡蛋 2 个</span></div><span class="kcal">420</span></div>
+        <div class="mpick on"><span class="ck on">✓</span><div style="flex:1"><div class="row"><b>午餐</b><span class="pill done" style="padding:1px 7px">✓ Logged</span></div><span class="tiny">鸡胸肉 180 g · 米饭 200 g</span></div><span class="kcal">820</span></div>
+        <div class="mpick"><span class="ck">　</span><div style="flex:1"><div class="row"><b>晚餐</b><span class="pill" style="padding:1px 7px">不吃</span></div><span class="tiny">计划：三文鱼 150 g · 西兰花</span></div><span class="kcal">460</span></div>
+        <div class="sumbar"><span>已选 2 餐</span><b>1,240 kcal</b><span class="btn small">下一步 ›</span></div>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">保存… · 第 2 步 改细节</div>
+    <div class="phone" style="height:820px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="card" style="height:600px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="row"><span class="link">‹ 上一步</span><span class="link">关闭</span></div>
+        <div class="stepl"><span class="done">1 选内容</span><span class="on">2 改细节</span></div>
+        <div class="tname" style="font-size:20px">训练日 · 高蛋白<span>✎</span></div>
+        <div class="macro">
+          <div><b>1,320</b><span>kcal</span></div>
+          <div class="mbars"><div><span>P</span><i><em style="width:72%;background:#7d9a6c"></em></i><b>108</b></div><div><span>C</span><i><em style="width:60%;background:#d6ad55"></em></i><b>132</b></div><div><span>F</span><i><em style="width:40%;background:#c98a6b"></em></i><b>32</b></div></div>
+        </div>
+        <div class="mealed"><div class="row"><b>早餐</b><span class="tiny">420 kcal</span></div>
+          <div class="ing"><span>燕麦</span><div class="stepper sm"><i>−</i><b>60 g</b><i>＋</i></div></div>
+          <div class="ing"><span>鸡蛋</span><div class="stepper sm"><i>−</i><b>2 个</b><i>＋</i></div></div>
+          <span class="link">＋ 食材</span></div>
+        <div class="mealed"><div class="row"><b>午餐</b><span class="tiny">900 kcal</span></div>
+          <div class="ing"><span>鸡胸肉</span><div class="stepper sm"><i>−</i><b class="chg">200 g</b><i>＋</i></div></div>
+          <div class="ing"><span>米饭</span><div class="stepper sm"><i>−</i><b>200 g</b><i>＋</i></div></div>
+          <span class="link">＋ 食材</span></div>
+        <div class="tiny">改的只是存下来的计划；12/06 的记录不变。</div>
+        <span class="btn block">保存</span>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">以后 · 编辑整天（Diet 一天上的「编辑整天 ↗」）</div>
+    <div class="phone" style="height:860px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page">
+        <div class="row"><span class="link">取消</span><b>编辑整天 · 12/08 周一</b><span class="btn small">保存</span></div>
+        <div class="row nw"><span class="tag">17</span><b style="font-size:13px">用保存的一天</b><span class="link">全部 3 ›</span></div>
+        <div class="tscroll">
+          <div class="dcardt"><div class="row"><b>训练日 · 高蛋白</b><span class="tplus">＋</span></div>
+            <div class="kc"><b>1,240</b> kcal</div>
+            <div class="mb"><i style="flex:98;background:#7d9a6c"></i><i style="flex:132;background:#d6ad55"></i><i style="flex:31;background:#c98a6b"></i></div>
+            <span class="tiny">早餐 · 午餐 · 12/06 存</span></div>
+          <div class="dcardt"><div class="row"><b>休息日</b><span class="tplus">＋</span></div>
+            <div class="kc"><b>1,650</b> kcal</div>
+            <div class="mb"><i style="flex:110;background:#7d9a6c"></i><i style="flex:170;background:#d6ad55"></i><i style="flex:52;background:#c98a6b"></i></div>
+            <span class="tiny">3 餐 · 11/30 存</span></div>
+        </div>
+        <div class="tgt"><span>目标 2,200 kcal</span><span>已排 1,860</span><span class="bar"><i style="width:84%"></i></span></div>
+        <div class="mealbox"><div class="row"><b>早餐</b><span class="tiny">420 kcal</span></div><div class="meal-row"><span>燕麦</span><span>60 g</span></div><div class="meal-row"><span>鸡蛋</span><span>2 个</span></div><span class="link">＋ 食材</span></div>
+        <div class="mealbox"><div class="row"><b>午餐</b><span class="tiny">820 kcal</span></div><div class="meal-row"><span>鸡胸肉</span><span>200 g</span></div><div class="meal-row"><span>米饭</span><span>200 g</span></div><span class="link">＋ 食材</span></div>
+        <div class="mealbox empty"><div class="row"><b>晚餐</b><span class="link">＋ 安排 · 用保存的单餐 ›</span></div></div>
+        <div class="confirm nw"><span class="tag">18</span><b>用「训练日 · 高蛋白」替换 12/08？</b><span class="sub">已有 3 餐（1 餐已 Log），会全部替换，已 Log 的也取消 Log。</span>
+          <div class="row"><span></span><div class="row" style="gap:6px"><span class="btn ghost small">取消</span><span class="btn small" style="background:var(--warn)">全部替换</span></div></div></div>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">13</b> 一周结束后（到了周日），周标题旁出现「保存这一周」：同样两步，存周一到周日每天的餐。</li>
+      <li><b class="num">14</b> 今天和以前的日子有「保存…」；以后的日子没有。</li>
+      <li><b class="num">15</b> 两张大卡选存成「单餐」（选一餐，名字默认「午餐 · 鸡胸肉 米饭」）或「整天」（选要包括的餐）。</li>
+      <li><b class="num">16</b> 每餐一张卡：状态（Logged / 不吃 / 计划）、食材、热量，点卡片勾选；默认勾已 Log 的，不吃的、没 Log 的也能勾（存计划里的食材）。底部一直显示已选几餐、多少热量。第 2 步：名字点 ✎ 改，上面是热量和 P / C / F 条（随改随算），每个食材用 − ＋ 改份量（改过的高亮），也能加食材。</li>
+      <li><b class="num">17</b> 「编辑整天」是 Diet 每天那一行的「编辑整天 ↗」打开的整页（现在就有）。改成：最上面是保存的一天（卡片：名字、热量、P/C/F 比例条），下面是今天的目标和已排热量，再下面每餐一块。空的餐可以「＋ 安排」或「用保存的单餐」。本周的「用保存的一周 ›」在 Diet 周标题旁。</li>
+      <li><b class="num">18</b> 那天 / 那餐已有安排时先确认，然后<b>全部替换</b>：已 Log 的取消 Log 再替换。只换餐，不动每日热量目标（第 7 点单独存）。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 6b FROM HISTORY -->
+<section id="fromhist">
+  <h2>6b · 从历史记录里保存（训练和饮食）</h2>
+  <p class="lead">Mine → 训练历史、饮食历史里，以前的训练和饮食也能存成模板。入口在详情的底部，和「编辑记录」放在一起；饮食历史每周的标题旁有「保存这一周」。点开后和训练结束 / Diet「保存…」是同一个流程。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">训练历史 · 点开一次训练</div>
+    <div class="phone" style="height:880px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>Mine</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet hsheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="hhead nw"><span class="tag">H1</span>
+          <div class="hd2"><b>1</b><span>12月</span><span>周一</span></div>
+          <div style="flex:1"><div class="row" style="justify-content:flex-start;gap:6px"><span class="tpill">力量</span><span class="feel hard">吃力</span></div><div class="htitle">S2 · Chest</div><span class="tiny">16:30 – 17:32</span></div>
+          <span class="x">✕</span>
+        </div>
+        <div class="hstats"><div><b>58:10</b><span>训练时长</span></div><div><b>3 / 3</b><span>完成项</span></div><div><b>4,820</b><span>总量 kg</span></div><div><b class="pr">PR</b><span>Bench 45 kg</span></div></div>
+        <div class="hex nw"><span class="tag">H2</span>
+          <div class="row"><div><b>Barbell Bench Press</b><span class="vchip">70% PR 5×5</span></div><span class="tiny">1,000 kg</span></div>
+          <div class="setg"><div><i>1</i>42.5×5</div><div><i>2</i>42.5×5</div><div class="best"><i>3</i>45×4</div><div><i>4</i>45×4</div><div><i>5</i>45×3</div></div>
+        </div>
+        <div class="hex">
+          <div class="row"><div><b>Incline DB Press</b><span class="vchip">3×8–12</span></div><span class="tiny">780 kg</span></div>
+          <div class="setg"><div class="best"><i>1</i>20×12</div><div><i>2</i>20×10</div><div><i>3</i>20×9</div><div><i>4</i>20×8</div></div>
+        </div>
+        <div class="hex">
+          <div class="row"><div><b>超级组</b><span class="vchip">Cable Fly + Scapular Push-Up · 3 轮</span></div><span class="tiny"></span></div>
+          <div class="sstab"><span></span><span>1</span><span>2</span><span>3</span><span class="k">A1</span><span>12.5×15</span><span>12.5×15</span><span>12.5×14</span><span class="k">A2</span><span>×10</span><span>×10</span><span>×9</span></div>
+        </div>
+        <div class="hbar nw"><span class="tag">H3</span>
+          <div class="hb"><i>✎</i>编辑</div><div class="hb on"><i>⧉</i>存为训练</div><div class="hb"><i>⇄</i>存变体</div><div class="hb more"><i>⋯</i>更多</div>
+        </div>
+      </div></div>
+    </div></div>
+    <div class="col"><div class="cap">饮食历史</div>
+    <div class="phone" style="height:760px"><div class="status"><span>18:30</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div><span class="chip">动作库</span><span class="chip">训练</span><span class="chip on">饮食</span><span class="chip">食物</span><span class="chip">目标</span><span class="chip">模板</span></div>
+        <div class="row nw"><span class="tag">H2b</span><b>11/24–11/30 · 平均 1,980 kcal</b><span class="btn ghost small">保存这一周</span></div>
+        <div class="card list" style="padding:2px 14px">
+          <div class="li"><b style="width:52px">11/30 日</b><span style="flex:1">3 餐 · 2,050 kcal<br><span class="tiny">P 152 · C 210 · F 66</span></span><span class="sub">›</span></div>
+          <div class="li"><b style="width:52px">11/29 六</b><span style="flex:1">2 餐 · 1,640 kcal<br><span class="tiny">晚餐不吃</span></span><span class="sub">›</span></div>
+        </div>
+        <div class="row"><b>11/17–11/23 · 平均 2,110 kcal</b><span class="btn ghost small">保存这一周</span></div>
+        <div class="card list" style="padding:2px 14px"><div class="li"><b style="width:52px">11/23 日</b><span style="flex:1">3 餐 · 2,200 kcal</span><span class="sub">›</span></div></div>
+      </div></div></div>
+
+    <div class="col"><div class="cap">饮食历史 · 点开一天</div>
+    <div class="phone" style="height:880px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page under" style="padding-top:6px"><div class="title"><h1>Mine</h1></div><div class="card" style="height:520px"></div></div>
+      <div class="dimmed" style="align-items:flex-end;padding:0"><div class="sheet hsheet" style="position:relative">
+        <div class="grab"></div>
+        <div class="hhead nw"><span class="tag">H4</span>
+          <div class="hd2"><b>30</b><span>11月</span><span>周日</span></div>
+          <div style="flex:1"><div class="htitle">2,050 <small>/ 2,200 kcal</small></div>
+            <div class="kbar"><i style="width:93%"></i></div><span class="tiny">3 餐 · 全部 Logged · 差 150 kcal</span></div>
+          <span class="x">✕</span>
+        </div>
+        <div class="mac3"><div><span>蛋白质</span><b>152<small> / 160 g</small></b><i><em style="width:95%;background:#7d9a6c"></em></i></div><div><span>碳水</span><b>210<small> / 240 g</small></b><i><em style="width:87%;background:#d6ad55"></em></i></div><div><span>脂肪</span><b>66<small> / 65 g</small></b><i><em style="width:100%;background:#c98a6b"></em></i></div></div>
+        <div class="mtl nw"><span class="tag">H5</span>
+          <div class="mt"><div class="mdot"></div><div class="mbox"><div class="row"><b>早餐 <span class="tiny">08:10</span></b><div class="row" style="gap:8px"><span class="kcal">420</span><span class="bm">⧉</span></div></div>
+            <div class="ichips"><span>燕麦 60 g</span><span>鸡蛋 2 个</span><span>牛奶 200 ml</span></div></div></div>
+          <div class="mt"><div class="mdot"></div><div class="mbox"><div class="row"><b>午餐 <span class="tiny">12:40</span></b><div class="row" style="gap:8px"><span class="kcal">900</span><span class="bm">⧉</span></div></div>
+            <div class="ichips"><span>鸡胸肉 200 g</span><span>米饭 200 g</span><span>西兰花 150 g</span></div></div></div>
+          <div class="mt"><div class="mdot"></div><div class="mbox"><div class="row"><b>晚餐 <span class="tiny">19:05</span></b><div class="row" style="gap:8px"><span class="kcal">730</span><span class="bm">⧉</span></div></div>
+            <div class="ichips"><span>三文鱼 150 g</span><span>红薯 200 g</span></div></div></div>
+        </div>
+        <div class="row" style="gap:8px"><span class="btn ghost" style="flex:1">Done</span><span class="btn" style="flex:2">⧉ 保存这一天…</span></div>
+      </div></div>
+    </div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">H1</b> 训练详情改成从下面弹出的整页：左边大日期，右边类型、感受、标题、开始–结束；下面四个数：训练时长、完成几项、总量（kg）、这次破的 PR（没有就不显示）。</li>
+      <li><b class="num">H2</b> 每个动作一张卡：名字、变体、这个动作的总量；每组一个带编号的小块，最好那组高亮，跳过的组写原因。超级组用一张小表：行是 A1 / A2，列是第几轮。跑步用第 4 节「上一次」那张图。</li>
+      <li><b class="num">H3</b> 底部一排：编辑（编辑记录）、存为训练（训练模板）、存变体、更多（删除记录）。</li>
+      <li><b class="num">H2b</b> 饮食历史每周一个标题（日期范围 · 平均热量），旁边「保存这一周」：打开 Diet「保存…」的两步，存成一周。</li>
+      <li><b class="num">H4</b> 饮食详情：左边大日期，右边这天的热量 / 目标和进度条、几餐、差多少；下面蛋白质、碳水、脂肪三条（实际 / 目标）。</li>
+      <li><b class="num">H5</b> 每餐一张卡，按时间串成一条线：餐名、Log 的时间、热量、食材小标签；右上角 ⧉ = 存这一餐。不吃的餐变灰写「不吃」。底部「保存这一天…」。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 7 KCAL -->
+<section id="kcal">
+  <h2>7 · 一周热量：一页改完，按周保存和套用</h2>
+  <p class="lead">Mine → 目标的「每日设定」改成一周一页：7 天一张表，直接改每一格，最后一次保存。保存过的周用卡片显示，点一下套到这一周。</p>
+  <div class="boards">
+    <div class="col"><div class="cap">Mine · 目标 · 每日设定</div>
+    <div class="phone" style="height:880px"><div class="status"><span>18:30</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div class="row"><b>每日设定</b><span class="link">‹ 12/08–12/14 ›</span></div>
+        <div class="wk7 nw"><span class="tag">19</span>
+          <div class="wh"><span></span><span>kcal</span><span>P</span><span>C</span><span>F</span></div>
+          <div class="wr"><b>一 8</b><span class="in">2200</span><span class="in">160</span><span class="in">240</span><span class="in">65</span></div>
+          <div class="wr"><b>二 9</b><span class="in dim">2000</span><span class="in dim">150</span><span class="in dim">200</span><span class="in dim">67</span></div>
+          <div class="wr"><b>三 10</b><span class="in">2200</span><span class="in">160</span><span class="in">240</span><span class="in">65</span></div>
+          <div class="wr"><b>四 11</b><span class="in">1900</span><span class="in">150</span><span class="in">170</span><span class="in">65</span></div>
+          <div class="wr"><b>五 12</b><span class="in">2200</span><span class="in">160</span><span class="in">240</span><span class="in">65</span></div>
+          <div class="wr"><b>六 13</b><span class="in dim">2000</span><span class="in dim">150</span><span class="in dim">200</span><span class="in dim">67</span></div>
+          <div class="wr"><b>日 14</b><span class="in dim">2000</span><span class="in dim">150</span><span class="in dim">200</span><span class="in dim">67</span></div>
+          <div class="tiny">灰色 = 用总设定（2,000 · 150 · 200 · 67）。改一格就变成那天单独的设定。</div>
+        </div>
+        <div class="row nw" style="gap:6px"><span class="tag">20</span><span class="btn ghost small">全部用总设定</span><span class="btn ghost small">周一复制到其他天</span></div>
+        <div class="row"><span class="btn ghost">保存这一周为…</span><span class="btn">保存</span></div>
+        <div class="row nw"><span class="tag">21</span><b style="font-size:13px">保存过的周</b><span class="link">全部 2 ›</span></div>
+        <div class="tscroll">
+          <div class="wcard"><div class="row"><b>减脂周</b><span class="tplus">＋</span></div><span class="tiny">平均 1,950 kcal</span>
+            <div class="spark"><i style="height:80%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:55%"></i></div>
+            <div class="days7"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div></div>
+          <div class="wcard"><div class="row"><b>增肌周</b><span class="tplus">＋</span></div><span class="tiny">平均 2,400 kcal</span>
+            <div class="spark"><i style="height:90%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:75%"></i><i style="height:90%"></i><i style="height:82%"></i><i style="height:82%"></i></div>
+            <div class="days7"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div></div>
+        </div>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">19</b> 一周一张表：每天一行，kcal、P、C、F 四格直接点开改（数字键盘，填完跳下一格）。用总设定的那天显示灰色；改了那格就成为那天单独的设定。kcal 和 P×4 + C×4 + F×9 差太多时那行标红提示。左右箭头换周。</li>
+      <li><b class="num">20</b> 「全部用总设定」清掉这周所有单独设定；「周一复制到其他天」。改完点「保存」一次存这 7 天；「保存这一周为…」另外起名存成模板。</li>
+      <li><b class="num">21</b> 保存过的周：卡片里是名字、平均热量和 7 天的小柱状图。点「＋」套到正在看的这周：先确认，7 天全部替换（不改总设定）。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 8 PREP -->
+<section id="prep">
+  <h2>8 · 删除 Diet 的 Prep</h2>
+  <div class="boards">
+    <div class="col"><div class="cap">Diet 顶部</div>
+    <div class="phone" style="height:300px"><div class="status"><span>18:30</span><span>●●● ▮</span></div>
+      <div class="page"><div class="title"><h1>Diet</h1></div><div class="seg nw" style="opacity:.4;text-decoration:line-through"><span class="tag">21</span><div class="on">Meals</div><div>Prep</div></div><div class="sub">→ 不再有 Meals / Prep 切换，Diet 只有餐。</div></div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">21</b> 去掉 Prep 页（冷冻备餐卡片、批次、换算器、Log usage）。升级时一次性删除所有冷冻备餐批次和用量记录。</li>
+      <li>家当结算里「备餐」物品（鸡肉末、米饭、牛肉）的生熟比，以后用默认值（种子文件里的），因为不会再有批次。</li>
+      <li>Health 导出里不再有冷冻备餐。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 9 TEMPLATES -->
+<section id="tpl">
+  <h2>9 · 保存过的计划在哪里管理</h2>
+  <div class="boards">
+    <div class="col"><div class="cap">Mine · 模板</div>
+    <div class="phone"><div class="status"><span>18:30</span><span>●●● ▮</span></div><div class="nav"><div class="l"><a>‹ Home</a><b>HEALTH</b></div><div class="lock">◈</div></div>
+      <div class="page">
+        <div><span class="chip">动作库</span><span class="chip">训练</span><span class="chip">饮食</span><span class="chip">食物</span><span class="chip">目标</span><span class="chip on nw">模板<span class="tag">22</span></span></div>
+        <div class="seg"><div class="on">训练 · 4</div><div>饮食 · 5</div><div>热量 · 2</div></div>
+        <div class="card list" style="padding:2px 16px">
+          <div class="li"><span style="flex:1"><b>Chest A</b><br><span class="tiny">力量 · 3 项 · 60 min · 12/05 存</span></span><span class="link">改</span></div>
+          <div class="li"><span style="flex:1"><b>Back B</b><br><span class="tiny">力量 · 4 项 · 70 min · 11/30 存</span></span><span class="link">改</span></div>
+          <div class="li"><span style="flex:1"><b>Z2 30</b><br><span class="tiny">跑步 · 30 min</span></span><span class="link">改</span></div>
+        </div>
+        <div class="tiny">饮食里分「单餐 / 一天 / 一周」三组。</div>
+      </div></div></div>
+    <div class="notes"><h3>说明</h3><ol>
+      <li><b class="num">22</b> Mine 多一个「模板」：训练、饮食（单餐 / 一天 / 一周）、热量（一周）。点「改」：改名字、内容（和保存时第 2 步一样的编辑），或删除（点两次）。</li>
+      <li>模板里的动作 / 食材被删掉时，模板里那一项显示「已删除」，添加时跳过。</li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 10 DATA -->
+<section id="data">
+  <h2>10 · 数据要改的地方（Health）</h2>
+  <div class="datagrid">
+    <div class="dcard"><h3>新表：templates（一个表放所有模板）</h3><pre class="code new"><ins>templates(id TEXT PRIMARY KEY, kind TEXT, payload TEXT)    -- Health DB migration 4
+kind = session | meal | day | week | macroWeek
+
+SessionTemplate  { id, name, type, title?, plannedStart?, plannedMin?,
+                   video?,                                   // 瑜伽
+                   items: [{ exerciseId? | supersetId? }], createdAt }
+MealTemplate     { id, name, items: [{ ingredientId, qty? }], createdAt }
+DayTemplate      { id, name, meals: [{ mealSession, items, note? }], createdAt }
+WeekTemplate     { id, name, days: [DayMeals × 7  // 周一 … 周日 ], createdAt }
+MacroWeekTemplate{ id, name, days: [Macro? × 7    // nil = 用总设定 ], createdAt }</ins></pre></div>
+    <div class="dcard"><h3>不用改表的</h3><ol class="rules">
+      <li>超级组：已有 supersets 表；加查看 / 编辑 / 删除的规则（被用过不能删、有记录不能换动作）。</li>
+      <li>动作页历史：从已有的 workouts.actual 读，按日期倒序分页（每页 4）。</li>
+      <li>保存变体：新变体 = exercises 表新加一行；更新原变体 = 改那一行的 setting。<b>这次训练的 actual 不动</b>。超级组里的动作存了新变体时，模板里另存一个新超级组（名字加日期）。</li>
+      <li>快捷添加：session 模板 → 那天新加一个 session + workouts（editedManually）；饮食模板 → 替换那些天 / 那一餐的 meals（已 Log 的变回 planned 再替换）；热量周模板 → 替换 7 天的 dailyMacroTargets。</li>
+    </ol></div>
+    <div class="dcard"><h3>跑步记录的时间段</h3><pre class="code new"><ins>SpeedEntry { atSec, speedKmh, inclinePct?, fromSec?, toSec? }   // 结束时填；旧记录没有
+HeartEntry { atSec, bpm, fromSec?, toSec? }
+规则：0 ≤ from &lt; to ≤ 总时长；同一种记录的时间段不重叠；可以有空档
+「上一次」= 同一个跑步变体最近一次 done 的 RunRecord（只读，不用新表）</ins></pre></div>
+    <div class="dcard"><h3>跑步倒计时（只在进行中的草稿里）</h3><pre class="code new"><ins>RunDraft.countdown? { setSec, leftSec, runningSince? }      // active 草稿，结束后丢弃</ins></pre></div>
+    <div class="dcard"><h3>删除 Prep</h3><pre class="code"><del>frozen_preps, frozen_usages 两张表</del>   → migration 4 删除（DROP TABLE）
+<del>HealthState.frozenPreps / frozenUsages、PrepRules、PrepView</del>
+Finance 结算的备餐批次 = []（生熟比用种子里的默认值）
+导出 prp_records：去掉冷冻备餐（schemaVersion 不变，那部分本来是可选的）</pre></div>
+  </div>
+</section>
+
+<!-- 11 DEFAULTS -->
+<section id="q">
+  <h2>11 · 我先定的，请确认</h2>
+  <div class="notes" style="max-width:980px"><ol class="qlist">
+    <li>超级组被训练用过（计划或记录）就不能删；有记录的不能换里面的动作，名字、轮数、休息随时能改。超级组的组数 = 轮数（现在就是这样）：1 轮 = 每个动作一组，变体自己的组数和组间休息不用。</li>
+    <li>动作页历史只列已完成的训练；默认「全部」（这个变体 + 同动作其他变体按时间）；超级组每个动作分开看。</li>
+    <li>倒计时：在正计时上面一行；只有自定义（停着时点数字输入 mm:ss）；到 0 响铃 + 震动（后台发通知）；不存进训练记录。</li>
+    <li>训练结束的保存框：只列和计划不一样的动作，默认都不勾；跳过 / 没做完的不列。每页都能跳过或关闭。</li>
+    <li>训练模板快捷添加是<b>在那天新加一个训练</b>，不替换那天已有的训练（做过的训练记录不会被删）。饮食和热量模板按你说的：确认后全部替换，已 Log 的也取消。</li>
+    <li>「保存…」只在今天和以前的日子出现；「保存这一周」从那周的周日起出现。</li>
+    <li>保存过的计划都在 Mine → 模板 里管理（改、删）。以前的训练和饮食也能从 Mine → 训练历史 / 饮食历史里保存（第 6b 节）。</li>
+    <li>饮食模板只存餐，不存热量目标；热量按周单独存（第 7 点）。</li>
+    <li>跑步结束时填时间段那一页可以跳过（用预填的：到下一条为止）；跑步页下面的「上一次」只看同一个跑步变体最近一次完成的。</li>
+  </ol></div>
+</section>
+</body>
+</html>

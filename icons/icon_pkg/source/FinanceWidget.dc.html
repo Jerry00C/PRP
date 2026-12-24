@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PRP Finance 大号小组件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#536b4c}a:hover{color:#34493e}
+</style>
+</helmet>
+<div style="width: 364px; height: 382px; box-sizing: border-box; padding: 16px; border-radius: 24px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 16px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <svg viewBox="0 0 1024 1024" width="16" height="16" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#536b4c"/><path d="M512 200 L824 512 L512 824 L200 512 Z" fill="none" stroke="#e0e8ce" stroke-width="80" stroke-linejoin="round"/><path d="M512 384 L640 512 L512 640 L384 512 Z" fill="#fffefa"/></svg>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px">FINANCE</span>
+    </div>
+    <span style="font-size: 11px; color: {{t.muted}}">周五 · 11月20日</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <div style="background: {{t.card}}; color: #fffefa; border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 10px; color: #e0e8ce">今天花费</span>
+      <strong style="font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15">S$10.50</strong>
+      <span style="font-size: 10px; color: #e0e8ce">3 笔</span>
+    </div>
+    <div style="background: {{t.tile}}; border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 10px; color: {{t.muted}}">本周 · 11/17 起</span>
+      <strong style="font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15">S$218.40</strong>
+      <span style="font-size: 10px; color: {{t.muted}}">日均 S$43.68</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 10px; font-weight: 600; letter-spacing: 1px; color: {{t.muted}}">最近 8 笔</span>
+      <span style="font-size: 10px; color: {{t.muted}}">记一笔 ＋</span>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{spends}}" as="s" hint-placeholder-count="8">
+        <div style="display: flex; align-items: center; gap: 9px; height: 22px">
+          <span style="width: 18px; height: 18px; border-radius: 6px; background: {{t.tile}}; display: grid; place-items: center; font-size: 9px; font-weight: 600; flex: none">{{s.tag}}</span>
+          <span style="flex: 1; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</span>
+          <span style="font-size: 10px; color: {{t.muted}}; white-space: nowrap; width: 70px; text-align: right">{{s.when}}</span>
+          <span style="font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; width: 72px; text-align: right">{{s.amt}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":364,"height":382}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#1c2520', ink: '#eef2e8', muted: '#a9b4a8', card: '#34493e', tile: '#28332c' }
+      : { bg: '#fffefa', ink: '#34493e', muted: '#5f6a5d', card: '#536b4c', tile: '#ecefe5' };
+    return {
+      t,
+      spends: [
+        { tag: '餐', name: '海南鸡饭', when: '今天 12:30', amt: '-S$6.50' },
+        { tag: '交', name: 'MRT 通勤', when: '今天 08:55', amt: '-S$1.80' },
+        { tag: '餐', name: '楼下 Kopi', when: '今天 08:40', amt: '-S$2.20' },
+        { tag: '购', name: 'Amazon 耳机', when: '昨天 20:12', amt: '-US$59.00' },
+        { tag: '娱', name: '电影票', when: '昨天 15:20', amt: '-S$27.00' },
+        { tag: '交', name: '巴士', when: '11/18 12:07', amt: '-S$4.81' },
+        { tag: '餐', name: '便利店', when: '11/17 15:04', amt: '-S$24.63' },
+        { tag: '交', name: '巴士', when: '11/17 09:36', amt: '-S$10.28' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

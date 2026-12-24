@@ -1,0 +1,381 @@
+{
+  "type": "prp_finance_seed",
+  "schemaVersion": 1,
+  "note": "正式 App 的初始数据：币种、分类、家当物品与链接。不含账户、流水、预算、规格和数量；这些由用户自己建。",
+  "settings": {
+    "baseCurrency": "CNY",
+    "displayCurrency": "CNY"
+  },
+  "currencies": [
+    {
+      "code": "CNY",
+      "name": "人民币",
+      "symbol": "¥",
+      "rateToBase": 1
+    },
+    {
+      "code": "SGD",
+      "name": "新币",
+      "symbol": "S$",
+      "rateToBase": 5.45
+    },
+    {
+      "code": "USD",
+      "name": "美金",
+      "symbol": "US$",
+      "rateToBase": 7.12
+    },
+    {
+      "code": "CAD",
+      "name": "加币",
+      "symbol": "C$",
+      "rateToBase": 5.08
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_grocery",
+      "name": "买菜",
+      "icon": "🥬",
+      "direction": "expense",
+      "order": 0
+    },
+    {
+      "id": "cat_dining",
+      "name": "餐饮",
+      "icon": "🍜",
+      "direction": "expense",
+      "order": 1
+    },
+    {
+      "id": "cat_transport",
+      "name": "交通",
+      "icon": "🚇",
+      "direction": "expense",
+      "order": 2
+    },
+    {
+      "id": "cat_shopping",
+      "name": "购物",
+      "icon": "🛍️",
+      "direction": "expense",
+      "order": 3
+    },
+    {
+      "id": "cat_daily",
+      "name": "日用",
+      "icon": "🧻",
+      "direction": "expense",
+      "order": 4
+    },
+    {
+      "id": "cat_home",
+      "name": "居家",
+      "icon": "🏠",
+      "direction": "expense",
+      "order": 5
+    },
+    {
+      "id": "cat_fun",
+      "name": "娱乐",
+      "icon": "🎬",
+      "direction": "expense",
+      "order": 6
+    },
+    {
+      "id": "cat_medical",
+      "name": "医疗",
+      "icon": "💊",
+      "direction": "expense",
+      "order": 7
+    },
+    {
+      "id": "cat_study",
+      "name": "学习",
+      "icon": "📚",
+      "direction": "expense",
+      "order": 8
+    },
+    {
+      "id": "cat_phone",
+      "name": "通讯",
+      "icon": "📱",
+      "direction": "expense",
+      "order": 9
+    },
+    {
+      "id": "cat_gift",
+      "name": "人情",
+      "icon": "🎁",
+      "direction": "expense",
+      "order": 10
+    },
+    {
+      "id": "cat_other_out",
+      "name": "其他",
+      "icon": "✨",
+      "direction": "expense",
+      "order": 11
+    },
+    {
+      "id": "cat_salary",
+      "name": "工资",
+      "icon": "💼",
+      "direction": "income",
+      "order": 0
+    },
+    {
+      "id": "cat_bonus",
+      "name": "奖金",
+      "icon": "🏆",
+      "direction": "income",
+      "order": 1
+    },
+    {
+      "id": "cat_invest",
+      "name": "理财",
+      "icon": "📈",
+      "direction": "income",
+      "order": 2
+    },
+    {
+      "id": "cat_redpacket",
+      "name": "红包",
+      "icon": "🧧",
+      "direction": "income",
+      "order": 3
+    },
+    {
+      "id": "cat_other_in",
+      "name": "其他",
+      "icon": "✨",
+      "direction": "income",
+      "order": 4
+    }
+  ],
+  "stock": {
+    "areas": [
+      "fridge",
+      "pantry",
+      "closet",
+      "workstation",
+      "bathroom",
+      "other"
+    ],
+    "activeAreas": [
+      "fridge",
+      "pantry"
+    ],
+    "items": [
+      {
+        "id": "i_prep_chicken",
+        "area": "fridge",
+        "name": "冷冻备餐 · 鸡胸肉碎",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 400,
+        "prep": "chicken"
+      },
+      {
+        "id": "i_prep_rice",
+        "area": "fridge",
+        "name": "冷冻备餐 · 米饭",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 500,
+        "prep": "rice"
+      },
+      {
+        "id": "i_prep_beef",
+        "area": "fridge",
+        "name": "冷冻备餐 · 牛肉碎",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 400,
+        "prep": "beef"
+      },
+      {
+        "id": "i_chicken_raw",
+        "area": "fridge",
+        "name": "鸡胸肉碎（生）",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "manual",
+        "current": 0,
+        "lowAt": 1000
+      },
+      {
+        "id": "i_beef_raw",
+        "area": "fridge",
+        "name": "牛肉碎（生）",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "manual",
+        "current": 0,
+        "lowAt": 500
+      },
+      {
+        "id": "i_egg",
+        "area": "fridge",
+        "name": "鸡蛋",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "个",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 4
+      },
+      {
+        "id": "i_banana",
+        "area": "fridge",
+        "name": "香蕉",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 300
+      },
+      {
+        "id": "i_veg",
+        "area": "fridge",
+        "name": "蔬菜",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "manual",
+        "current": 0,
+        "lowAt": 300
+      },
+      {
+        "id": "i_milk",
+        "area": "fridge",
+        "name": "牛奶",
+        "kind": "product",
+        "showRestock": true
+      },
+      {
+        "id": "i_rice_raw",
+        "area": "pantry",
+        "name": "大米",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "manual",
+        "current": 0,
+        "lowAt": 1000
+      },
+      {
+        "id": "i_oats",
+        "area": "pantry",
+        "name": "燕麦",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 300
+      },
+      {
+        "id": "i_noodles",
+        "area": "pantry",
+        "name": "方便面",
+        "kind": "qty",
+        "showRestock": true,
+        "unit": "g",
+        "deductBy": "meal",
+        "current": 0,
+        "lowAt": 200
+      },
+      {
+        "id": "i_pb",
+        "area": "pantry",
+        "name": "花生酱",
+        "kind": "product",
+        "showRestock": true
+      },
+      {
+        "id": "i_whey",
+        "area": "pantry",
+        "name": "乳清蛋白",
+        "kind": "product",
+        "showRestock": true
+      },
+      {
+        "id": "i_soy",
+        "area": "pantry",
+        "name": "酱油",
+        "kind": "product",
+        "showRestock": false
+      }
+    ],
+    "ingredientLinks": [
+      {
+        "itemId": "i_prep_chicken",
+        "ingredientId": "chicken"
+      },
+      {
+        "itemId": "i_prep_rice",
+        "ingredientId": "rice"
+      },
+      {
+        "itemId": "i_prep_beef",
+        "ingredientId": "beef"
+      },
+      {
+        "itemId": "i_egg",
+        "ingredientId": "egg"
+      },
+      {
+        "itemId": "i_banana",
+        "ingredientId": "banana"
+      },
+      {
+        "itemId": "i_oats",
+        "ingredientId": "oats"
+      },
+      {
+        "itemId": "i_noodles",
+        "ingredientId": "noodles"
+      },
+      {
+        "itemId": "i_pb",
+        "ingredientId": "pb"
+      },
+      {
+        "itemId": "i_whey",
+        "ingredientId": "whey"
+      }
+    ],
+    "prepMap": {
+      "chicken": {
+        "prepItemId": "i_prep_chicken",
+        "rawItemId": "i_chicken_raw",
+        "defaultRatio": 0.75
+      },
+      "rice": {
+        "prepItemId": "i_prep_rice",
+        "rawItemId": "i_rice_raw",
+        "defaultRatio": 2.5
+      },
+      "beef": {
+        "prepItemId": "i_prep_beef",
+        "rawItemId": "i_beef_raw",
+        "defaultRatio": 0.7
+      }
+    },
+    "specs": [],
+    "lastCutoff": null
+  }
+}

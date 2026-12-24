@@ -1,0 +1,17 @@
+import Foundation
+extension Migration {
+    static let training = Migration(version: 3, statements: [
+        "CREATE TABLE workout_templates(id TEXT PRIMARY KEY, version_id TEXT NOT NULL REFERENCES plan_versions(id), cycle_day INTEGER NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, minutes INTEGER NOT NULL CHECK(minutes>=0), UNIQUE(version_id,cycle_day))",
+        "CREATE TABLE workout_template_exercises(id TEXT PRIMARY KEY, template_id TEXT NOT NULL REFERENCES workout_templates(id), exercise_id TEXT NOT NULL REFERENCES exercises(id), position INTEGER NOT NULL, prescription TEXT NOT NULL, UNIQUE(template_id,position))",
+        "CREATE TABLE workout_target_sets(template_exercise_id TEXT NOT NULL REFERENCES workout_template_exercises(id), set_index INTEGER NOT NULL, reps INTEGER NOT NULL CHECK(reps>0), weight_mg INTEGER NOT NULL CHECK(weight_mg>=0), rest_seconds INTEGER NOT NULL CHECK(rest_seconds>=0), PRIMARY KEY(template_exercise_id,set_index))",
+        "CREATE TABLE scheduled_workouts(id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id), local_date TEXT NOT NULL, slot_id TEXT NOT NULL, template_id TEXT NOT NULL REFERENCES workout_templates(id), source_revision TEXT NOT NULL REFERENCES plan_versions(id), status TEXT NOT NULL CHECK(status IN ('planned','active','finished')), UNIQUE(profile_id,local_date,slot_id))",
+        "CREATE TABLE workout_sessions(id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id), scheduled_workout_id TEXT NOT NULL UNIQUE REFERENCES scheduled_workouts(id), local_date TEXT NOT NULL, timezone TEXT NOT NULL, title TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('active','suspended','finished')), started_at INTEGER NOT NULL, finished_at INTEGER, elapsed_ms INTEGER NOT NULL DEFAULT 0 CHECK(elapsed_ms>=0), current_index INTEGER NOT NULL DEFAULT 0 CHECK(current_index>=0), rest_until INTEGER)",
+        "CREATE UNIQUE INDEX one_unfinished_session ON workout_sessions(profile_id) WHERE status IN ('active','suspended')",
+        "CREATE TABLE session_segments(id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES workout_sessions(id), started_at INTEGER NOT NULL, ended_at INTEGER CHECK(ended_at>=started_at))",
+        "CREATE UNIQUE INDEX one_running_segment ON session_segments(session_id) WHERE ended_at IS NULL",
+        "CREATE TABLE session_exercises(id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES workout_sessions(id), exercise_id TEXT NOT NULL REFERENCES exercises(id), position INTEGER NOT NULL, name TEXT NOT NULL, equipment TEXT NOT NULL, load_basis TEXT NOT NULL, prescription TEXT NOT NULL, UNIQUE(session_id,position))",
+        "CREATE TRIGGER immutable_session_exercises BEFORE UPDATE ON session_exercises BEGIN SELECT RAISE(ABORT,'Session snapshots are immutable'); END",
+        "CREATE TABLE workout_sets(id TEXT PRIMARY KEY, session_exercise_id TEXT NOT NULL REFERENCES session_exercises(id), set_index INTEGER NOT NULL, target TEXT NOT NULL, actual_weight_mg INTEGER CHECK(actual_weight_mg>=0), actual_reps INTEGER CHECK(actual_reps BETWEEN 0 AND 200), completed INTEGER NOT NULL DEFAULT 0 CHECK(completed IN (0,1)), voided INTEGER NOT NULL DEFAULT 0 CHECK(voided IN (0,1)), completed_at INTEGER, UNIQUE(session_exercise_id,set_index), CHECK(completed=0 OR (actual_weight_mg IS NOT NULL AND actual_reps IS NOT NULL)))",
+        "CREATE INDEX session_history ON session_exercises(exercise_id,load_basis,equipment)"
+    ])
+}

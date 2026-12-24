@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 5,
+  "type": "prp_plan",
+  "macroTarget": {
+    "macro": {
+      "kcal": 2650,
+      "protein": 200,
+      "carb": 282.5,
+      "fat": 80
+    }
+  },
+  "dailyMacroTargets": [
+    {
+      "date": "2026-11-23",
+      "macro": {
+        "kcal": 2550,
+        "protein": 200,
+        "carb": 257.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "macro": {
+        "kcal": 2750,
+        "protein": 200,
+        "carb": 307.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "macro": {
+        "kcal": 2650,
+        "protein": 200,
+        "carb": 282.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "macro": {
+        "kcal": 2650,
+        "protein": 200,
+        "carb": 282.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "macro": {
+        "kcal": 2650,
+        "protein": 200,
+        "carb": 282.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "macro": {
+        "kcal": 2750,
+        "protein": 200,
+        "carb": 307.5,
+        "fat": 80
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "macro": {
+        "kcal": 2550,
+        "protein": 200,
+        "carb": 257.5,
+        "fat": 80
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s_1123_0",
+      "date": "2026-11-23",
+      "order": 0,
+      "type": "run",
+      "status": "planned",
+      "title": "Zone 2 Easy Run",
+      "plannedStart": "07:20",
+      "plannedMin": 30
+    },
+    {
+      "id": "s_1124_0",
+      "date": "2026-11-24",
+      "order": 0,
+      "type": "run",
+      "status": "planned",
+      "title": "Interval Run",
+      "plannedStart": "07:20",
+      "plannedMin": 40
+    },
+    {
+      "id": "s_1125_0",
+      "date": "2026-11-25",
+      "order": 0,
+      "type": "yoga",
+      "status": "planned",
+      "title": "Yoga",
+      "plannedStart": "07:20",
+      "plannedMin": 45,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=PRPyoga0045",
+        "title": "45 min Yoga（示例链接，换成你的视频）",
+        "durationMin": 45
+      }
+    },
+    {
+      "id": "s_1125_1",
+      "date": "2026-11-25",
+      "order": 1,
+      "type": "weight",
+      "status": "planned",
+      "title": "Chest",
+      "plannedStart": "16:30",
+      "plannedMin": 60
+    },
+    {
+      "id": "s_1126_0",
+      "date": "2026-11-26",
+      "order": 0,
+      "type": "yoga",
+      "status": "planned",
+      "title": "Yoga",
+      "plannedStart": "07:20",
+      "plannedMin": 35,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=PRPyoga0035",
+        "title": "35 min Yoga（示例链接，换成你的视频）",
+        "durationMin": 35
+      }
+    },
+    {
+      "id": "s_1126_1",
+      "date": "2026-11-26",
+      "order": 1,
+      "type": "weight",
+      "status": "planned",
+      "title": "Legs",
+      "plannedStart": "16:30",
+      "plannedMin": 60
+    },
+    {
+      "id": "s_1127_0",
+      "date": "2026-11-27",
+      "order": 0,
+      "type": "run",
+      "status": "planned",
+      "title": "Zone 2 Easy Run",
+      "plannedStart": "07:20",
+      "plannedMin": 30
+    },
+    {
+      "id": "s_1127_1",
+      "date": "2026-11-27",
+      "order": 1,
+      "type": "weight",
+      "status": "planned",
+      "title": "Back",
+      "plannedStart": "16:30",
+      "plannedMin": 60
+    },
+    {
+      "id": "s_1128_0",
+      "date": "2026-11-28",
+      "order": 0,
+      "type": "run",
+      "status": "planned",
+      "title": "Long Easy Run",
+      "plannedStart": "07:20",
+      "plannedMin": 50,
+      "plannedMinMax": 60
+    },
+    {
+      "id": "s_1129_0",
+      "date": "2026-11-29",
+      "order": 0,
+      "type": "yoga",
+      "status": "planned",
+      "title": "Recovery Yoga",
+      "plannedStart": "08:00",
+      "plannedMin": 40,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=PRPyoga0040",
+        "title": "40 min Recovery Yoga（示例链接，换成你的视频）",
+        "durationMin": 40
+      }
+    },
+    {
+      "id": "s_1129_1",
+      "date": "2026-11-29",
+      "order": 1,
+      "type": "weight",
+      "status": "planned",
+      "title": "Shoulders + Arms",
+      "plannedStart": "16:30",
+      "plannedMin": 90
+    }
+  ],
+  "workouts": [
+    {
+      "id": "s_1123_0_w0",
+      "sessionId": "s_1123_0",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "rx_z2_30"
+    },
+    {
+      "id": "s_1124_0_w0",
+      "sessionId": "s_1124_0",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "rx_int_4x3"
+    },
+    {
+      "id": "s_1125_1_w0",
+      "sessionId": "s_1125_1",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "ex_bench_3x5"
+    },
+    {
+      "id": "s_1125_1_w1",
+      "sessionId": "s_1125_1",
+      "order": 1,
+      "status": "planned",
+      "exerciseId": "ex_incline_3x8"
+    },
+    {
+      "id": "s_1125_1_w2",
+      "sessionId": "s_1125_1",
+      "order": 2,
+      "status": "planned",
+      "supersetExerciseId": "ss_fly_scap"
+    },
+    {
+      "id": "s_1126_1_w0",
+      "sessionId": "s_1126_1",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "ex_squat_3x5"
+    },
+    {
+      "id": "s_1126_1_w1",
+      "sessionId": "s_1126_1",
+      "order": 1,
+      "status": "planned",
+      "exerciseId": "ex_rdl_3x8"
+    },
+    {
+      "id": "s_1126_1_w2",
+      "sessionId": "s_1126_1",
+      "order": 2,
+      "status": "planned",
+      "exerciseId": "ex_bss_2x8s"
+    },
+    {
+      "id": "s_1127_0_w0",
+      "sessionId": "s_1127_0",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "rx_z2_30"
+    },
+    {
+      "id": "s_1127_1_w0",
+      "sessionId": "s_1127_1",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "ex_pulldown_3x5"
+    },
+    {
+      "id": "s_1127_1_w1",
+      "sessionId": "s_1127_1",
+      "order": 1,
+      "status": "planned",
+      "exerciseId": "ex_csrow_3x8"
+    },
+    {
+      "id": "s_1127_1_w2",
+      "sessionId": "s_1127_1",
+      "order": 2,
+      "status": "planned",
+      "supersetExerciseId": "ss_facepull_reardelt"
+    },
+    {
+      "id": "s_1128_0_w0",
+      "sessionId": "s_1128_0",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "rx_long_50"
+    },
+    {
+      "id": "s_1129_1_w0",
+      "sessionId": "s_1129_1",
+      "order": 0,
+      "status": "planned",
+      "exerciseId": "ex_ohp_4x5"
+    },
+    {
+      "id": "s_1129_1_w1",
+      "sessionId": "s_1129_1",
+      "order": 1,
+      "status": "planned",
+      "exerciseId": "ex_landmine_3x8s"
+    },
+    {
+      "id": "s_1129_1_w2",
+      "sessionId": "s_1129_1",
+      "order": 2,
+      "status": "planned",
+      "supersetExerciseId": "ss_lateral_revpec"
+    },
+    {
+      "id": "s_1129_1_w3",
+      "sessionId": "s_1129_1",
+      "order": 3,
+      "status": "planned",
+      "supersetExerciseId": "ss_curl_pushdown"
+    }
+  ],
+  "meals": [
+    {
+      "id": "2026-11-23:wakeup",
+      "date": "2026-11-23",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23:breakfast",
+      "date": "2026-11-23",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 3
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23:lunch",
+      "date": "2026-11-23",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 120
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23:preWorkout",
+      "date": "2026-11-23",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23:postWorkout",
+      "date": "2026-11-23",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 45
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23:dinner",
+      "date": "2026-11-23",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 117
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:wakeup",
+      "date": "2026-11-24",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:breakfast",
+      "date": "2026-11-24",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 1
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:lunch",
+      "date": "2026-11-24",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 155
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:preWorkout",
+      "date": "2026-11-24",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:postWorkout",
+      "date": "2026-11-24",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 35
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24:dinner",
+      "date": "2026-11-24",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 155
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:wakeup",
+      "date": "2026-11-25",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:breakfast",
+      "date": "2026-11-25",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 2
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:lunch",
+      "date": "2026-11-25",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 140
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:preWorkout",
+      "date": "2026-11-25",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:postWorkout",
+      "date": "2026-11-25",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 40
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25:dinner",
+      "date": "2026-11-25",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 133
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:wakeup",
+      "date": "2026-11-26",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:breakfast",
+      "date": "2026-11-26",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 2
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:lunch",
+      "date": "2026-11-26",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 140
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:preWorkout",
+      "date": "2026-11-26",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:postWorkout",
+      "date": "2026-11-26",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 40
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26:dinner",
+      "date": "2026-11-26",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 133
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:wakeup",
+      "date": "2026-11-27",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:breakfast",
+      "date": "2026-11-27",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 2
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:lunch",
+      "date": "2026-11-27",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 140
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:preWorkout",
+      "date": "2026-11-27",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:postWorkout",
+      "date": "2026-11-27",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 40
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27:dinner",
+      "date": "2026-11-27",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 133
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:wakeup",
+      "date": "2026-11-28",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:breakfast",
+      "date": "2026-11-28",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 30
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 1
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:lunch",
+      "date": "2026-11-28",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 155
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:preWorkout",
+      "date": "2026-11-28",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:postWorkout",
+      "date": "2026-11-28",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 35
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28:dinner",
+      "date": "2026-11-28",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 155
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:wakeup",
+      "date": "2026-11-29",
+      "mealSession": "wakeup",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "coffee",
+          "qty": 1
+        },
+        {
+          "ingredientId": "electro",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:breakfast",
+      "date": "2026-11-29",
+      "mealSession": "breakfast",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 20
+        },
+        {
+          "ingredientId": "pb",
+          "qty": 2
+        },
+        {
+          "ingredientId": "egg",
+          "qty": 2
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 0.5
+        },
+        {
+          "ingredientId": "fishoil",
+          "qty": 1
+        },
+        {
+          "ingredientId": "multivit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:lunch",
+      "date": "2026-11-29",
+      "mealSession": "lunch",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "chicken",
+          "qty": 125
+        },
+        {
+          "ingredientId": "rice",
+          "qty": 106
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:preWorkout",
+      "date": "2026-11-29",
+      "mealSession": "preWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "banana",
+          "qty": 120
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        },
+        {
+          "ingredientId": "creatine",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:postWorkout",
+      "date": "2026-11-29",
+      "mealSession": "postWorkout",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "oats",
+          "qty": 35
+        },
+        {
+          "ingredientId": "whey",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29:dinner",
+      "date": "2026-11-29",
+      "mealSession": "dinner",
+      "status": "planned",
+      "items": [
+        {
+          "ingredientId": "flour",
+          "qty": 150
+        },
+        {
+          "ingredientId": "chicken",
+          "qty": 125
+        },
+        {
+          "ingredientId": "beef",
+          "qty": 250
+        },
+        {
+          "ingredientId": "veg",
+          "qty": null
+        }
+      ],
+      "note": "自制饺子"
+    }
+  ]
+}

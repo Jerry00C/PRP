@@ -1,0 +1,2974 @@
+{
+  "cases" : [
+    {
+      "args" : {
+        "today" : "2026-11-20"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-21",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-20"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-21",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-21"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-22",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-21"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-22",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-22"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-23",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-23",
+            "deeplink" : "prp:\/\/health\/session\/s_1123_0",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "5′ · 速度待定"
+              },
+              {
+                "name" : "Zone 2 Easy Run",
+                "sets" : "20′ · 速度待定"
+              },
+              {
+                "name" : "Cooldown",
+                "sets" : "5′ · 速度待定"
+              }
+            ],
+            "minutes" : 30,
+            "title" : "Zone 2 Easy Run",
+            "type" : "run"
+          }
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-22"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-23",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-23",
+            "deeplink" : "prp:\/\/health\/session\/s_1123_0",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "5′ · 速度待定"
+              },
+              {
+                "name" : "Zone 2 Easy Run",
+                "sets" : "20′ · 速度待定"
+              },
+              {
+                "name" : "Cooldown",
+                "sets" : "5′ · 速度待定"
+              }
+            ],
+            "minutes" : 30,
+            "title" : "Zone 2 Easy Run",
+            "type" : "run"
+          }
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-23"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            18.899999999999999,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            15.699999999999999,
+            60
+          ],
+          "kcal" : 328.60000000000002,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "breakfast"
+          ],
+          "mealsShort" : [
+            "早"
+          ],
+          "protein" : [
+            28,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-24",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-24",
+            "deeplink" : "prp:\/\/health\/session\/s_1124_0",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "10′ · 速度待定"
+              },
+              {
+                "name" : "Interval 1",
+                "sets" : "3′ · 速度待定"
+              },
+              {
+                "name" : "Recovery Jog 1",
+                "sets" : "3′ · 速度待定"
+              }
+            ],
+            "minutes" : 40,
+            "title" : "Interval Run",
+            "type" : "run"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-23",
+          "deeplink" : "prp:\/\/health\/session\/s_1123_0",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "5′ · 速度待定"
+            },
+            {
+              "name" : "Zone 2 Easy Run",
+              "sets" : "20′ · 速度待定"
+            },
+            {
+              "name" : "Cooldown",
+              "sets" : "5′ · 速度待定"
+            }
+          ],
+          "minutes" : 30,
+          "title" : "Zone 2 Easy Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-23"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            18.899999999999999,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            15.699999999999999,
+            60
+          ],
+          "kcal" : 328.60000000000002,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "breakfast"
+          ],
+          "mealsShort" : [
+            "早"
+          ],
+          "protein" : [
+            28,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-24",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-24",
+            "deeplink" : "prp:\/\/health\/session\/s_1124_0",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "10′ · 速度待定"
+              },
+              {
+                "name" : "Interval 1",
+                "sets" : "3′ · 速度待定"
+              },
+              {
+                "name" : "Recovery Jog 1",
+                "sets" : "3′ · 速度待定"
+              }
+            ],
+            "minutes" : 40,
+            "title" : "Interval Run",
+            "type" : "run"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-23",
+          "deeplink" : "prp:\/\/health\/session\/s_1123_0",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "5′ · 速度待定"
+            },
+            {
+              "name" : "Zone 2 Easy Run",
+              "sets" : "20′ · 速度待定"
+            },
+            {
+              "name" : "Cooldown",
+              "sets" : "5′ · 速度待定"
+            }
+          ],
+          "minutes" : 30,
+          "title" : "Zone 2 Easy Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-24"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            117.59999999999999,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            7.7000000000000002,
+            60
+          ],
+          "kcal" : 807.39999999999998,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "lunch"
+          ],
+          "mealsShort" : [
+            "午"
+          ],
+          "protein" : [
+            66.799999999999997,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-25",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-25",
+            "deeplink" : "prp:\/\/health\/session\/s_1125_1",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Barbell Bench Press",
+                "sets" : "3 × 5"
+              },
+              {
+                "name" : "Incline Dumbbell Press",
+                "sets" : "3 × 8"
+              },
+              {
+                "name" : "Cable Chest Fly + Scapular Push-Up",
+                "sets" : "2 轮 · 2 个动作"
+              }
+            ],
+            "minutes" : 60,
+            "muscles" : [
+              "胸",
+              "三头",
+              "上胸"
+            ],
+            "title" : "Chest",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-24",
+          "deeplink" : "prp:\/\/health\/session\/s_1124_0",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "10′ · 速度待定"
+            },
+            {
+              "name" : "Interval 1",
+              "sets" : "3′ · 速度待定"
+            },
+            {
+              "name" : "Recovery Jog 1",
+              "sets" : "3′ · 速度待定"
+            }
+          ],
+          "minutes" : 40,
+          "title" : "Interval Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-24"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            117.59999999999999,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            7.7000000000000002,
+            60
+          ],
+          "kcal" : 807.39999999999998,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "lunch"
+          ],
+          "mealsShort" : [
+            "午"
+          ],
+          "protein" : [
+            66.799999999999997,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-25",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-25",
+            "deeplink" : "prp:\/\/health\/session\/s_1125_1",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Barbell Bench Press",
+                "sets" : "3 × 5"
+              },
+              {
+                "name" : "Incline Dumbbell Press",
+                "sets" : "3 × 8"
+              },
+              {
+                "name" : "Cable Chest Fly + Scapular Push-Up",
+                "sets" : "2 轮 · 2 个动作"
+              }
+            ],
+            "minutes" : 60,
+            "muscles" : [
+              "胸",
+              "三头",
+              "上胸"
+            ],
+            "title" : "Chest",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-24",
+          "deeplink" : "prp:\/\/health\/session\/s_1124_0",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "10′ · 速度待定"
+            },
+            {
+              "name" : "Interval 1",
+              "sets" : "3′ · 速度待定"
+            },
+            {
+              "name" : "Recovery Jog 1",
+              "sets" : "3′ · 速度待定"
+            }
+          ],
+          "minutes" : 40,
+          "title" : "Interval Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-25"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-26",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-26",
+            "deeplink" : "prp:\/\/health\/session\/s_1126_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "35 min Yoga（示例链接，换成你的视频）",
+                "sets" : "35 min"
+              }
+            ],
+            "minutes" : 35,
+            "title" : "Yoga",
+            "type" : "yoga"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-25",
+          "deeplink" : "prp:\/\/health\/session\/s_1125_1",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Barbell Bench Press",
+              "sets" : "3 × 5"
+            },
+            {
+              "name" : "Incline Dumbbell Press",
+              "sets" : "3 × 8"
+            },
+            {
+              "name" : "Cable Chest Fly + Scapular Push-Up",
+              "sets" : "2 轮 · 2 个动作"
+            }
+          ],
+          "minutes" : 60,
+          "muscles" : [
+            "胸",
+            "三头",
+            "上胸"
+          ],
+          "title" : "Chest",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-25"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-26",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-26",
+            "deeplink" : "prp:\/\/health\/session\/s_1126_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "35 min Yoga（示例链接，换成你的视频）",
+                "sets" : "35 min"
+              }
+            ],
+            "minutes" : 35,
+            "title" : "Yoga",
+            "type" : "yoga"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-25",
+          "deeplink" : "prp:\/\/health\/session\/s_1125_1",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Barbell Bench Press",
+              "sets" : "3 × 5"
+            },
+            {
+              "name" : "Incline Dumbbell Press",
+              "sets" : "3 × 8"
+            },
+            {
+              "name" : "Cable Chest Fly + Scapular Push-Up",
+              "sets" : "2 轮 · 2 个动作"
+            }
+          ],
+          "minutes" : 60,
+          "muscles" : [
+            "胸",
+            "三头",
+            "上胸"
+          ],
+          "title" : "Chest",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-26"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            4,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            9,
+            60
+          ],
+          "kcal" : 161,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "lunch"
+          ],
+          "mealsShort" : [
+            "午"
+          ],
+          "protein" : [
+            16,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-27",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-27",
+            "deeplink" : "prp:\/\/health\/session\/s_1127_1",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "Lat Pulldown",
+                "sets" : "3 × 5"
+              },
+              {
+                "name" : "Chest-Supported Row",
+                "sets" : "3 × 8"
+              },
+              {
+                "name" : "Face Pull + Rear Delt Fly",
+                "sets" : "2 轮 · 2 个动作"
+              }
+            ],
+            "minutes" : 60,
+            "muscles" : [
+              "背阔",
+              "中背",
+              "后束"
+            ],
+            "title" : "Back",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-26",
+          "deeplink" : "prp:\/\/health\/session\/s_1126_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "35 min Yoga（示例链接，换成你的视频）",
+              "sets" : "35 min"
+            }
+          ],
+          "minutes" : 35,
+          "title" : "Yoga",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-26"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            4,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            9,
+            60
+          ],
+          "kcal" : 161,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "lunch"
+          ],
+          "mealsShort" : [
+            "午"
+          ],
+          "protein" : [
+            16,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-27",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-27",
+            "deeplink" : "prp:\/\/health\/session\/s_1127_1",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "Lat Pulldown",
+                "sets" : "3 × 5"
+              },
+              {
+                "name" : "Chest-Supported Row",
+                "sets" : "3 × 8"
+              },
+              {
+                "name" : "Face Pull + Rear Delt Fly",
+                "sets" : "2 轮 · 2 个动作"
+              }
+            ],
+            "minutes" : 60,
+            "muscles" : [
+              "背阔",
+              "中背",
+              "后束"
+            ],
+            "title" : "Back",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-26",
+          "deeplink" : "prp:\/\/health\/session\/s_1126_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "35 min Yoga（示例链接，换成你的视频）",
+              "sets" : "35 min"
+            }
+          ],
+          "minutes" : 35,
+          "title" : "Yoga",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-27"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-28",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-28",
+            "deeplink" : "prp:\/\/health\/session\/s_1128_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "5′ · 速度待定"
+              },
+              {
+                "name" : "Long Easy Run",
+                "sets" : "40–50′ · 速度待定"
+              },
+              {
+                "name" : "Cooldown",
+                "sets" : "5′ · 速度待定"
+              }
+            ],
+            "minutes" : 50,
+            "title" : "Long Easy Run",
+            "type" : "run"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-27",
+          "deeplink" : "prp:\/\/health\/session\/s_1127_1",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "Lat Pulldown",
+              "sets" : "3 × 5"
+            },
+            {
+              "name" : "Chest-Supported Row",
+              "sets" : "3 × 8"
+            },
+            {
+              "name" : "Face Pull + Rear Delt Fly",
+              "sets" : "2 轮 · 2 个动作"
+            }
+          ],
+          "minutes" : 60,
+          "muscles" : [
+            "背阔",
+            "中背",
+            "后束"
+          ],
+          "title" : "Back",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-27"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-28",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-28",
+            "deeplink" : "prp:\/\/health\/session\/s_1128_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "Warm-up",
+                "sets" : "5′ · 速度待定"
+              },
+              {
+                "name" : "Long Easy Run",
+                "sets" : "40–50′ · 速度待定"
+              },
+              {
+                "name" : "Cooldown",
+                "sets" : "5′ · 速度待定"
+              }
+            ],
+            "minutes" : 50,
+            "title" : "Long Easy Run",
+            "type" : "run"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-27",
+          "deeplink" : "prp:\/\/health\/session\/s_1127_1",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "Lat Pulldown",
+              "sets" : "3 × 5"
+            },
+            {
+              "name" : "Chest-Supported Row",
+              "sets" : "3 × 8"
+            },
+            {
+              "name" : "Face Pull + Rear Delt Fly",
+              "sets" : "2 轮 · 2 个动作"
+            }
+          ],
+          "minutes" : 60,
+          "muscles" : [
+            "背阔",
+            "中背",
+            "后束"
+          ],
+          "title" : "Back",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-28"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-29",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-29",
+            "deeplink" : "prp:\/\/health\/session\/s_1129_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "40 min Recovery Yoga（示例链接，换成你的视频）",
+                "sets" : "40 min"
+              }
+            ],
+            "minutes" : 40,
+            "title" : "Recovery Yoga",
+            "type" : "yoga"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-28",
+          "deeplink" : "prp:\/\/health\/session\/s_1128_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "5′ · 速度待定"
+            },
+            {
+              "name" : "Long Easy Run",
+              "sets" : "40–50′ · 速度待定"
+            },
+            {
+              "name" : "Cooldown",
+              "sets" : "5′ · 速度待定"
+            }
+          ],
+          "minutes" : 50,
+          "title" : "Long Easy Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-28"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-29",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-11-29",
+            "deeplink" : "prp:\/\/health\/session\/s_1129_0",
+            "done" : false,
+            "exercises" : [
+              {
+                "name" : "40 min Recovery Yoga（示例链接，换成你的视频）",
+                "sets" : "40 min"
+              }
+            ],
+            "minutes" : 40,
+            "title" : "Recovery Yoga",
+            "type" : "yoga"
+          }
+        },
+        "train" : {
+          "date" : "2026-11-28",
+          "deeplink" : "prp:\/\/health\/session\/s_1128_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "Warm-up",
+              "sets" : "5′ · 速度待定"
+            },
+            {
+              "name" : "Long Easy Run",
+              "sets" : "40–50′ · 速度待定"
+            },
+            {
+              "name" : "Cooldown",
+              "sets" : "5′ · 速度待定"
+            }
+          ],
+          "minutes" : 50,
+          "title" : "Long Easy Run",
+          "type" : "run"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-29"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-30",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        },
+        "train" : {
+          "date" : "2026-11-29",
+          "deeplink" : "prp:\/\/health\/session\/s_1129_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "40 min Recovery Yoga（示例链接，换成你的视频）",
+              "sets" : "40 min"
+            }
+          ],
+          "minutes" : 40,
+          "title" : "Recovery Yoga",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-29"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-11-30",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        },
+        "train" : {
+          "date" : "2026-11-29",
+          "deeplink" : "prp:\/\/health\/session\/s_1129_0",
+          "done" : false,
+          "exercises" : [
+            {
+              "name" : "40 min Recovery Yoga（示例链接，换成你的视频）",
+              "sets" : "40 min"
+            }
+          ],
+          "minutes" : 40,
+          "title" : "Recovery Yoga",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-11-30"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-01",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-12-01",
+            "deeplink" : "prp:\/\/health\/session\/s_g_yoga",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Flow",
+                "sets" : "32 min"
+              }
+            ],
+            "minutes" : 32,
+            "title" : "Flow",
+            "type" : "yoga"
+          }
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-11-30"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-01",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-12-01",
+            "deeplink" : "prp:\/\/health\/session\/s_g_yoga",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "Flow",
+                "sets" : "32 min"
+              }
+            ],
+            "minutes" : 32,
+            "title" : "Flow",
+            "type" : "yoga"
+          }
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-12-01"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-02",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-12-02",
+            "deeplink" : "prp:\/\/health\/session\/s_g_w",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "链接",
+                "sets" : "3 × 8–10 · 62.5 kg"
+              }
+            ],
+            "minutes" : 8,
+            "muscles" : [
+              "腿"
+            ],
+            "title" : "力量",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-12-01",
+          "deeplink" : "prp:\/\/health\/session\/s_g_yoga",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Flow",
+              "sets" : "32 min"
+            }
+          ],
+          "minutes" : 32,
+          "title" : "Flow",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-12-01"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-02",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5,
+          "train" : {
+            "date" : "2026-12-02",
+            "deeplink" : "prp:\/\/health\/session\/s_g_w",
+            "done" : true,
+            "exercises" : [
+              {
+                "name" : "链接",
+                "sets" : "3 × 8–10 · 137.79 lb"
+              }
+            ],
+            "minutes" : 8,
+            "muscles" : [
+              "腿"
+            ],
+            "title" : "力量",
+            "type" : "weight"
+          }
+        },
+        "train" : {
+          "date" : "2026-12-01",
+          "deeplink" : "prp:\/\/health\/session\/s_g_yoga",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "Flow",
+              "sets" : "32 min"
+            }
+          ],
+          "minutes" : 32,
+          "title" : "Flow",
+          "type" : "yoga"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-12-02"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            200,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            60,
+            60
+          ],
+          "kcal" : 2000,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "mt_1"
+          ],
+          "mealsShort" : [
+            "下"
+          ],
+          "protein" : [
+            150.5,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-03",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        },
+        "train" : {
+          "date" : "2026-12-02",
+          "deeplink" : "prp:\/\/health\/session\/s_g_w",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "链接",
+              "sets" : "3 × 8–10 · 62.5 kg"
+            }
+          ],
+          "minutes" : 8,
+          "muscles" : [
+            "腿"
+          ],
+          "title" : "力量",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-12-02"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            200,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            60,
+            60
+          ],
+          "kcal" : 2000,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+            "mt_1"
+          ],
+          "mealsShort" : [
+            "下"
+          ],
+          "protein" : [
+            150.5,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-03",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        },
+        "train" : {
+          "date" : "2026-12-02",
+          "deeplink" : "prp:\/\/health\/session\/s_g_w",
+          "done" : true,
+          "exercises" : [
+            {
+              "name" : "链接",
+              "sets" : "3 × 8–10 · 137.79 lb"
+            }
+          ],
+          "minutes" : 8,
+          "muscles" : [
+            "腿"
+          ],
+          "title" : "力量",
+          "type" : "weight"
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-12-03"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-04",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-12-03"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-04",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-12-04"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-05",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-12-04"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-05",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "today" : "2026-12-05"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-06",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    },
+    {
+      "args" : {
+        "format" : {
+          "runUnit" : "mph",
+          "timeZone" : "America\/New_York",
+          "weightUnit" : "lb"
+        },
+        "today" : "2026-12-05"
+      },
+      "call" : "health",
+      "result" : {
+        "diet" : {
+          "carb" : [
+            0,
+            200
+          ],
+          "deeplink" : "prp:\/\/health\/diet\/today",
+          "fat" : [
+            0,
+            60
+          ],
+          "kcal" : 0,
+          "kcalTarget" : 2000,
+          "mealsLogged" : [
+
+          ],
+          "mealsShort" : [
+
+          ],
+          "protein" : [
+            0,
+            150.5
+          ]
+        },
+        "tomorrow" : {
+          "carb" : 200,
+          "date" : "2026-12-06",
+          "fat" : 60,
+          "kcalTarget" : 2000,
+          "protein" : 150.5
+        }
+      }
+    }
+  ],
+  "setup" : [
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-25",
+          "id" : "s_1125_1",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 3725,
+            "date" : "2026-11-25",
+            "feel" : "hard",
+            "finishedAt" : "2026-11-30T10:56:40+09:00",
+            "id" : "s_1125_1",
+            "order" : 1,
+            "plannedMin" : 60,
+            "plannedStart" : "16:30",
+            "startedAt" : "2026-11-30T09:53:20+09:00",
+            "status" : "done",
+            "title" : "Chest",
+            "type" : "weight"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1125_1_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "exerciseId" : "ex_bench_3x5",
+                "sets" : [
+                  {
+                    "reps" : 5,
+                    "restSec" : 0,
+                    "rir" : 3,
+                    "setIndex" : 0,
+                    "weightKg" : 60
+                  },
+                  {
+                    "reps" : 5,
+                    "restSec" : 150,
+                    "rir" : 2,
+                    "setIndex" : 1,
+                    "weightKg" : 62.5
+                  },
+                  {
+                    "reps" : 4,
+                    "restSec" : 160,
+                    "rir" : 1,
+                    "setIndex" : 2,
+                    "weightKg" : 65
+                  }
+                ],
+                "type" : "setsReps"
+              }
+            ],
+            "exerciseId" : "ex_bench_3x5",
+            "id" : "s_1125_1_w0",
+            "order" : 0,
+            "sessionId" : "s_1125_1",
+            "status" : "done"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1125_1_w1",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "exerciseId" : "ex_incline_3x8",
+                "sets" : [
+                  {
+                    "reps" : 8,
+                    "restSec" : 0,
+                    "setIndex" : 0,
+                    "weightKg" : 20
+                  }
+                ],
+                "type" : "setsReps"
+              }
+            ],
+            "exerciseId" : "ex_incline_3x8",
+            "id" : "s_1125_1_w1",
+            "order" : 1,
+            "sessionId" : "s_1125_1",
+            "status" : "done"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1125_1_w2",
+          "kind" : "workouts",
+          "payload" : {
+            "id" : "s_1125_1_w2",
+            "order" : 2,
+            "sessionId" : "s_1125_1",
+            "skipReason" : "Fatigue",
+            "status" : "skipped",
+            "supersetExerciseId" : "ss_fly_scap"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-23",
+          "id" : "s_1123_0",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 1831,
+            "date" : "2026-11-23",
+            "finishedAt" : "2026-11-28T10:25:00+09:00",
+            "id" : "s_1123_0",
+            "order" : 0,
+            "plannedMin" : 30,
+            "plannedStart" : "07:20",
+            "startedAt" : "2026-11-28T09:53:20+09:00",
+            "status" : "done",
+            "title" : "Zone 2 Easy Run",
+            "type" : "run"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1123_0_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "distanceKm" : 4.3499999999999996,
+                "durationSec" : 1830,
+                "exerciseId" : "rx_z2_30",
+                "heartLog" : [
+                  {
+                    "atSec" : 600,
+                    "bpm" : 135,
+                    "fromSec" : 600,
+                    "toSec" : 1200
+                  },
+                  {
+                    "atSec" : 1200,
+                    "bpm" : 142,
+                    "fromSec" : 1200,
+                    "toSec" : 1830
+                  }
+                ],
+                "speedLog" : [
+                  {
+                    "atSec" : 0,
+                    "fromSec" : 0,
+                    "inclinePct" : 1,
+                    "speedKmh" : 6,
+                    "toSec" : 300
+                  },
+                  {
+                    "atSec" : 310,
+                    "fromSec" : 300,
+                    "speedKmh" : 10.5,
+                    "toSec" : 1500
+                  },
+                  {
+                    "atSec" : 1500,
+                    "fromSec" : 1500,
+                    "speedKmh" : 6,
+                    "toSec" : 1830
+                  }
+                ],
+                "type" : "run"
+              }
+            ],
+            "exerciseId" : "rx_z2_30",
+            "id" : "s_1123_0_w0",
+            "order" : 0,
+            "sessionId" : "s_1123_0",
+            "status" : "done"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-28",
+          "id" : "s_pr",
+          "kind" : "sessions",
+          "payload" : {
+            "date" : "2026-11-28",
+            "editedManually" : true,
+            "id" : "s_pr",
+            "order" : 1,
+            "status" : "planned",
+            "title" : "PR",
+            "type" : "weight"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_pr_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "exerciseId" : "ex_g_sr",
+            "id" : "s_pr_w0",
+            "order" : 0,
+            "sessionId" : "s_pr",
+            "status" : "planned"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-25",
+          "id" : "s_1125_0",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 2700,
+            "completed" : true,
+            "date" : "2026-11-25",
+            "feel" : "easy",
+            "finishedAt" : "2026-11-25T08:00:00+09:00",
+            "id" : "s_1125_0",
+            "note" : "很好",
+            "order" : 0,
+            "plannedMin" : 45,
+            "plannedStart" : "07:20",
+            "status" : "done",
+            "title" : "Yoga",
+            "type" : "yoga",
+            "video" : {
+              "durationMin" : 45,
+              "title" : "45 min Yoga（示例链接，换成你的视频）",
+              "url" : "https:\/\/www.youtube.com\/watch?v=PRPyoga0045"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-27",
+          "id" : "s_1127_0",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 1201,
+            "date" : "2026-11-27",
+            "finishedAt" : "2026-12-02T10:15:00+09:00",
+            "id" : "s_1127_0",
+            "order" : 0,
+            "plannedMin" : 30,
+            "plannedStart" : "07:20",
+            "startedAt" : "2026-12-02T09:53:20+09:00",
+            "status" : "done",
+            "title" : "Zone 2 Easy Run",
+            "type" : "run"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1127_0_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "distanceKm" : 3,
+                "durationSec" : 1200,
+                "exerciseId" : "rx_z2_30",
+                "heartLog" : [
+                  {
+                    "atSec" : 100,
+                    "bpm" : 120,
+                    "fromSec" : 120,
+                    "toSec" : 1200
+                  }
+                ],
+                "speedLog" : [
+                  {
+                    "atSec" : 30,
+                    "fromSec" : 60,
+                    "speedKmh" : 8,
+                    "toSec" : 900
+                  },
+                  {
+                    "atSec" : 900,
+                    "fromSec" : 900,
+                    "inclinePct" : 2,
+                    "speedKmh" : 9,
+                    "toSec" : 1200
+                  }
+                ],
+                "type" : "run"
+              }
+            ],
+            "exerciseId" : "rx_z2_30",
+            "id" : "s_1127_0_w0",
+            "order" : 0,
+            "sessionId" : "s_1127_0",
+            "status" : "done"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-29",
+          "id" : "s_1129_1",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 5000,
+            "date" : "2026-11-29",
+            "feel" : "steady",
+            "finishedAt" : "2026-12-04T11:16:40+09:00",
+            "id" : "s_1129_1",
+            "order" : 1,
+            "plannedMin" : 90,
+            "plannedStart" : "16:30",
+            "startedAt" : "2026-12-04T09:53:20+09:00",
+            "status" : "done",
+            "title" : "Shoulders + Arms",
+            "type" : "weight"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1129_1_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "exerciseId" : "ex_ohp_4x5",
+                "sets" : [
+                  {
+                    "reps" : 5,
+                    "restSec" : 0,
+                    "rir" : 3,
+                    "setIndex" : 0,
+                    "weightKg" : 40
+                  },
+                  {
+                    "reps" : 5,
+                    "restSec" : 120,
+                    "rir" : 2,
+                    "setIndex" : 1,
+                    "weightKg" : 42.5
+                  }
+                ],
+                "type" : "setsReps"
+              }
+            ],
+            "exerciseId" : "ex_ohp_4x5",
+            "id" : "s_1129_1_w0",
+            "order" : 0,
+            "sessionId" : "s_1129_1",
+            "status" : "done"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1129_1_w1",
+          "kind" : "workouts",
+          "payload" : {
+            "exerciseId" : "ex_landmine_3x8s",
+            "id" : "s_1129_1_w1",
+            "order" : 1,
+            "sessionId" : "s_1129_1",
+            "skipReason" : "膝盖",
+            "status" : "skipped"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1129_1_w2",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "exerciseId" : "ex_lateral_3x12",
+                "sets" : [
+                  {
+                    "reps" : 15,
+                    "restSec" : 0,
+                    "setIndex" : 0,
+                    "weightKg" : 8
+                  }
+                ],
+                "type" : "setsReps"
+              },
+              {
+                "exerciseId" : "ex_revpec_3x12",
+                "sets" : [
+                  {
+                    "reps" : 12,
+                    "restSec" : 60,
+                    "setIndex" : 0,
+                    "weightKg" : 30
+                  }
+                ],
+                "type" : "setsReps"
+              }
+            ],
+            "id" : "s_1129_1_w2",
+            "order" : 2,
+            "sessionId" : "s_1129_1",
+            "status" : "done",
+            "supersetExerciseId" : "ss_lateral_revpec"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1129_1_w3",
+          "kind" : "workouts",
+          "payload" : {
+            "id" : "s_1129_1_w3",
+            "order" : 3,
+            "sessionId" : "s_1129_1",
+            "status" : "skipped",
+            "supersetExerciseId" : "ss_curl_pushdown"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-24",
+          "id" : "s_1124_0",
+          "kind" : "sessions",
+          "payload" : {
+            "activeSec" : 1500,
+            "date" : "2026-11-24",
+            "finishedAt" : "2026-11-29T10:20:00+09:00",
+            "id" : "s_1124_0",
+            "order" : 0,
+            "plannedMin" : 40,
+            "plannedStart" : "07:20",
+            "startedAt" : "2026-11-29T09:53:20+09:00",
+            "status" : "done",
+            "title" : "Interval Run",
+            "type" : "run"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "s_1124_0_w0",
+          "kind" : "workouts",
+          "payload" : {
+            "actual" : [
+              {
+                "exerciseId" : "ex_bench_3x5",
+                "sets" : [
+                  {
+                    "reps" : 5,
+                    "restSec" : 0,
+                    "rir" : 2,
+                    "setIndex" : 0,
+                    "weightKg" : 65
+                  },
+                  {
+                    "reps" : 5,
+                    "restSec" : 180,
+                    "rir" : 1,
+                    "setIndex" : 1,
+                    "weightKg" : 65
+                  },
+                  {
+                    "reps" : 10,
+                    "restSec" : 60,
+                    "setIndex" : 2,
+                    "weightKg" : 0
+                  }
+                ],
+                "type" : "setsReps"
+              }
+            ],
+            "exerciseId" : "rx_int_4x3",
+            "id" : "s_1124_0_w0",
+            "order" : 0,
+            "sessionId" : "s_1124_0",
+            "status" : "done"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-23",
+          "id" : "2026-11-23:breakfast",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-23",
+            "id" : "2026-11-23:breakfast",
+            "items" : [
+              {
+                "ingredientId" : "oats",
+                "qty" : 30
+              },
+              {
+                "ingredientId" : "pb",
+                "qty" : 3
+              },
+              {
+                "ingredientId" : "egg",
+                "qty" : 2
+              },
+              {
+                "ingredientId" : "whey",
+                "qty" : 0.5
+              },
+              {
+                "ingredientId" : "fishoil",
+                "qty" : 1
+              },
+              {
+                "ingredientId" : "multivit",
+                "qty" : 1
+              }
+            ],
+            "logged" : {
+              "items" : [
+                {
+                  "ingredientId" : "oats",
+                  "qty" : 30
+                },
+                {
+                  "ingredientId" : "pb",
+                  "qty" : 3
+                },
+                {
+                  "ingredientId" : "egg",
+                  "qty" : 2
+                },
+                {
+                  "ingredientId" : "whey",
+                  "qty" : 0.5
+                },
+                {
+                  "ingredientId" : "fishoil",
+                  "qty" : 1
+                },
+                {
+                  "ingredientId" : "multivit",
+                  "qty" : 1
+                }
+              ],
+              "loggedAt" : "2026-11-30T09:00:00+09:00",
+              "macro" : {
+                "carb" : 18.860999999999997,
+                "fat" : 15.675000000000001,
+                "kcal" : 328.59900000000005,
+                "protein" : 28.02
+              }
+            },
+            "mealSession" : "breakfast",
+            "status" : "logged"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-24",
+          "id" : "2026-11-24:lunch",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-24",
+            "id" : "2026-11-24:lunch",
+            "items" : [
+              {
+                "ingredientId" : "chicken",
+                "qty" : 250
+              },
+              {
+                "ingredientId" : "rice",
+                "qty" : 155
+              },
+              {
+                "ingredientId" : "veg",
+                "qty" : null
+              }
+            ],
+            "logged" : {
+              "items" : [
+                {
+                  "ingredientId" : "chicken",
+                  "qty" : 250
+                },
+                {
+                  "ingredientId" : "rice",
+                  "qty" : 155
+                },
+                {
+                  "ingredientId" : "veg",
+                  "qty" : null
+                }
+              ],
+              "loggedAt" : "2026-11-30T09:00:00+09:00",
+              "macro" : {
+                "carb" : 117.64500000000001,
+                "fat" : 7.7400000000000002,
+                "kcal" : 807.39999999999998,
+                "protein" : 66.789999999999992
+              }
+            },
+            "mealSession" : "lunch",
+            "status" : "logged"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-23",
+          "id" : "2026-11-23:dinner",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-23",
+            "id" : "2026-11-23:dinner",
+            "items" : [
+              {
+                "ingredientId" : "beef",
+                "qty" : 250
+              },
+              {
+                "ingredientId" : "rice",
+                "qty" : 117
+              },
+              {
+                "ingredientId" : "veg",
+                "qty" : null
+              }
+            ],
+            "mealSession" : "dinner",
+            "skipped" : true,
+            "status" : "planned"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "manualDietDays",
+          "kind" : "meta",
+          "payload" : [
+            "2026-11-23",
+            "2026-11-24"
+          ]
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-24",
+          "id" : "2026-11-24:dinner",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-24",
+            "id" : "2026-11-24:dinner",
+            "items" : [
+              {
+                "ingredientId" : "rice",
+                "qty" : 150
+              },
+              {
+                "ingredientId" : "egg",
+                "qty" : null
+              }
+            ],
+            "mealSession" : "dinner",
+            "status" : "planned"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "manualDietDays",
+          "kind" : "meta",
+          "payload" : [
+            "2026-11-23",
+            "2026-11-24"
+          ]
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : null,
+          "id" : "ing_100",
+          "kind" : "ingredients",
+          "payload" : {
+            "category" : "food",
+            "id" : "ing_100",
+            "macro" : {
+              "carb" : 2,
+              "fat" : 4.5,
+              "kcal" : 80.5,
+              "protein" : 8
+            },
+            "name" : "豆腐",
+            "unit" : {
+              "kind" : "per100g",
+              "label" : "100 g"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : null,
+          "id" : "mealTypes",
+          "kind" : "meta",
+          "payload" : [
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "breakfast",
+              "name" : "早饭",
+              "order" : 0
+            },
+            {
+              "hidden" : true,
+              "id" : "mt_1",
+              "name" : "下午茶",
+              "order" : 1
+            },
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "wakeup",
+              "name" : "Wake-up meal",
+              "order" : 2
+            },
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "lunch",
+              "name" : "Lunch",
+              "order" : 3
+            },
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "preWorkout",
+              "name" : "Pre-workout meal",
+              "order" : 4
+            },
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "postWorkout",
+              "name" : "Post-workout meal",
+              "order" : 5
+            },
+            {
+              "builtIn" : true,
+              "hidden" : false,
+              "id" : "dinner",
+              "name" : "Dinner",
+              "order" : 6
+            },
+            {
+              "hidden" : false,
+              "id" : "mt_2",
+              "name" : "夜宵",
+              "order" : 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-30",
+          "id" : "2026-11-30:breakfast",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-30",
+            "id" : "2026-11-30:breakfast",
+            "items" : [
+
+            ],
+            "mealSession" : "breakfast",
+            "status" : "planned"
+          }
+        },
+        {
+          "date" : null,
+          "id" : "manualDietDays",
+          "kind" : "meta",
+          "payload" : [
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-30"
+          ]
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-26",
+          "id" : "2026-11-26:lunch",
+          "kind" : "meals",
+          "payload" : {
+            "date" : "2026-11-26",
+            "id" : "2026-11-26:lunch",
+            "items" : [
+              {
+                "ingredientId" : "ing_100",
+                "qty" : 200
+              }
+            ],
+            "logged" : {
+              "items" : [
+                {
+                  "ingredientId" : "ing_100",
+                  "qty" : 200
+                }
+              ],
+              "loggedAt" : "2026-11-30T09:00:00+09:00",
+              "macro" : {
+                "carb" : 4,
+                "fat" : 9,
+                "kcal" : 161,
+                "protein" : 16
+              }
+            },
+            "mealSession" : "lunch",
+            "status" : "logged"
+          }
+        }
+      ]
+    },
+    {
+      "clear" : [
+
+      ],
+      "delete" : [
+
+      ],
+      "upsert" : [
+        {
+          "date" : "2026-11-26",
+          "id" : "s_1126_1",
+          "kind" : "sessions",
+          "payload" : {
+            "date" : "2026-11-26",
+            "id" : "s_1126_1",
+            "order" : 1,
+            "plannedMin" : 60,
+            "plannedStart" : "16:30",
+            "startedAt" : "2026-11-26T10:00:00+09:00",
+            "status" : "inProgress",
+            "title" : "Legs",
+            "type" : "weight"
+          }
+        }
+      ]
+    }
+  ]
+}

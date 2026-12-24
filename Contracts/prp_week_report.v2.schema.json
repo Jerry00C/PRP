@@ -1,0 +1,2236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prp.local/contracts/prp_week_report.v2.schema.json",
+  "title": "prp_week_report",
+  "$defs": {
+    "nutrition": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    },
+    "mass": {
+      "type": "object",
+      "properties": {
+        "milligrams": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "milligrams"
+      ],
+      "additionalProperties": false
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "milli": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "ml",
+            "piece"
+          ]
+        }
+      },
+      "required": [
+        "milli",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "food": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "enum": [
+            "raw",
+            "cooked",
+            "readyToEat"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/quantity"
+        },
+        "nutrition": {
+          "$ref": "#/$defs/nutrition"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "estimated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "basis",
+        "nutrition",
+        "source",
+        "estimated"
+      ],
+      "additionalProperties": false
+    },
+    "ingredient": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "food": {
+          "$ref": "#/$defs/food"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "inventory",
+            "external"
+          ]
+        },
+        "batch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "id",
+        "food",
+        "quantity",
+        "source",
+        "batch_ids"
+      ],
+      "additionalProperties": false
+    },
+    "target_set": {
+      "type": "object",
+      "properties": {
+        "reps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "weight": {
+          "$ref": "#/$defs/mass"
+        },
+        "rest_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1800
+        }
+      },
+      "required": [
+        "reps",
+        "weight",
+        "rest_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "equipment": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "load_basis": {
+          "enum": [
+            "total",
+            "one_dumbbell",
+            "bodyweight",
+            "other"
+          ]
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target_set"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "equipment",
+        "load_basis",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "cycle_day": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "minutes",
+        "exercises"
+      ],
+      "additionalProperties": false
+    },
+    "training": {
+      "type": "object",
+      "properties": {
+        "anchor_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "cycle_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cycle_day"
+          },
+          "minItems": 1,
+          "maxItems": 31
+        }
+      },
+      "required": [
+        "anchor_date",
+        "cycle_length",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "meal_template": {
+      "type": "object",
+      "properties": {
+        "slot_id": {
+          "enum": [
+            "breakfast",
+            "lunch",
+            "pre_workout",
+            "post_workout"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "slot_id",
+        "title",
+        "time",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "actual_set": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19
+        },
+        "target": {
+          "$ref": "#/$defs/target_set"
+        },
+        "weight": {
+          "$ref": "#/$defs/mass"
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "index",
+        "target",
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "session_exercise": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "prescription": {
+          "$ref": "#/$defs/exercise"
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actual_set"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "prescription",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "scheduled_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "finished"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "running_since": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "rest_until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session_exercise"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "id",
+        "scheduled_id",
+        "date",
+        "title",
+        "status",
+        "index",
+        "elapsed_ms",
+        "exercises"
+      ],
+      "additionalProperties": false
+    },
+    "daily_meal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "slot_id": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "draft_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "user_edited": {
+          "type": "boolean"
+        },
+        "draft": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "intake_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "actual": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_option"
+          },
+          "maxItems": 20000
+        },
+        "selected_alternative_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "slot_id",
+        "title",
+        "time",
+        "draft_revision",
+        "user_edited",
+        "draft",
+        "alternatives"
+      ],
+      "additionalProperties": false
+    },
+    "body_entry": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weight": {
+          "$ref": "#/$defs/mass"
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "date",
+        "weight",
+        "timezone"
+      ],
+      "additionalProperties": false
+    },
+    "batch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "food": {
+          "$ref": "#/$defs/food"
+        },
+        "yield": {
+          "$ref": "#/$defs/quantity"
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "expiry": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "storage": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "id",
+        "food",
+        "yield",
+        "remaining",
+        "storage"
+      ],
+      "additionalProperties": false
+    },
+    "report_day": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "training": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session"
+          },
+          "minItems": 0,
+          "maxItems": 20000
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/daily_meal"
+          },
+          "minItems": 0,
+          "maxItems": 20000
+        },
+        "weight": {
+          "$ref": "#/$defs/body_entry"
+        },
+        "mood": {
+          "enum": [
+            "calm",
+            "bright",
+            "energy",
+            "low",
+            "quiet"
+          ]
+        },
+        "actual_nutrition": {
+          "$ref": "#/$defs/nutrition"
+        },
+        "nutrition_target": {
+          "$ref": "#/$defs/nutrition"
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "training": {
+              "enum": [
+                "not_recorded",
+                "rest",
+                "incomplete",
+                "partial",
+                "all_finished"
+              ]
+            },
+            "intake": {
+              "enum": [
+                "recorded",
+                "not_recorded",
+                "excluded",
+                "partially_or_fully_logged"
+              ]
+            },
+            "weight": {
+              "enum": [
+                "recorded",
+                "not_recorded",
+                "excluded",
+                "partially_or_fully_logged"
+              ]
+            },
+            "mood": {
+              "enum": [
+                "recorded",
+                "not_recorded",
+                "excluded",
+                "partially_or_fully_logged"
+              ]
+            }
+          },
+          "required": [
+            "training",
+            "intake",
+            "weight",
+            "mood"
+          ],
+          "additionalProperties": false
+        },
+        "sessions_v2": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session_run_v2"
+          },
+          "maxItems": 20000
+        },
+        "scheduled_sessions_v2": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scheduled_session_v2"
+          },
+          "maxItems": 20000
+        },
+        "training_status": {
+          "$ref": "#/$defs/training_status_v2"
+        },
+        "planned_nutrition": {
+          "$ref": "#/$defs/nutrition"
+        },
+        "dinner_budget": {
+          "$ref": "#/$defs/budget_v2"
+        },
+        "actual_remaining": {
+          "$ref": "#/$defs/budget_v2"
+        },
+        "nutrition_incomplete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date",
+        "training",
+        "meals",
+        "coverage",
+        "sessions_v2",
+        "scheduled_sessions_v2",
+        "training_status",
+        "nutrition_incomplete"
+      ],
+      "additionalProperties": false
+    },
+    "v2_nutrition": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的千卡；null 表示未知"
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "每 basis 数量的克数；null 表示未知"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    },
+    "v2_mass": {
+      "type": "object",
+      "properties": {
+        "milligrams": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "milligrams"
+      ],
+      "additionalProperties": false,
+      "description": "整数毫克；1000000 mg=1 kg；最大1000 kg。"
+    },
+    "v2_quantity": {
+      "type": "object",
+      "properties": {
+        "milli": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "ml",
+            "piece"
+          ]
+        }
+      },
+      "required": [
+        "milli",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "description": "数量以 unit 的千分之一表示；1000=1 g、1 ml 或1个。计划中的 basis 和 quantity 必须大于0。"
+    },
+    "v2_food": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "raw",
+            "cooked",
+            "readyToEat"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/v2_quantity"
+        },
+        "nutrition": {
+          "$ref": "#/$defs/v2_nutrition"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "estimated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "state",
+        "basis",
+        "nutrition",
+        "source",
+        "estimated"
+      ],
+      "additionalProperties": false
+    },
+    "v2_ingredient": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "food": {
+          "$ref": "#/$defs/v2_food"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/v2_quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "inventory",
+            "external"
+          ]
+        },
+        "batch_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "id",
+        "food",
+        "quantity",
+        "source",
+        "batch_ids"
+      ],
+      "additionalProperties": false
+    },
+    "v2_reps_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "v2_seconds_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false
+    },
+    "v2_strength_set": {
+      "type": "object",
+      "properties": {
+        "reps": {
+          "$ref": "#/$defs/v2_reps_range"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/v2_mass"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rir": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rest_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1800
+        }
+      },
+      "required": [
+        "reps",
+        "weight",
+        "rir",
+        "rest_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "v2_strength": {
+      "type": "object",
+      "properties": {
+        "exercise_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "equipment": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "load_basis": {
+          "enum": [
+            "total",
+            "one_dumbbell",
+            "bodyweight",
+            "other"
+          ]
+        },
+        "sets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_strength_set"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "exercise_id",
+        "name",
+        "equipment",
+        "load_basis",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "v2_stage": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "intensity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "target_pace_sec_per_km": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 1800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "seconds",
+        "intensity"
+      ],
+      "additionalProperties": false
+    },
+    "v2_intervals": {
+      "type": "object",
+      "properties": {
+        "repeats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_stage"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "repeats",
+        "stages"
+      ],
+      "additionalProperties": false
+    },
+    "v2_cardio": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "duration_seconds": {
+          "$ref": "#/$defs/v2_seconds_range"
+        },
+        "distance_meters": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intensity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "intervals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/v2_intervals"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_pace_sec_per_km": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 1800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "duration_seconds",
+        "distance_meters",
+        "intensity",
+        "intervals"
+      ],
+      "additionalProperties": false
+    },
+    "v2_yoga_step": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "v2_yoga": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "duration_seconds": {
+          "$ref": "#/$defs/v2_seconds_range"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_yoga_step"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "name",
+        "duration_seconds",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "v2_meditation": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "duration_seconds": {
+          "$ref": "#/$defs/v2_seconds_range"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "name",
+        "duration_seconds",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "v2_item": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "phase": {
+              "enum": [
+                "warmup",
+                "main",
+                "cooldown"
+              ]
+            },
+            "type": {
+              "const": "strength"
+            },
+            "strength": {
+              "$ref": "#/$defs/v2_strength"
+            }
+          },
+          "required": [
+            "id",
+            "phase",
+            "type",
+            "strength"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "phase": {
+              "enum": [
+                "warmup",
+                "main",
+                "cooldown"
+              ]
+            },
+            "type": {
+              "const": "cardio"
+            },
+            "cardio": {
+              "$ref": "#/$defs/v2_cardio"
+            }
+          },
+          "required": [
+            "id",
+            "phase",
+            "type",
+            "cardio"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "phase": {
+              "enum": [
+                "warmup",
+                "main",
+                "cooldown"
+              ]
+            },
+            "type": {
+              "const": "yoga"
+            },
+            "yoga": {
+              "$ref": "#/$defs/v2_yoga"
+            }
+          },
+          "required": [
+            "id",
+            "phase",
+            "type",
+            "yoga"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "phase": {
+              "enum": [
+                "warmup",
+                "main",
+                "cooldown"
+              ]
+            },
+            "type": {
+              "const": "meditation"
+            },
+            "meditation": {
+              "$ref": "#/$defs/v2_meditation"
+            }
+          },
+          "required": [
+            "id",
+            "phase",
+            "type",
+            "meditation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "v2_session": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "planned_start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_item"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "planned_start",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "v2_training": {
+      "type": "object",
+      "properties": {
+        "anchor_date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "cycle_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sessions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/v2_session"
+                },
+                "minItems": 0,
+                "maxItems": 10
+              }
+            },
+            "required": [
+              "sessions"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 31
+        }
+      },
+      "required": [
+        "anchor_date",
+        "cycle_length",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "v2_option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_ingredient"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "v2_meal": {
+      "type": "object",
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            {
+              "const": "FLEXIBLE"
+            }
+          ],
+          "$comment": "FLEXIBLE is accepted by the app only for slot_id dinner"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_ingredient"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_option"
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
+        "selected_alternative_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "slot_id",
+        "title",
+        "time",
+        "items",
+        "alternatives",
+        "selected_alternative_id"
+      ],
+      "additionalProperties": false
+    },
+    "v2_targets": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    },
+    "v2_diet_day": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "targets": {
+          "$ref": "#/$defs/v2_targets"
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/v2_meal"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "date",
+        "targets",
+        "meals"
+      ],
+      "additionalProperties": false
+    },
+    "strength_actual_v2": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/mass"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reps": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rir": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "weight",
+        "reps",
+        "rir",
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "timed_actual_v2": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distance_meters": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "running_since": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "segment_start_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9223372036854775807
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "splits": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86400
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 20000
+        },
+        "paces": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 60,
+                "maximum": 1800
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 20000
+        },
+        "done": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 20000
+        },
+        "average_pace": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 1800
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seconds",
+        "distance_meters",
+        "completed",
+        "elapsed_ms",
+        "running_since"
+      ],
+      "additionalProperties": false
+    },
+    "item_actual_v2": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "strength"
+            },
+            "sets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/strength_actual_v2"
+              },
+              "maxItems": 20000
+            }
+          },
+          "required": [
+            "type",
+            "sets"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "cardio"
+            },
+            "record": {
+              "$ref": "#/$defs/timed_actual_v2"
+            }
+          },
+          "required": [
+            "type",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "yoga"
+            },
+            "record": {
+              "$ref": "#/$defs/timed_actual_v2"
+            }
+          },
+          "required": [
+            "type",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "meditation"
+            },
+            "record": {
+              "$ref": "#/$defs/timed_actual_v2"
+            }
+          },
+          "required": [
+            "type",
+            "record"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "session_run_v2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "scheduled_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "prescription": {
+          "$ref": "#/$defs/v2_session"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "finished"
+          ]
+        },
+        "started_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "finished_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "running_since": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 49
+        },
+        "rest_until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "actual": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item_actual_v2"
+          },
+          "maxItems": 20000
+        },
+        "feel": {
+          "enum": [
+            "easy",
+            "steady",
+            "hard",
+            "loose",
+            "tight"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "scheduled_id",
+        "date",
+        "timezone",
+        "prescription",
+        "status",
+        "started_at",
+        "elapsed_ms",
+        "index",
+        "actual"
+      ],
+      "additionalProperties": false
+    },
+    "scheduled_session_v2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "prescription": {
+          "$ref": "#/$defs/v2_session"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "active",
+            "suspended",
+            "finished"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "prescription",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "training_status_v2": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "not_recorded",
+            "rest",
+            "incomplete",
+            "partial",
+            "all_finished"
+          ]
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "finished": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      },
+      "required": [
+        "state",
+        "total",
+        "finished"
+      ],
+      "additionalProperties": false
+    },
+    "budget_v2": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protein": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carbs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kcal",
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "type": {
+      "const": "prp_week_report"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "app_version": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "to": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "timezone"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "string",
+      "maxLength": 100000
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2000000
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/report_day"
+      },
+      "minItems": 1,
+      "maxItems": 366
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/batch"
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    },
+    "inventory_as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "exported_at",
+    "app_version",
+    "period",
+    "plans",
+    "days",
+    "inventory",
+    "inventory_as_of",
+    "note"
+  ],
+  "additionalProperties": false,
+  "$comment": "Days cover period.from..period.to inclusive (1–366 dates, user-selected). V2 always emits typed sessions, schedules and daily completion state; training retains legacy sessions. Dinner alternatives are metadata only; selected drafts and actual records are distinct. plans contains original versioned JSON strings."
+}

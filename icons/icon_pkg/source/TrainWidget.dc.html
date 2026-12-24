@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PRP Train 大号小组件</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#536b4c}a:hover{color:#34493e}
+</style>
+</helmet>
+<div style="width: 364px; height: 382px; box-sizing: border-box; padding: 16px; border-radius: 24px; background: {{t.bg}}; color: {{t.ink}}; font-family: Inter, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 16px">
+    <div style="display: flex; align-items: center; gap: 6px">
+      <svg viewBox="0 0 1024 1024" width="16" height="16" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#536b4c"/><path d="M512 200 L824 512 L512 824 L200 512 Z" fill="none" stroke="#e0e8ce" stroke-width="80" stroke-linejoin="round"/><path d="M512 384 L640 512 L512 640 L384 512 Z" fill="#fffefa"/></svg>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 2px">TRAIN</span>
+    </div>
+    <span style="font-size: 11px; color: {{t.muted}}">周五 · 11月20日</span>
+  </div>
+
+  <a href="#start" style="display: flex; justify-content: space-between; align-items: center; background: {{t.card}}; color: #fffefa; border-radius: 16px; padding: 12px 14px; text-decoration: none">
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 9px; letter-spacing: 1.6px; color: #e0e8ce; font-weight: 600">TODAY · STRENGTH</span>
+      <strong style="font-size: 20px; font-weight: 600; line-height: 1.1">Push</strong>
+      <span style="font-size: 10px; color: #e0e8ce">胸 · 肩 · 三头 · 55 min · 9 组</span>
+    </div>
+    <span style="display: flex; align-items: center; gap: 4px; background: #e0e8ce; color: #34493e; border-radius: 999px; padding: 8px 13px; font-size: 12px; font-weight: 600">开始
+      <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="#34493e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+
+  <div style="display: flex; flex-direction: column">
+    <sc-for list="{{exercises}}" as="e" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid {{t.line}}">
+        <span style="width: 22px; height: 22px; border-radius: 7px; background: {{t.tile}}; display: grid; place-items: center; font-size: 10px; font-weight: 600; flex: none">{{e.n}}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{e.name}}</span>
+          <span style="font-size: 10px; color: {{t.muted}}">上次 {{e.last}} · PR {{e.pr}}</span>
+        </span>
+        <span style="font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap">{{e.target}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 10px; font-weight: 600; letter-spacing: 1px; color: {{t.muted}}">本周</span>
+      <span style="font-size: 10px; color: {{t.muted}}">已完成 2 / 6</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+      <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 10px; background: {{d.bg}}; color: {{d.fg}}">
+          <span style="font-size: 9px; opacity: 0.8">{{d.dow}}</span>
+          <strong style="font-size: 11px; font-weight: 600; line-height: 1">{{d.mark}}</strong>
+          <span style="font-size: 9px; white-space: nowrap">{{d.title}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":364,"height":382}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg: '#1c2520', ink: '#eef2e8', muted: '#a9b4a8', card: '#34493e', tile: '#28332c', line: '#2c3a32', doneBg: '#3d5246', doneFg: '#e0e8ce', todayBg: '#e0e8ce', todayFg: '#1c2520' }
+      : { bg: '#fffefa', ink: '#34493e', muted: '#5f6a5d', card: '#536b4c', tile: '#ecefe5', line: '#e4e7de', doneBg: '#e0e8ce', doneFg: '#34493e', todayBg: '#536b4c', todayFg: '#fffefa' };
+    const day = (dow, mark, title, kind) => ({
+      dow, mark, title,
+      bg: kind === 'done' ? t.doneBg : kind === 'today' ? t.todayBg : t.tile,
+      fg: kind === 'done' ? t.doneFg : kind === 'today' ? t.todayFg : t.muted
+    });
+    return {
+      t,
+      exercises: [
+        { n: '1', name: '杠铃卧推', target: '3 × 10 · 40 kg', last: '40×9', pr: '45×6' },
+        { n: '2', name: '上斜哑铃卧推', target: '3 × 12 · 16 kg', last: '16×11', pr: '18×6' },
+        { n: '3', name: '绳索夹胸', target: '3 × 15 · 10 kg', last: '10×14', pr: '12.5×6' }
+      ],
+      week: [
+        day('一', '✓', 'Yoga', 'done'),
+        day('二', '✓', 'Legs', 'done'),
+        day('三', '·', '休息', 'rest'),
+        day('四', '·', '休息', 'rest'),
+        day('五', '20', 'Push', 'today'),
+        day('六', '21', 'Pull', 'next'),
+        day('日', '22', 'Legs', 'next')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

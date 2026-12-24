@@ -1,0 +1,2097 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project PRP.xcodeproj -scheme PRP -destination "platform=iOS Simulator,id=1B0745DC-83EC-4F2B-A54D-34F1CE79DA63" -derivedDataPath .build-contract -parallel-testing-enabled NO test
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'PRPUITests' in project 'PRP'
+        ➜ Explicit dependency on target 'PRP' in project 'PRP'
+    Target 'PRPTests' in project 'PRP'
+        ➜ Explicit dependency on target 'PRP' in project 'PRP'
+    Target 'PRP' in project 'PRP' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache
+    cd /Users/tot/Documents/Dev/PRP/PRP.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/tot/Documents/Dev/PRP/.build-contract/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-6cfe768891a92b912361537c460fe42b.sdkstatcache
+
+2026-11-20 13:05:13.397739+0800 PRP[37239:805139] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-11-20 13:05:13.523354+0800 PRP[37239:805138] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'All tests' started at 2026-11-20 13:05:13.681.
+Test Suite 'PRPTests.xctest' started at 2026-11-20 13:05:13.682.
+Test Suite 'BackupTests' started at 2026-11-20 13:05:13.682.
+Test Case '-[PRPTests.BackupTests testBackupRestoreEquivalenceAndFailedReplacementRollback]' started.
+Test Case '-[PRPTests.BackupTests testBackupRestoreEquivalenceAndFailedReplacementRollback]' passed (0.141 seconds).
+Test Case '-[PRPTests.BackupTests testInterruptedRestoreMarkerRecoversOriginalAtStartup]' started.
+Test Case '-[PRPTests.BackupTests testInterruptedRestoreMarkerRecoversOriginalAtStartup]' passed (0.031 seconds).
+Test Case '-[PRPTests.BackupTests testInvalidRestoreAndFutureSchemaLeaveOriginalUntouched]' started.
+Test Case '-[PRPTests.BackupTests testInvalidRestoreAndFutureSchemaLeaveOriginalUntouched]' passed (0.039 seconds).
+Test Case '-[PRPTests.BackupTests testRealPriorSchemaUpgradePreservesTrainingMealsBatchesAndBody]' started.
+Test Case '-[PRPTests.BackupTests testRealPriorSchemaUpgradePreservesTrainingMealsBatchesAndBody]' passed (0.028 seconds).
+Test Suite 'BackupTests' passed at 2026-11-20 13:05:13.921.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.239 (0.240) seconds
+Test Suite 'BodyTests' started at 2026-11-20 13:05:13.921.
+Test Case '-[PRPTests.BodyTests testDatedUpsertDeletionRelaunchAndCanonicalUnits]' started.
+Test Case '-[PRPTests.BodyTests testDatedUpsertDeletionRelaunchAndCanonicalUnits]' passed (0.016 seconds).
+Test Suite 'BodyTests' passed at 2026-11-20 13:05:13.938.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+Test Suite 'DietTests' started at 2026-11-20 13:05:13.938.
+Test Case '-[PRPTests.DietTests testDraftDinnerBudgetAndUnknownNutrition]' started.
+Test Case '-[PRPTests.DietTests testDraftDinnerBudgetAndUnknownNutrition]' passed (0.011 seconds).
+Test Case '-[PRPTests.DietTests testExplicitExternalSourceNeverConsumesStock]' started.
+Test Case '-[PRPTests.DietTests testExplicitExternalSourceNeverConsumesStock]' passed (0.009 seconds).
+Test Case '-[PRPTests.DietTests testHistoricalBatchReferenceSurvivesCatalogNutritionUpdate]' started.
+Test Case '-[PRPTests.DietTests testHistoricalBatchReferenceSurvivesCatalogNutritionUpdate]' passed (0.009 seconds).
+Test Case '-[PRPTests.DietTests testLogUpdateUndoAreAtomicIdempotentAndKeepProvenance]' started.
+Test Case '-[PRPTests.DietTests testLogUpdateUndoAreAtomicIdempotentAndKeepProvenance]' passed (0.016 seconds).
+Test Suite 'DietTests' passed at 2026-11-20 13:05:13.984.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.045 (0.046) seconds
+Test Suite 'ExchangeTests' started at 2026-11-20 13:05:13.984.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' started.
+Test Case '-[PRPTests.ExchangeTests testCompletePlanDecodeApplyDuplicateConflictAndProtectedHistory]' passed (0.037 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' started.
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleHeaderAndBusinessBoundaries]' passed (0.030 seconds).
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' started.
+FIRST_IMPORT_PASS: empty temporary SQLite; counts=[1, 1, 1, 2, 7, 35, 0, 0, 0]; foreign_keys=OK; duplicate=no-op; clock=2026-11-18 Asia/Shanghai
+Test Case '-[PRPTests.ExchangeTests testDeliveredExampleImportsIntoEmptyDatabase]' passed (0.023 seconds).
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' started.
+Test Case '-[PRPTests.ExchangeTests testInvalidInputsAndStalePreviewDoNotMutate]' passed (0.036 seconds).
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' started.
+Test Case '-[PRPTests.ExchangeTests testWeeklyReportCoverageDatesAndInventorySnapshot]' passed (0.042 seconds).
+Test Suite 'ExchangeTests' passed at 2026-11-20 13:05:14.152.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.167 (0.168) seconds
+Test Suite 'FoundationTests' started at 2026-11-20 13:05:14.152.
+Test Case '-[PRPTests.FoundationTests testCorruptDatabaseIsNotDeletedOrReseeded]' started.
+2026-11-20 13:05:14.153290+0800 PRP[37239:804954] [logging] file is not a database in "PRAGMA journal_mode = WAL"
+Test Case '-[PRPTests.FoundationTests testCorruptDatabaseIsNotDeletedOrReseeded]' passed (0.001 seconds).
+Test Case '-[PRPTests.FoundationTests testDatesKeepBusinessDateAcrossTimezoneChanges]' started.
+Test Case '-[PRPTests.FoundationTests testDatesKeepBusinessDateAcrossTimezoneChanges]' passed (0.001 seconds).
+Test Case '-[PRPTests.FoundationTests testMassRoundTripAndDisplayDoesNotMutateStorage]' started.
+Test Case '-[PRPTests.FoundationTests testMassRoundTripAndDisplayDoesNotMutateStorage]' passed (0.024 seconds).
+Test Case '-[PRPTests.FoundationTests testMigrationFailurePreservesOriginalAndBacksUp]' started.
+2026-11-20 13:05:14.184480+0800 PRP[37239:805139] [logging] near "INVALID": syntax error in "INVALID SQL"
+Test Case '-[PRPTests.FoundationTests testMigrationFailurePreservesOriginalAndBacksUp]' passed (0.014 seconds).
+Test Case '-[PRPTests.FoundationTests testPersistenceConstraintsRollbackAndSnapshot]' started.
+Test Case '-[PRPTests.FoundationTests testPersistenceConstraintsRollbackAndSnapshot]' passed (0.013 seconds).
+Test Case '-[PRPTests.FoundationTests testUnknownNutritionAndFractionalQuantities]' started.
+Test Case '-[PRPTests.FoundationTests testUnknownNutritionAndFractionalQuantities]' passed (0.000 seconds).
+Test Suite 'FoundationTests' passed at 2026-11-20 13:05:14.207.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.053 (0.054) seconds
+Test Suite 'HomeTests' started at 2026-11-20 13:05:14.207.
+Test Case '-[PRPTests.HomeTests testMoodAndTabPersistAndNewDayIsEmpty]' started.
+Test Case '-[PRPTests.HomeTests testMoodAndTabPersistAndNewDayIsEmpty]' passed (0.009 seconds).
+Test Case '-[PRPTests.HomeTests testPINSetupVerificationAndCannotOverwrite]' started.
+Test Case '-[PRPTests.HomeTests testPINSetupVerificationAndCannotOverwrite]' passed (0.039 seconds).
+Test Suite 'HomeTests' passed at 2026-11-20 13:05:14.255.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.047 (0.048) seconds
+Test Suite 'MineTests' started at 2026-11-20 13:05:14.255.
+Test Case '-[PRPTests.MineTests testClearLevelsAndBackupIncludeMineData]' started.
+Test Case '-[PRPTests.MineTests testClearLevelsAndBackupIncludeMineData]' passed (0.136 seconds).
+Test Case '-[PRPTests.MineTests testFoodLibraryCustomFoodsAndSavedMeals]' started.
+Test Case '-[PRPTests.MineTests testFoodLibraryCustomFoodsAndSavedMeals]' passed (0.056 seconds).
+Test Case '-[PRPTests.MineTests testHistoryListDetailAndDeleteRestoresSchedule]' started.
+Test Case '-[PRPTests.MineTests testHistoryListDetailAndDeleteRestoresSchedule]' passed (0.092 seconds).
+Test Case '-[PRPTests.MineTests testLibrarySyncEditDeleteAndRecords]' started.
+Test Case '-[PRPTests.MineTests testLibrarySyncEditDeleteAndRecords]' passed (0.099 seconds).
+Test Suite 'MineTests' passed at 2026-11-20 13:05:14.638.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.382 (0.383) seconds
+Test Suite 'PlanV2Tests' started at 2026-11-20 13:05:14.638.
+Test Case '-[PRPTests.PlanV2Tests testDailyDietUnknownPortionsDinnerSelectionAndInventoryIdempotence]' started.
+Test Case '-[PRPTests.PlanV2Tests testDailyDietUnknownPortionsDinnerSelectionAndInventoryIdempotence]' passed (0.056 seconds).
+Test Case '-[PRPTests.PlanV2Tests testDateRangeImportOverwritesRecordsOnlyAfterConfirmation]' started.
+Test Case '-[PRPTests.PlanV2Tests testDateRangeImportOverwritesRecordsOnlyAfterConfirmation]' passed (0.252 seconds).
+Test Case '-[PRPTests.PlanV2Tests testHealthClearAllRemovesTrainDietAndBodyButKeepsMoodProfileAndSnapshot]' started.
+Test Case '-[PRPTests.PlanV2Tests testHealthClearAllRemovesTrainDietAndBodyButKeepsMoodProfileAndSnapshot]' passed (0.094 seconds).
+Test Case '-[PRPTests.PlanV2Tests testIndependentSessionsMixedNavigationTimingRestartAndFinish]' started.
+Test Case '-[PRPTests.PlanV2Tests testIndependentSessionsMixedNavigationTimingRestartAndFinish]' passed (0.060 seconds).
+Test Case '-[PRPTests.PlanV2Tests testPastFileImportsOnlySelectedDatesAndReportUsesAnyRange]' started.
+Test Case '-[PRPTests.PlanV2Tests testPastFileImportsOnlySelectedDatesAndReportUsesAnyRange]' passed (0.069 seconds).
+Test Case '-[PRPTests.PlanV2Tests testSchema6UpgradeAndFailedMigrationPreserveRecords]' started.
+2026-11-20 13:05:15.255062+0800 PRP[37239:805132] [logging] near "THIS": syntax error in "THIS IS NOT SQL"
+Test Case '-[PRPTests.PlanV2Tests testSchema6UpgradeAndFailedMigrationPreserveRecords]' passed (0.087 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV1AdaptationHashDuplicateAndStableIDs]' started.
+Test Case '-[PRPTests.PlanV2Tests testV1AdaptationHashDuplicateAndStableIDs]' passed (0.062 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV2NullZeroRangesIntervalsYogaAndExactParser]' started.
+Test Case '-[PRPTests.PlanV2Tests testV2NullZeroRangesIntervalsYogaAndExactParser]' passed (0.125 seconds).
+Test Case '-[PRPTests.PlanV2Tests testV2ReportBackupRestoreAndFailureRollback]' started.
+Test Case '-[PRPTests.PlanV2Tests testV2ReportBackupRestoreAndFailureRollback]' passed (0.153 seconds).
+Test Suite 'PlanV2Tests' passed at 2026-11-20 13:05:15.599.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.959 (0.961) seconds
+Test Suite 'SessionStepsTests' started at 2026-11-20 13:05:15.599.
+Test Case '-[PRPTests.SessionStepsTests testClearImportedOnlyKeepsRecordsInventoryAndWeight]' started.
+Test Case '-[PRPTests.SessionStepsTests testClearImportedOnlyKeepsRecordsInventoryAndWeight]' passed (0.116 seconds).
+Test Case '-[PRPTests.SessionStepsTests testDinnerSuggestionFillsBudgetFromChosenFoodsOnly]' started.
+Test Case '-[PRPTests.SessionStepsTests testDinnerSuggestionFillsBudgetFromChosenFoodsOnly]' passed (0.001 seconds).
+Test Case '-[PRPTests.SessionStepsTests testOptionalPlanFieldsAreAdditiveAndKeepHashes]' started.
+Test Case '-[PRPTests.SessionStepsTests testOptionalPlanFieldsAreAdditiveAndKeepHashes]' passed (0.091 seconds).
+Test Case '-[PRPTests.SessionStepsTests testPaceUnitsParseAndDisplayWithoutDrift]' started.
+Test Case '-[PRPTests.SessionStepsTests testPaceUnitsParseAndDisplayWithoutDrift]' passed (0.001 seconds).
+Test Case '-[PRPTests.SessionStepsTests testSegmentPagesSplitsPausePacesAndFeel]' started.
+Test Case '-[PRPTests.SessionStepsTests testSegmentPagesSplitsPausePacesAndFeel]' passed (0.101 seconds).
+Test Suite 'SessionStepsTests' passed at 2026-11-20 13:05:15.911.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.311 (0.312) seconds
+Test Suite 'ShoppingTests' started at 2026-11-20 13:05:15.911.
+Test Case '-[PRPTests.ShoppingTests testManualRawQuantitiesRemainSeparateAndCorrectable]' started.
+Test Case '-[PRPTests.ShoppingTests testManualRawQuantitiesRemainSeparateAndCorrectable]' passed (0.007 seconds).
+Test Suite 'ShoppingTests' passed at 2026-11-20 13:05:15.919.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'SmokeTests' started at 2026-11-20 13:05:15.919.
+Test Case '-[PRPTests.SmokeTests testAppModuleLoads]' started.
+Test Case '-[PRPTests.SmokeTests testAppModuleLoads]' passed (0.001 seconds).
+Test Suite 'SmokeTests' passed at 2026-11-20 13:05:15.921.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'TrainingTests' started at 2026-11-20 13:05:15.921.
+Test Case '-[PRPTests.TrainingTests testCycleIsDateDrivenAcrossMissedDays]' started.
+Test Case '-[PRPTests.TrainingTests testCycleIsDateDrivenAcrossMissedDays]' passed (0.001 seconds).
+Test Case '-[PRPTests.TrainingTests testRelaunchRestDeadlineAndClockReview]' started.
+Test Case '-[PRPTests.TrainingTests testRelaunchRestDeadlineAndClockReview]' passed (0.020 seconds).
+Test Case '-[PRPTests.TrainingTests testSessionLifecycleIdempotencyHistoryAndSnapshots]' started.
+Test Case '-[PRPTests.TrainingTests testSessionLifecycleIdempotencyHistoryAndSnapshots]' passed (0.020 seconds).
+Test Suite 'TrainingTests' passed at 2026-11-20 13:05:15.963.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.042 (0.042) seconds
+Test Suite 'PRPTests.xctest' passed at 2026-11-20 13:05:15.963.
+	 Executed 45 tests, with 0 failures (0 unexpected) in 2.270 (2.281) seconds
+Test Suite 'All tests' passed at 2026-11-20 13:05:15.963.
+	 Executed 45 tests, with 0 failures (0 unexpected) in 2.270 (2.282) seconds
+2026-11-20 13:05:16.719314+0800 PRPUITests-Runner[37290:805386] [Default] Running tests...
+objc[37290]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106e44310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106300398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-11-20 13:05:18.886.
+Test Suite 'PRPUITests.xctest' started at 2026-11-20 13:05:18.886.
+Test Suite 'LaunchTests' started at 2026-11-20 13:05:18.886.
+Test Case '-[PRPUITests.LaunchTests testImportByDatesOverwriteConfirmationAndClear]' started.
+    t =     0.00s Start Test at 2026-11-20 13:05:18.886
+    t =     0.26s Set Up
+    t =     0.26s Open com.personal.prp
+    t =     0.26s     Launch com.personal.prp
+2026-11-20 13:05:19.439 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:05:19.439 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.77s         Setting up automation session
+    t =     1.28s         Wait for com.personal.prp to idle
+    t =     2.42s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.45s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.45s         Checking existence of `"pin.input" SecureTextField`
+    t =     3.54s Tap "pin.input" SecureTextField
+    t =     3.54s     Wait for com.personal.prp to idle
+    t =     3.54s     Find the "pin.input" SecureTextField
+    t =     3.55s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     3.56s     Synthesize event
+    t =     3.96s     Wait for com.personal.prp to idle
+    t =     3.99s Type '<redacted>' into "pin.input" SecureTextField
+    t =     3.99s     Wait for com.personal.prp to idle
+    t =     4.36s     Find the "pin.input" SecureTextField
+    t =     4.38s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.41s     Synthesize event
+    t =     4.68s     Wait for com.personal.prp to idle
+    t =     4.69s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     5.72s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     5.72s         Checking existence of `"再次输入" StaticText`
+    t =     5.74s Tap "pin.input" SecureTextField
+    t =     5.74s     Wait for com.personal.prp to idle
+    t =     5.74s     Find the "pin.input" SecureTextField
+    t =     5.75s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     5.77s     Synthesize event
+    t =     6.06s     Wait for com.personal.prp to idle
+    t =     6.06s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.06s     Wait for com.personal.prp to idle
+    t =     6.19s     Find the "pin.input" SecureTextField
+    t =     6.24s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.27s     Synthesize event
+    t =     6.54s     Wait for com.personal.prp to idle
+    t =     6.83s Waiting 5.0s for "health.import" Button to exist
+    t =     7.91s     Checking `Expect predicate `existsNoRetry == 1` for object "health.import" Button`
+    t =     7.91s         Checking existence of `"health.import" Button`
+    t =     7.95s Find the "mind.import" Button
+    t =     7.96s Find the "connect.clear" Button
+    t =     7.98s Find the Target Application 'com.personal.prp'
+    t =     8.08s Added attachment named 'Home tiles'
+    t =     8.08s Find the "health.import" Button
+    t =     8.10s Tap "health.import" Button
+    t =     8.10s     Wait for com.personal.prp to idle
+    t =     8.11s     Find the "health.import" Button
+    t =     8.14s     Check for interrupting elements affecting "health.import" Button
+    t =     8.18s     Synthesize event
+    t =     8.46s     Wait for com.personal.prp to idle
+    t =     8.55s Waiting 5.0s for "import.next" Button to exist
+    t =     9.59s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =     9.59s         Checking existence of `"import.next" Button`
+    t =     9.61s Tap "import.next" Button
+    t =     9.61s     Wait for com.personal.prp to idle
+    t =     9.61s     Find the "import.next" Button
+    t =     9.62s     Check for interrupting elements affecting "import.next" Button
+    t =     9.64s     Synthesize event
+    t =     9.93s     Wait for com.personal.prp to idle
+    t =     9.94s Waiting 10.0s for "import.apply" Button to exist
+    t =    10.97s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    10.97s         Checking existence of `"import.apply" Button`
+    t =    10.99s Find the Target Application 'com.personal.prp'
+    t =    11.07s Added attachment named 'Import page'
+    t =    11.07s Tap "import.apply" Button
+    t =    11.07s     Wait for com.personal.prp to idle
+    t =    11.07s     Find the "import.apply" Button
+    t =    11.08s     Check for interrupting elements affecting "import.apply" Button
+    t =    11.10s     Synthesize event
+    t =    11.39s     Wait for com.personal.prp to idle
+    t =    11.39s Waiting 5.0s for StaticText (First Match) to exist
+    t =    12.42s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    12.42s         Checking existence of `StaticText (First Match)`
+    t =    12.46s Tap "import.done" Button
+    t =    12.46s     Wait for com.personal.prp to idle
+    t =    12.46s     Find the "import.done" Button
+    t =    12.47s     Check for interrupting elements affecting "import.done" Button
+    t =    12.49s     Synthesize event
+    t =    12.49s         Scroll element to visible
+    t =    12.50s         Find the "import.done" Button
+    t =    12.51s         Computed hit point {201, 793.99999999999989} after scrolling to visible
+    t =    12.79s     Wait for com.personal.prp to idle
+    t =    12.79s Checking existence of `"tab.Train" Button`
+    t =    12.81s Checking existence of `"nav.home" Button`
+    t =    12.82s Checking existence of `"io.back" Button`
+    t =    12.83s Waiting 5.0s for "tile.health" Button to exist
+    t =    13.86s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    13.86s         Checking existence of `"tile.health" Button`
+    t =    13.88s Waiting 5.0s for "tile.health" Button to exist
+    t =    14.91s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    14.91s         Checking existence of `"tile.health" Button`
+    t =    14.92s Tap "tile.health" Button
+    t =    14.92s     Wait for com.personal.prp to idle
+    t =    14.92s     Find the "tile.health" Button
+    t =    14.93s     Check for interrupting elements affecting "tile.health" Button
+    t =    14.94s     Synthesize event
+    t =    15.23s     Wait for com.personal.prp to idle
+    t =    15.23s Waiting 5.0s for "tab.Train" Button to exist
+    t =    16.26s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    16.26s         Checking existence of `"tab.Train" Button`
+    t =    16.28s Find the "tab.Train" Button
+    t =    16.29s Tap "tab.Train" Button
+    t =    16.29s     Wait for com.personal.prp to idle
+    t =    16.30s     Find the "tab.Train" Button
+    t =    16.31s     Check for interrupting elements affecting "tab.Train" Button
+    t =    16.33s     Synthesize event
+    t =    16.63s     Wait for com.personal.prp to idle
+    t =    16.65s Waiting 5.0s for Button (First Match) to exist
+    t =    17.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.69s         Checking existence of `Button (First Match)`
+    t =    17.72s Tap "tab.Diet" Button
+    t =    17.72s     Wait for com.personal.prp to idle
+    t =    17.73s     Find the "tab.Diet" Button
+    t =    17.75s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    17.78s     Synthesize event
+    t =    18.07s     Wait for com.personal.prp to idle
+    t =    18.07s Waiting 5.0s for "Breakfast" StaticText to exist
+    t =    19.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Breakfast" StaticText`
+    t =    19.11s         Checking existence of `"Breakfast" StaticText`
+    t =    19.16s Checking existence of `"nav.home" Button`
+    t =    19.19s Tap "nav.home" Button
+    t =    19.19s     Wait for com.personal.prp to idle
+    t =    19.19s     Find the "nav.home" Button
+    t =    19.22s     Check for interrupting elements affecting "nav.home" Button
+    t =    19.24s     Synthesize event
+    t =    19.62s     Wait for com.personal.prp to idle
+    t =    19.63s Waiting 5.0s for "tile.health" Button to exist
+    t =    20.66s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    20.66s         Checking existence of `"tile.health" Button`
+    t =    20.68s Tap "health.import" Button
+    t =    20.68s     Wait for com.personal.prp to idle
+    t =    20.68s     Find the "health.import" Button
+    t =    20.69s     Check for interrupting elements affecting "health.import" Button
+    t =    20.71s     Synthesize event
+    t =    21.00s     Wait for com.personal.prp to idle
+    t =    21.00s Waiting 5.0s for "import.next" Button to exist
+    t =    22.03s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =    22.03s         Checking existence of `"import.next" Button`
+    t =    22.05s Tap "import.next" Button
+    t =    22.05s     Wait for com.personal.prp to idle
+    t =    22.06s     Find the "import.next" Button
+    t =    22.07s     Check for interrupting elements affecting "import.next" Button
+    t =    22.09s     Synthesize event
+    t =    22.37s     Wait for com.personal.prp to idle
+    t =    22.38s Waiting 10.0s for "import.apply" Button to exist
+    t =    23.41s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    23.42s         Checking existence of `"import.apply" Button`
+    t =    23.44s Find the Target Application 'com.personal.prp'
+    t =    23.51s Added attachment named 'Import page'
+    t =    23.51s Tap "import.apply" Button
+    t =    23.51s     Wait for com.personal.prp to idle
+    t =    23.52s     Find the "import.apply" Button
+    t =    23.53s     Check for interrupting elements affecting "import.apply" Button
+    t =    23.54s     Synthesize event
+    t =    23.55s         Scroll element to visible
+    t =    23.55s         Find the "import.apply" Button
+    t =    23.56s         Computed hit point {201, 794} after scrolling to visible
+    t =    23.84s     Wait for com.personal.prp to idle
+    t =    23.85s Waiting 5.0s for "覆盖并导入" Button to exist
+    t =    24.88s     Checking `Expect predicate `existsNoRetry == 1` for object "覆盖并导入" Button`
+    t =    24.88s         Checking existence of `"覆盖并导入" Button`
+    t =    24.91s Tap "覆盖并导入" Button
+    t =    24.91s     Wait for com.personal.prp to idle
+    t =    24.91s     Find the "覆盖并导入" Button
+    t =    24.93s     Check for interrupting elements affecting "import.overwrite" Button
+    t =    24.95s     Synthesize event
+    t =    25.24s     Wait for com.personal.prp to idle
+    t =    25.25s Waiting 5.0s for StaticText (First Match) to exist
+    t =    26.28s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    26.28s         Checking existence of `StaticText (First Match)`
+    t =    26.31s Tap "import.done" Button
+    t =    26.31s     Wait for com.personal.prp to idle
+    t =    26.31s     Find the "import.done" Button
+    t =    26.32s     Check for interrupting elements affecting "import.done" Button
+    t =    26.34s     Synthesize event
+    t =    26.63s     Wait for com.personal.prp to idle
+    t =    26.63s Checking existence of `"nav.home" Button`
+    t =    26.66s Checking existence of `"io.back" Button`
+    t =    26.67s Waiting 5.0s for "tile.health" Button to exist
+    t =    27.70s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    27.70s         Checking existence of `"tile.health" Button`
+    t =    27.73s Tap "health.clear" Button
+    t =    27.73s     Wait for com.personal.prp to idle
+    t =    27.73s     Find the "health.clear" Button
+    t =    27.75s     Check for interrupting elements affecting "health.clear" Button
+    t =    27.76s     Synthesize event
+    t =    28.05s     Wait for com.personal.prp to idle
+    t =    28.05s Waiting 5.0s for "Clear Health data?" StaticText to exist
+    t =    29.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Clear Health data?" StaticText`
+    t =    29.08s         Checking existence of `"Clear Health data?" StaticText`
+    t =    29.12s Checking existence of `"clear.records" Button`
+    t =    29.14s Find the Target Application 'com.personal.prp'
+    t =    29.22s Added attachment named 'Clear dialog'
+    t =    29.22s Tap "health.clear.confirm" Button
+    t =    29.22s     Wait for com.personal.prp to idle
+    t =    29.22s     Find the "health.clear.confirm" Button
+    t =    29.23s     Check for interrupting elements affecting "health.clear.confirm" Button
+    t =    29.25s     Synthesize event
+    t =    29.54s     Wait for com.personal.prp to idle
+    t =    29.54s Checking existence of `"tab.Diet" Button`
+    t =    29.57s Checking existence of `"nav.home" Button`
+    t =    29.58s Checking existence of `"io.back" Button`
+    t =    29.59s Waiting 5.0s for "tile.health" Button to exist
+    t =    30.62s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    30.62s         Checking existence of `"tile.health" Button`
+    t =    30.65s Waiting 5.0s for "tile.health" Button to exist
+    t =    31.68s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    31.68s         Checking existence of `"tile.health" Button`
+    t =    31.71s Tap "tile.health" Button
+    t =    31.71s     Wait for com.personal.prp to idle
+    t =    31.72s     Find the "tile.health" Button
+    t =    31.73s     Check for interrupting elements affecting "tile.health" Button
+    t =    31.75s     Synthesize event
+    t =    32.04s     Wait for com.personal.prp to idle
+    t =    32.04s Waiting 5.0s for "tab.Train" Button to exist
+    t =    33.07s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    33.07s         Checking existence of `"tab.Train" Button`
+    t =    33.10s Tap "tab.Diet" Button
+    t =    33.10s     Wait for com.personal.prp to idle
+    t =    33.10s     Find the "tab.Diet" Button
+    t =    33.11s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    33.13s     Synthesize event
+    t =    33.42s     Wait for com.personal.prp to idle
+    t =    33.42s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    34.43s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    34.43s         Checking existence of `"No meal plan" StaticText`
+    t =    34.46s Tear Down
+Test Case '-[PRPUITests.LaunchTests testImportByDatesOverwriteConfirmationAndClear]' passed (34.707 seconds).
+Test Case '-[PRPUITests.LaunchTests testLaunch]' started.
+    t =     0.00s Start Test at 2026-11-20 13:05:53.596
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:37309
+2026-11-20 13:05:54.741 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:05:54.742 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.36s         Setting up automation session
+    t =     2.16s         Wait for com.personal.prp to idle
+    t =     3.39s Waiting 10.0s for "prp.wordmark" StaticText to exist
+    t =     4.40s     Checking `Expect predicate `existsNoRetry == 1` for object "prp.wordmark" StaticText`
+    t =     4.40s         Checking existence of `"prp.wordmark" StaticText`
+    t =     4.48s Tear Down
+Test Case '-[PRPUITests.LaunchTests testLaunch]' passed (4.706 seconds).
+Test Case '-[PRPUITests.LaunchTests testMealDraftLogUndo]' started.
+    t =     0.00s Start Test at 2026-11-20 13:05:58.303
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.02s         Terminate com.personal.prp:37511
+2026-11-20 13:05:59.372 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:05:59.372 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     1.76s         Wait for com.personal.prp to idle
+    t =     2.90s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.92s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.92s         Checking existence of `"pin.input" SecureTextField`
+    t =     3.97s Tap "pin.input" SecureTextField
+    t =     3.97s     Wait for com.personal.prp to idle
+    t =     3.97s     Find the "pin.input" SecureTextField
+    t =     3.98s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     3.99s     Synthesize event
+    t =     4.28s     Wait for com.personal.prp to idle
+    t =     4.37s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.37s     Wait for com.personal.prp to idle
+    t =     4.76s     Find the "pin.input" SecureTextField
+    t =     4.78s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.80s     Synthesize event
+    t =     5.07s     Wait for com.personal.prp to idle
+    t =     5.07s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.10s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.10s         Checking existence of `"再次输入" StaticText`
+    t =     6.12s Tap "pin.input" SecureTextField
+    t =     6.12s     Wait for com.personal.prp to idle
+    t =     6.12s     Find the "pin.input" SecureTextField
+    t =     6.14s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.15s     Synthesize event
+    t =     6.44s     Wait for com.personal.prp to idle
+    t =     6.44s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.44s     Wait for com.personal.prp to idle
+    t =     6.53s     Find the "pin.input" SecureTextField
+    t =     6.55s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.57s     Synthesize event
+    t =     6.84s     Wait for com.personal.prp to idle
+    t =     7.04s Waiting 5.0s for "tile.health" Button to exist
+    t =     8.07s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     8.07s         Checking existence of `"tile.health" Button`
+    t =     8.11s Checking existence of `"tab.Diet" Button`
+    t =     8.13s Checking existence of `"nav.home" Button`
+    t =     8.14s Checking existence of `"io.back" Button`
+    t =     8.15s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.17s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.18s         Checking existence of `"tile.health" Button`
+    t =     9.21s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.24s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.24s         Checking existence of `"tile.health" Button`
+    t =    10.27s Tap "tile.health" Button
+    t =    10.27s     Wait for com.personal.prp to idle
+    t =    10.27s     Find the "tile.health" Button
+    t =    10.29s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.31s     Synthesize event
+    t =    10.60s     Wait for com.personal.prp to idle
+    t =    10.61s Waiting 5.0s for "tab.Train" Button to exist
+    t =    11.65s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    11.65s         Checking existence of `"tab.Train" Button`
+    t =    11.70s Tap "tab.Diet" Button
+    t =    11.70s     Wait for com.personal.prp to idle
+    t =    11.70s     Find the "tab.Diet" Button
+    t =    11.72s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    11.73s     Synthesize event
+    t =    12.02s     Wait for com.personal.prp to idle
+    t =    12.02s Waiting 5.0s for "meal.edit.breakfast" Button to exist
+    t =    13.05s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.edit.breakfast" Button`
+    t =    13.05s         Checking existence of `"meal.edit.breakfast" Button`
+    t =    13.09s Tap "meal.edit.breakfast" Button
+    t =    13.09s     Wait for com.personal.prp to idle
+    t =    13.09s     Find the "meal.edit.breakfast" Button
+    t =    13.12s     Check for interrupting elements affecting "meal.edit.breakfast" Button
+    t =    13.13s     Synthesize event
+    t =    13.42s     Wait for com.personal.prp to idle
+    t =    13.43s Waiting 5.0s for "ingredient.Egg" TextField to exist
+    t =    14.46s     Checking `Expect predicate `existsNoRetry == 1` for object "ingredient.Egg" TextField`
+    t =    14.46s         Checking existence of `"ingredient.Egg" TextField`
+    t =    14.50s Tap "ingredient.Egg" TextField[0.95, 0.50]
+    t =    14.50s     Wait for com.personal.prp to idle
+    t =    14.51s     Find the "ingredient.Egg" TextField
+    t =    14.53s     Check for interrupting elements affecting "ingredient.Egg" TextField
+    t =    14.55s     Synthesize event
+    t =    14.55s         Find the "ingredient.Egg" TextField
+    t =    14.57s         Find the "ingredient.Egg" TextField
+    t =    14.60s         Find the "ingredient.Egg" TextField
+    t =    14.90s     Wait for com.personal.prp to idle
+    t =    15.17s Type '3' into "ingredient.Egg" TextField
+    t =    15.17s     Wait for com.personal.prp to idle
+    t =    15.55s     Find the "ingredient.Egg" TextField
+    t =    15.57s     Check for interrupting elements affecting "ingredient.Egg" TextField
+    t =    15.60s     Synthesize event
+    t =    15.83s     Wait for com.personal.prp to idle
+    t =    15.83s Tap "Save draft" Button
+    t =    15.84s     Wait for com.personal.prp to idle
+    t =    15.84s     Find the "Save draft" Button
+    t =    15.88s     Check for interrupting elements affecting "Save draft" Button
+    t =    15.90s     Synthesize event
+    t =    16.19s     Wait for com.personal.prp to idle
+    t =    16.19s Waiting 5.0s for "216 kcal" StaticText to exist
+    t =    17.22s     Checking `Expect predicate `existsNoRetry == 1` for object "216 kcal" StaticText`
+    t =    17.22s         Checking existence of `"216 kcal" StaticText`
+    t =    17.25s Tap "meal.log.breakfast" Button
+    t =    17.25s     Wait for com.personal.prp to idle
+    t =    17.25s     Find the "meal.log.breakfast" Button
+    t =    17.27s     Check for interrupting elements affecting "meal.log.breakfast" Button
+    t =    17.28s     Synthesize event
+    t =    17.57s     Wait for com.personal.prp to idle
+    t =    17.58s Waiting 5.0s for "✓ Logged" StaticText to exist
+    t =    18.60s     Checking `Expect predicate `existsNoRetry == 1` for object "✓ Logged" StaticText`
+    t =    18.60s         Checking existence of `"✓ Logged" StaticText`
+    t =    18.65s Tap "Undo" Button
+    t =    18.65s     Wait for com.personal.prp to idle
+    t =    18.65s     Find the "Undo" Button
+    t =    18.67s     Check for interrupting elements affecting "Undo" Button
+    t =    18.69s     Synthesize event
+    t =    18.98s     Wait for com.personal.prp to idle
+    t =    18.98s Waiting 5.0s for "meal.log.breakfast" Button to exist
+    t =    20.01s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.log.breakfast" Button`
+    t =    20.01s         Checking existence of `"meal.log.breakfast" Button`
+    t =    20.05s Checking existence of `"216 kcal" StaticText`
+    t =    20.09s Tear Down
+Test Case '-[PRPUITests.LaunchTests testMealDraftLogUndo]' passed (20.325 seconds).
+Test Case '-[PRPUITests.LaunchTests testMineLibraryHistoryDeleteAndSavedMeal]' started.
+    t =     0.00s Start Test at 2026-11-20 13:06:18.630
+    t =     0.04s Set Up
+    t =     0.04s Open com.personal.prp
+    t =     0.04s     Launch com.personal.prp
+    t =     0.04s         Terminate com.personal.prp:37551
+2026-11-20 13:06:19.740 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:06:19.740 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.32s         Setting up automation session
+    t =     1.88s         Wait for com.personal.prp to idle
+    t =     3.05s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.08s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.08s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.14s Tap "pin.input" SecureTextField
+    t =     4.14s     Wait for com.personal.prp to idle
+    t =     4.14s     Find the "pin.input" SecureTextField
+    t =     4.14s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.15s     Synthesize event
+    t =     4.43s     Wait for com.personal.prp to idle
+    t =     4.77s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.77s     Wait for com.personal.prp to idle
+    t =     4.78s     Find the "pin.input" SecureTextField
+    t =     4.80s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.81s     Synthesize event
+    t =     5.08s     Wait for com.personal.prp to idle
+    t =     5.08s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.11s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.11s         Checking existence of `"再次输入" StaticText`
+    t =     6.12s Tap "pin.input" SecureTextField
+    t =     6.12s     Wait for com.personal.prp to idle
+    t =     6.12s     Find the "pin.input" SecureTextField
+    t =     6.13s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.14s     Synthesize event
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.43s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.43s     Find the "pin.input" SecureTextField
+    t =     6.48s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.50s     Synthesize event
+    t =     6.77s     Wait for com.personal.prp to idle
+    t =     6.98s Waiting 5.0s for "tile.health" Button to exist
+    t =     8.00s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     8.00s         Checking existence of `"tile.health" Button`
+    t =     8.04s Checking existence of `"tab.Train" Button`
+    t =     8.06s Checking existence of `"tab.Train" Button`
+    t =     8.07s Checking existence of `"nav.home" Button`
+    t =     8.08s Checking existence of `"io.back" Button`
+    t =     8.09s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.11s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.11s         Checking existence of `"tile.health" Button`
+    t =     9.14s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.17s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.17s         Checking existence of `"tile.health" Button`
+    t =    10.20s Tap "tile.health" Button
+    t =    10.20s     Wait for com.personal.prp to idle
+    t =    10.20s     Find the "tile.health" Button
+    t =    10.22s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.24s     Synthesize event
+    t =    10.52s     Wait for com.personal.prp to idle
+    t =    10.52s Waiting 5.0s for "tab.Train" Button to exist
+    t =    11.55s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    11.56s         Checking existence of `"tab.Train" Button`
+    t =    11.60s Find the "tab.Train" Button
+    t =    11.62s Tap "tab.Train" Button
+    t =    11.62s     Wait for com.personal.prp to idle
+    t =    11.62s     Find the "tab.Train" Button
+    t =    11.64s     Check for interrupting elements affecting "tab.Train" Button
+    t =    11.66s     Synthesize event
+    t =    11.95s     Wait for com.personal.prp to idle
+    t =    11.95s Checking existence of `"nav.home" Button`
+    t =    11.98s Tap "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    11.98s     Wait for com.personal.prp to idle
+    t =    11.98s     Find the "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    12.00s     Check for interrupting elements affecting "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    12.02s     Synthesize event
+    t =    12.31s     Wait for com.personal.prp to idle
+    t =    12.74s Waiting 5.0s for "v2.finish" Button to exist
+    t =    13.76s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.finish" Button`
+    t =    13.76s         Checking existence of `"v2.finish" Button`
+    t =    13.81s Tap "v2.finish" Button
+    t =    13.81s     Wait for com.personal.prp to idle
+    t =    13.82s     Find the "v2.finish" Button
+    t =    13.84s     Check for interrupting elements affecting "v2.finish" Button
+    t =    13.86s     Synthesize event
+    t =    14.15s     Wait for com.personal.prp to idle
+    t =    14.15s Tap "Save" Button
+    t =    14.15s     Wait for com.personal.prp to idle
+    t =    14.15s     Find the "Save" Button
+    t =    14.19s     Check for interrupting elements affecting "Save" Button
+    t =    14.22s     Synthesize event
+    t =    14.51s     Wait for com.personal.prp to idle
+    t =    15.87s Checking `Expect predicate `label CONTAINS "1/2"` for object "v2.day.status" StaticText`
+    t =    15.87s     Find the "v2.day.status" StaticText
+    t =    15.91s Checking existence of `"tab.Mine" Button`
+    t =    16.04s Tap "tab.Mine" Button
+    t =    16.04s     Wait for com.personal.prp to idle
+    t =    16.05s     Find the "tab.Mine" Button
+    t =    16.07s     Check for interrupting elements affecting "tab.Mine" Button
+    t =    16.11s     Synthesize event
+    t =    16.40s     Wait for com.personal.prp to idle
+    t =    16.40s Waiting 5.0s for "lib.TEST · Squat" Button to exist
+    t =    17.42s     Checking `Expect predicate `existsNoRetry == 1` for object "lib.TEST · Squat" Button`
+    t =    17.42s         Checking existence of `"lib.TEST · Squat" Button`
+    t =    17.45s Checking existence of `"lib.Flow A (example)" Button`
+    t =    17.46s Tap "历史" Button
+    t =    17.46s     Wait for com.personal.prp to idle
+    t =    17.46s     Find the "历史" Button
+    t =    17.48s     Check for interrupting elements affecting "历史" Button
+    t =    17.49s     Synthesize event
+    t =    17.78s     Wait for com.personal.prp to idle
+    t =    17.78s Waiting 5.0s for "history.TEST ONLY · Morning run" Button to exist
+    t =    18.80s     Checking `Expect predicate `existsNoRetry == 1` for object "history.TEST ONLY · Morning run" Button`
+    t =    18.80s         Checking existence of `"history.TEST ONLY · Morning run" Button`
+    t =    18.83s Tap "history.TEST ONLY · Morning run" Button
+    t =    18.83s     Wait for com.personal.prp to idle
+    t =    18.84s     Find the "history.TEST ONLY · Morning run" Button
+    t =    18.85s     Check for interrupting elements affecting "history.TEST ONLY · Morning run" Button
+    t =    18.87s     Synthesize event
+    t =    19.16s     Wait for com.personal.prp to idle
+    t =    19.16s Waiting 5.0s for "history.delete" Button to exist
+    t =    20.19s     Checking `Expect predicate `existsNoRetry == 1` for object "history.delete" Button`
+    t =    20.19s         Checking existence of `"history.delete" Button`
+    t =    20.23s Tap "history.delete" Button
+    t =    20.23s     Wait for com.personal.prp to idle
+    t =    20.23s     Find the "history.delete" Button
+    t =    20.25s     Check for interrupting elements affecting "history.delete" Button
+    t =    20.26s     Synthesize event
+    t =    20.55s     Wait for com.personal.prp to idle
+    t =    20.56s Waiting 5.0s for "history.delete.confirm" Button to exist
+    t =    21.58s     Checking `Expect predicate `existsNoRetry == 1` for object "history.delete.confirm" Button`
+    t =    21.58s         Checking existence of `"history.delete.confirm" Button`
+    t =    21.61s Tap "history.delete.confirm" Button
+    t =    21.62s     Wait for com.personal.prp to idle
+    t =    21.62s     Find the "history.delete.confirm" Button
+    t =    21.64s     Check for interrupting elements affecting "history.delete.confirm" Button
+    t =    21.65s     Synthesize event
+    t =    21.94s     Wait for com.personal.prp to idle
+    t =    21.94s Waiting 5.0s for "完成训练后会显示在这里" StaticText to exist
+    t =    22.97s     Checking `Expect predicate `existsNoRetry == 1` for object "完成训练后会显示在这里" StaticText`
+    t =    22.97s         Checking existence of `"完成训练后会显示在这里" StaticText`
+    t =    22.99s Checking existence of `"tab.Train" Button`
+    t =    23.01s Find the "tab.Train" Button
+    t =    23.02s Tap "tab.Train" Button
+    t =    23.02s     Wait for com.personal.prp to idle
+    t =    23.02s     Find the "tab.Train" Button
+    t =    23.03s     Check for interrupting elements affecting "tab.Train" Button
+    t =    23.05s     Synthesize event
+    t =    23.33s     Wait for com.personal.prp to idle
+    t =    24.37s Checking `Expect predicate `label CONTAINS "0/2"` for object "v2.day.status" StaticText`
+    t =    24.38s     Find the "v2.day.status" StaticText
+    t =    24.42s Checking existence of `"tab.Diet" Button`
+    t =    24.44s Tap "tab.Diet" Button
+    t =    24.44s     Wait for com.personal.prp to idle
+    t =    24.45s     Find the "tab.Diet" Button
+    t =    24.46s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    24.48s     Synthesize event
+    t =    24.77s     Wait for com.personal.prp to idle
+    t =    24.77s Tap "meal.edit.breakfast" Button
+    t =    24.77s     Wait for com.personal.prp to idle
+    t =    24.78s     Find the "meal.edit.breakfast" Button
+    t =    24.81s     Check for interrupting elements affecting "meal.edit.breakfast" Button
+    t =    24.83s     Synthesize event
+    t =    25.12s     Wait for com.personal.prp to idle
+    t =    25.12s Waiting 5.0s for "meal.saveAsSaved" Button to exist
+    t =    26.14s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.saveAsSaved" Button`
+    t =    26.14s         Checking existence of `"meal.saveAsSaved" Button`
+    t =    26.19s Tap "meal.saveAsSaved" Button
+    t =    26.19s     Wait for com.personal.prp to idle
+    t =    26.19s     Find the "meal.saveAsSaved" Button
+    t =    26.22s     Check for interrupting elements affecting "meal.saveAsSaved" Button
+    t =    26.24s     Synthesize event
+    t =    26.53s     Wait for com.personal.prp to idle
+    t =    26.53s Waiting 5.0s for "已存为常用餐，可在 Mine 中改名" StaticText to exist
+    t =    27.55s     Checking `Expect predicate `existsNoRetry == 1` for object "已存为常用餐，可在 Mine 中改名" StaticText`
+    t =    27.55s         Checking existence of `"已存为常用餐，可在 Mine 中改名" StaticText`
+    t =    27.58s Tap "Cancel" Button
+    t =    27.58s     Wait for com.personal.prp to idle
+    t =    27.58s     Find the "Cancel" Button
+    t =    27.62s     Check for interrupting elements affecting "Cancel" Button
+    t =    27.64s     Synthesize event
+    t =    27.93s     Wait for com.personal.prp to idle
+    t =    28.94s Checking existence of `"tab.Mine" Button`
+    t =    28.98s Tap "tab.Mine" Button
+    t =    28.98s     Wait for com.personal.prp to idle
+    t =    28.98s     Find the "tab.Mine" Button
+    t =    29.01s     Check for interrupting elements affecting "tab.Mine" Button
+    t =    29.03s     Synthesize event
+    t =    29.32s     Wait for com.personal.prp to idle
+    t =    29.32s Tap "常用餐" Button
+    t =    29.32s     Wait for com.personal.prp to idle
+    t =    29.32s     Find the "常用餐" Button
+    t =    29.35s     Check for interrupting elements affecting "常用餐" Button
+    t =    29.37s     Synthesize event
+    t =    29.65s     Wait for com.personal.prp to idle
+    t =    29.66s Waiting 5.0s for StaticText (First Match) to exist
+    t =    30.67s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    30.67s         Checking existence of `StaticText (First Match)`
+    t =    30.70s Tap "用到今天" Button
+    t =    30.70s     Wait for com.personal.prp to idle
+    t =    30.70s     Find the "用到今天" Button
+    t =    30.73s     Check for interrupting elements affecting "用到今天" Button
+    t =    30.74s     Synthesize event
+    t =    31.02s     Wait for com.personal.prp to idle
+    t =    31.03s Waiting 5.0s for "TEST · Lunch" Button to exist
+    t =    32.06s     Checking `Expect predicate `existsNoRetry == 1` for object "TEST · Lunch" Button`
+    t =    32.06s         Checking existence of `"TEST · Lunch" Button`
+    t =    32.26s Tap "TEST · Lunch" Button
+    t =    32.26s     Wait for com.personal.prp to idle
+    t =    32.27s     Find the "TEST · Lunch" Button
+    t =    32.31s     Check for interrupting elements affecting "chip.602B7B23-CB91-4CA8-9AE4-163F43F1E87E" Button
+    t =    32.35s     Synthesize event
+    t =    32.65s     Wait for com.personal.prp to idle
+    t =    32.65s Waiting 5.0s for "meal.edit.lunch" Button to exist
+    t =    33.68s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.edit.lunch" Button`
+    t =    33.68s         Checking existence of `"meal.edit.lunch" Button`
+    t =    33.73s Find the Target Application 'com.personal.prp'
+    t =    33.83s Added attachment named 'Saved meal applied'
+    t =    33.83s Tear Down
+Test Case '-[PRPUITests.LaunchTests testMineLibraryHistoryDeleteAndSavedMeal]' passed (34.082 seconds).
+Test Case '-[PRPUITests.LaunchTests testMockScreensTour]' started.
+    t =     0.00s Start Test at 2026-11-20 13:06:52.714
+    t =     0.04s Set Up
+    t =     0.04s Open com.personal.prp
+    t =     0.04s     Launch com.personal.prp
+    t =     0.04s         Terminate com.personal.prp:37681
+2026-11-20 13:06:53.841 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:06:53.842 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.34s         Setting up automation session
+    t =     2.05s         Wait for com.personal.prp to idle
+    t =     3.25s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.27s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.27s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.37s Tap "pin.input" SecureTextField
+    t =     4.37s     Wait for com.personal.prp to idle
+    t =     4.37s     Find the "pin.input" SecureTextField
+    t =     4.37s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.38s     Synthesize event
+    t =     4.67s     Wait for com.personal.prp to idle
+    t =     5.02s Type '<redacted>' into "pin.input" SecureTextField
+    t =     5.02s     Wait for com.personal.prp to idle
+    t =     5.03s     Find the "pin.input" SecureTextField
+    t =     5.04s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     5.06s     Synthesize event
+    t =     5.33s     Wait for com.personal.prp to idle
+    t =     5.33s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.36s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.36s         Checking existence of `"再次输入" StaticText`
+    t =     6.39s Tap "pin.input" SecureTextField
+    t =     6.39s     Wait for com.personal.prp to idle
+    t =     6.39s     Find the "pin.input" SecureTextField
+    t =     6.40s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.42s     Synthesize event
+    t =     6.71s     Wait for com.personal.prp to idle
+    t =     6.74s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.74s     Wait for com.personal.prp to idle
+    t =     7.13s     Find the "pin.input" SecureTextField
+    t =     7.16s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     7.17s     Synthesize event
+    t =     7.44s     Wait for com.personal.prp to idle
+    t =     7.66s Waiting 5.0s for "health.import" Button to exist
+    t =     8.67s     Checking `Expect predicate `existsNoRetry == 1` for object "health.import" Button`
+    t =     8.67s         Checking existence of `"health.import" Button`
+    t =     8.71s Find the Target Application 'com.personal.prp'
+    t =     8.79s Added attachment named '01 Home'
+    t =     8.79s Checking existence of `"tab.Train" Button`
+    t =     8.80s Checking existence of `"nav.home" Button`
+    t =     8.81s Checking existence of `"io.back" Button`
+    t =     8.83s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.87s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.87s         Checking existence of `"tile.health" Button`
+    t =     9.89s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.90s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.90s         Checking existence of `"tile.health" Button`
+    t =    10.93s Tap "tile.health" Button
+    t =    10.93s     Wait for com.personal.prp to idle
+    t =    10.93s     Find the "tile.health" Button
+    t =    10.95s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.97s     Synthesize event
+    t =    11.26s     Wait for com.personal.prp to idle
+    t =    11.26s Waiting 5.0s for "tab.Train" Button to exist
+    t =    12.28s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    12.28s         Checking existence of `"tab.Train" Button`
+    t =    12.33s Find the "tab.Train" Button
+    t =    12.35s Tap "tab.Train" Button
+    t =    12.35s     Wait for com.personal.prp to idle
+    t =    12.36s     Find the "tab.Train" Button
+    t =    12.38s     Check for interrupting elements affecting "tab.Train" Button
+    t =    12.39s     Synthesize event
+    t =    12.68s     Wait for com.personal.prp to idle
+    t =    12.69s Waiting 5.0s for "v2.day.status" StaticText to exist
+    t =    13.71s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.day.status" StaticText`
+    t =    13.71s         Checking existence of `"v2.day.status" StaticText`
+    t =    13.73s Find the Target Application 'com.personal.prp'
+    t =    13.80s Added attachment named '02 Train'
+    t =    13.80s Swipe up Target Application 'com.personal.prp'
+    t =    13.80s     Wait for com.personal.prp to idle
+    t =    13.80s     Find the Target Application 'com.personal.prp'
+    t =    13.81s     Check for interrupting elements affecting "PRP" Application
+    t =    13.83s     Synthesize event
+    t =    14.25s     Wait for com.personal.prp to idle
+    t =    16.35s Find the Target Application 'com.personal.prp'
+    t =    16.43s Added attachment named '03 Train week'
+    t =    16.43s Swipe down Target Application 'com.personal.prp'
+    t =    16.43s     Wait for com.personal.prp to idle
+    t =    16.43s     Find the Target Application 'com.personal.prp'
+    t =    16.45s     Check for interrupting elements affecting "PRP" Application
+    t =    16.46s     Synthesize event
+    t =    16.89s     Wait for com.personal.prp to idle
+    t =    18.99s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    18.99s     Wait for com.personal.prp to idle
+    t =    18.99s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    19.03s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    19.06s     Synthesize event
+    t =    19.35s     Wait for com.personal.prp to idle
+    t =    19.78s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    20.81s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    20.81s         Checking existence of `"v2.step.title" StaticText`
+    t =    20.87s Find the Target Application 'com.personal.prp'
+    t =    20.95s Added attachment named '04 Session yoga'
+    t =    20.96s Tap "v2.next" Button
+    t =    20.96s     Wait for com.personal.prp to idle
+    t =    20.96s     Find the "v2.next" Button
+    t =    20.99s     Check for interrupting elements affecting "v2.next" Button
+    t =    21.02s     Synthesize event
+    t =    21.31s     Wait for com.personal.prp to idle
+    t =    21.31s Waiting 5.0s for "2 / 10" StaticText to exist
+    t =    22.34s     Checking `Expect predicate `existsNoRetry == 1` for object "2 / 10" StaticText`
+    t =    22.34s         Checking existence of `"2 / 10" StaticText`
+    t =    22.40s Tap "v2.next" Button
+    t =    22.40s     Wait for com.personal.prp to idle
+    t =    22.40s     Find the "v2.next" Button
+    t =    22.43s     Check for interrupting elements affecting "v2.next" Button
+    t =    22.46s     Synthesize event
+    t =    22.75s     Wait for com.personal.prp to idle
+    t =    22.75s Waiting 5.0s for "3 / 10" StaticText to exist
+    t =    23.78s     Checking `Expect predicate `existsNoRetry == 1` for object "3 / 10" StaticText`
+    t =    23.78s         Checking existence of `"3 / 10" StaticText`
+    t =    23.81s Find the Target Application 'com.personal.prp'
+    t =    23.90s Added attachment named '05 Session strength'
+    t =    23.90s Tap "v2.next" Button
+    t =    23.90s     Wait for com.personal.prp to idle
+    t =    23.90s     Find the "v2.next" Button
+    t =    23.93s     Check for interrupting elements affecting "v2.next" Button
+    t =    23.95s     Synthesize event
+    t =    24.24s     Wait for com.personal.prp to idle
+    t =    24.24s Waiting 5.0s for "4 / 10" StaticText to exist
+    t =    25.27s     Checking `Expect predicate `existsNoRetry == 1` for object "4 / 10" StaticText`
+    t =    25.27s         Checking existence of `"4 / 10" StaticText`
+    t =    25.33s Find the Target Application 'com.personal.prp'
+    t =    25.41s Added attachment named '06 Session run segment'
+    t =    25.41s Tap "‹ Exit" Button
+    t =    25.41s     Wait for com.personal.prp to idle
+    t =    25.41s     Find the "‹ Exit" Button
+    t =    25.44s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    25.46s     Synthesize event
+    t =    25.75s     Wait for com.personal.prp to idle
+    t =    25.75s Waiting 5.0s for "Save & exit" Button to exist
+    t =    26.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Save & exit" Button`
+    t =    26.78s         Checking existence of `"Save & exit" Button`
+    t =    27.83s Find the Target Application 'com.personal.prp'
+    t =    27.95s Added attachment named '07 Exit dialog'
+    t =    27.95s Tap "Save & exit" Button
+    t =    27.95s     Wait for com.personal.prp to idle
+    t =    27.95s     Find the "Save & exit" Button
+    t =    27.98s     Check for interrupting elements affecting "Save & exit" Button
+    t =    28.03s     Synthesize event
+    t =    28.32s     Wait for com.personal.prp to idle
+    t =    29.68s Tap "tab.Diet" Button
+    t =    29.68s     Wait for com.personal.prp to idle
+    t =    29.69s     Find the "tab.Diet" Button
+    t =    29.72s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    29.75s     Synthesize event
+    t =    30.04s     Wait for com.personal.prp to idle
+    t =    30.04s Waiting 5.0s for "meal.edit.breakfast" Button to exist
+    t =    31.07s     Checking `Expect predicate `existsNoRetry == 1` for object "meal.edit.breakfast" Button`
+    t =    31.07s         Checking existence of `"meal.edit.breakfast" Button`
+    t =    31.12s Find the Target Application 'com.personal.prp'
+    t =    31.19s Added attachment named '08 Diet'
+    t =    31.19s Swipe up Target Application 'com.personal.prp'
+    t =    31.19s     Wait for com.personal.prp to idle
+    t =    31.19s     Find the Target Application 'com.personal.prp'
+    t =    31.21s     Check for interrupting elements affecting "PRP" Application
+    t =    31.23s     Synthesize event
+    t =    31.65s     Wait for com.personal.prp to idle
+    t =    33.76s Swipe up Target Application 'com.personal.prp'
+    t =    33.76s     Wait for com.personal.prp to idle
+    t =    33.76s     Find the Target Application 'com.personal.prp'
+    t =    33.79s     Check for interrupting elements affecting "PRP" Application
+    t =    33.82s     Synthesize event
+    t =    34.24s     Wait for com.personal.prp to idle
+    t =    34.70s Find the Target Application 'com.personal.prp'
+    t =    34.80s Added attachment named '09 Diet dinner'
+    t =    34.80s Tap "meal.edit.breakfast" Button
+    t =    34.80s     Wait for com.personal.prp to idle
+    t =    34.80s     Find the "meal.edit.breakfast" Button
+    t =    34.82s     Check for interrupting elements affecting "meal.edit.breakfast" Button
+    t =    34.84s     Synthesize event
+    t =    34.84s         Scroll element to visible
+    t =    34.85s         Find the "meal.edit.breakfast" Button
+    t =    34.88s         Computed hit point {338.66666666666663, 165.16666666666666} after scrolling to visible
+    t =    35.16s     Wait for com.personal.prp to idle
+    t =    36.17s Find the Target Application 'com.personal.prp'
+    t =    36.29s Added attachment named '10 Meal editor'
+    t =    36.29s Tap "Cancel" Button
+    t =    36.29s     Wait for com.personal.prp to idle
+    t =    36.29s     Find the "Cancel" Button
+    t =    36.34s     Check for interrupting elements affecting "Cancel" Button
+    t =    36.36s     Synthesize event
+    t =    36.65s     Wait for com.personal.prp to idle
+    t =    37.66s Tap "Prep" Button
+    t =    37.66s     Wait for com.personal.prp to idle
+    t =    37.66s     Find the "Prep" Button
+    t =    37.70s     Check for interrupting elements affecting "Prep" Button
+    t =    37.73s     Synthesize event
+    t =    37.73s         Scroll element to visible
+    t =    37.73s         Find the "Prep" Button
+    t =    37.76s         Computed hit point {288.5, 175.99999999999997} after scrolling to visible
+    t =    38.05s     Wait for com.personal.prp to idle
+    t =    38.05s Find the Target Application 'com.personal.prp'
+    t =    38.13s Added attachment named '11 Prep'
+    t =    38.13s Tap "tab.Body" Button
+    t =    38.13s     Wait for com.personal.prp to idle
+    t =    38.13s     Find the "tab.Body" Button
+    t =    38.14s     Check for interrupting elements affecting "tab.Body" Button
+    t =    38.15s     Synthesize event
+    t =    38.44s     Wait for com.personal.prp to idle
+    t =    38.44s Waiting 5.0s for "body.add" Button to exist
+    t =    39.46s     Checking `Expect predicate `existsNoRetry == 1` for object "body.add" Button`
+    t =    39.46s         Checking existence of `"body.add" Button`
+    t =    39.49s Tap "body.add" Button
+    t =    39.49s     Wait for com.personal.prp to idle
+    t =    39.49s     Find the "body.add" Button
+    t =    39.51s     Check for interrupting elements affecting "body.add" Button
+    t =    39.52s     Synthesize event
+    t =    39.81s     Wait for com.personal.prp to idle
+    t =    40.82s Find the Target Application 'com.personal.prp'
+    t =    40.93s Added attachment named '12 Weight dialog'
+    t =    40.93s Tap "Cancel" Button
+    t =    40.93s     Wait for com.personal.prp to idle
+    t =    40.93s     Find the "Cancel" Button
+    t =    40.95s     Check for interrupting elements affecting "Cancel" Button
+    t =    40.97s     Synthesize event
+    t =    41.25s     Wait for com.personal.prp to idle
+    t =    42.26s Checking existence of `"tab.Mine" Button`
+    t =    42.28s Tap "tab.Mine" Button
+    t =    42.28s     Wait for com.personal.prp to idle
+    t =    42.29s     Find the "tab.Mine" Button
+    t =    42.30s     Check for interrupting elements affecting "tab.Mine" Button
+    t =    42.32s     Synthesize event
+    t =    42.60s     Wait for com.personal.prp to idle
+    t =    42.61s Waiting 5.0s for "动作库" Button to exist
+    t =    43.63s     Checking `Expect predicate `existsNoRetry == 1` for object "动作库" Button`
+    t =    43.63s         Checking existence of `"动作库" Button`
+    t =    43.67s Find the Target Application 'com.personal.prp'
+    t =    43.75s Added attachment named '12a Mine library'
+    t =    43.75s Tap "lib.TEST · Squat" Button
+    t =    43.75s     Wait for com.personal.prp to idle
+    t =    43.75s     Find the "lib.TEST · Squat" Button
+    t =    43.76s     Check for interrupting elements affecting "lib.TEST · Squat" Button
+    t =    43.78s     Synthesize event
+    t =    44.07s     Wait for com.personal.prp to idle
+    t =    45.07s Find the Target Application 'com.personal.prp'
+    t =    45.22s Added attachment named '12b Library dialog'
+    t =    45.22s Tap "Cancel" Button
+    t =    45.22s     Wait for com.personal.prp to idle
+    t =    45.22s     Find the "Cancel" Button
+    t =    45.25s     Check for interrupting elements affecting "Cancel" Button
+    t =    45.27s     Synthesize event
+    t =    45.56s     Wait for com.personal.prp to idle
+    t =    46.56s Tap "历史" Button
+    t =    46.56s     Wait for com.personal.prp to idle
+    t =    46.57s     Find the "历史" Button
+    t =    46.59s     Check for interrupting elements affecting "历史" Button
+    t =    46.73s     Synthesize event
+    t =    47.02s     Wait for com.personal.prp to idle
+    t =    47.03s Find the Target Application 'com.personal.prp'
+    t =    47.12s Added attachment named '12c Mine history'
+    t =    47.12s Tap "食物" Button
+    t =    47.12s     Wait for com.personal.prp to idle
+    t =    47.12s     Find the "食物" Button
+    t =    47.13s     Check for interrupting elements affecting "食物" Button
+    t =    47.15s     Synthesize event
+    t =    47.43s     Wait for com.personal.prp to idle
+    t =    47.44s Find the Target Application 'com.personal.prp'
+    t =    47.52s Added attachment named '12d Mine foods'
+    t =    47.52s Tap "常用餐" Button
+    t =    47.52s     Wait for com.personal.prp to idle
+    t =    47.52s     Find the "常用餐" Button
+    t =    47.54s     Check for interrupting elements affecting "常用餐" Button
+    t =    47.55s     Synthesize event
+    t =    47.84s     Wait for com.personal.prp to idle
+    t =    47.84s Find the Target Application 'com.personal.prp'
+    t =    47.93s Added attachment named '12e Mine meals'
+    t =    47.93s Checking existence of `"nav.home" Button`
+    t =    47.94s Tap "nav.home" Button
+    t =    47.94s     Wait for com.personal.prp to idle
+    t =    47.94s     Find the "nav.home" Button
+    t =    47.95s     Check for interrupting elements affecting "nav.home" Button
+    t =    47.96s     Synthesize event
+    t =    48.25s     Wait for com.personal.prp to idle
+    t =    48.26s Waiting 5.0s for "tile.health" Button to exist
+    t =    49.29s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    49.29s         Checking existence of `"tile.health" Button`
+    t =    49.32s Tap "health.import" Button
+    t =    49.32s     Wait for com.personal.prp to idle
+    t =    49.33s     Find the "health.import" Button
+    t =    49.34s     Check for interrupting elements affecting "health.import" Button
+    t =    49.36s     Synthesize event
+    t =    49.65s     Wait for com.personal.prp to idle
+    t =    49.65s Waiting 5.0s for "import.next" Button to exist
+    t =    50.69s     Checking `Expect predicate `existsNoRetry == 1` for object "import.next" Button`
+    t =    50.69s         Checking existence of `"import.next" Button`
+    t =    50.71s Find the Target Application 'com.personal.prp'
+    t =    50.78s Added attachment named '13 Import step 1'
+    t =    50.78s Tap "import.next" Button
+    t =    50.78s     Wait for com.personal.prp to idle
+    t =    50.79s     Find the "import.next" Button
+    t =    50.80s     Check for interrupting elements affecting "import.next" Button
+    t =    50.81s     Synthesize event
+    t =    51.10s     Wait for com.personal.prp to idle
+    t =    51.10s Tap "import.sample" Button
+    t =    51.10s     Wait for com.personal.prp to idle
+    t =    51.10s     Find the "import.sample" Button
+    t =    51.12s     Check for interrupting elements affecting "import.sample" Button
+    t =    51.13s     Synthesize event
+    t =    51.42s     Wait for com.personal.prp to idle
+    t =    51.42s Waiting 5.0s for "import.apply" Button to exist
+    t =    52.45s     Checking `Expect predicate `existsNoRetry == 1` for object "import.apply" Button`
+    t =    52.45s         Checking existence of `"import.apply" Button`
+    t =    53.49s Swipe up Target Application 'com.personal.prp'
+    t =    53.49s     Wait for com.personal.prp to idle
+    t =    53.49s     Find the Target Application 'com.personal.prp'
+    t =    53.50s     Check for interrupting elements affecting "PRP" Application
+    t =    53.51s     Synthesize event
+    t =    53.93s     Wait for com.personal.prp to idle
+    t =    54.40s Find the Target Application 'com.personal.prp'
+    t =    54.47s Added attachment named '14 Import step 2'
+    t =    54.47s Tap "import.apply" Button
+    t =    54.47s     Wait for com.personal.prp to idle
+    t =    54.47s     Find the "import.apply" Button
+    t =    54.48s     Check for interrupting elements affecting "import.apply" Button
+    t =    54.49s     Synthesize event
+    t =    54.78s     Wait for com.personal.prp to idle
+    t =    54.79s Waiting 5.0s for "import.overwrite" Button to exist
+    t =    55.80s     Checking `Expect predicate `existsNoRetry == 1` for object "import.overwrite" Button`
+    t =    55.80s         Checking existence of `"import.overwrite" Button`
+    t =    56.85s Find the Target Application 'com.personal.prp'
+    t =    56.95s Added attachment named '15 Overwrite dialog'
+    t =    56.95s Tap "Cancel" Button
+    t =    56.95s     Wait for com.personal.prp to idle
+    t =    56.96s     Find the "Cancel" Button
+    t =    56.98s     Check for interrupting elements affecting "Cancel" Button
+    t =    56.99s     Synthesize event
+    t =    57.28s     Wait for com.personal.prp to idle
+    t =    58.29s Tap "io.back" Button
+    t =    58.29s     Wait for com.personal.prp to idle
+    t =    58.30s     Find the "io.back" Button
+    t =    58.33s     Check for interrupting elements affecting "io.back" Button
+    t =    58.34s     Synthesize event
+    t =    58.35s         Scroll element to visible
+    t =    58.35s         Find the "io.back" Button
+    t =    58.37s         Computed hit point {42.333333333333329, 160.16666666666666} after scrolling to visible
+    t =    58.65s     Wait for com.personal.prp to idle
+    t =    58.66s Tap "io.back" Button
+    t =    58.66s     Wait for com.personal.prp to idle
+    t =    58.66s     Find the "io.back" Button
+    t =    58.68s     Check for interrupting elements affecting "io.back" Button
+    t =    58.69s     Synthesize event
+    t =    58.98s     Wait for com.personal.prp to idle
+    t =    58.98s Tap "health.export" Button
+    t =    58.98s     Wait for com.personal.prp to idle
+    t =    58.99s     Find the "health.export" Button
+    t =    59.01s     Check for interrupting elements affecting "health.export" Button
+    t =    59.03s     Synthesize event
+    t =    59.32s     Wait for com.personal.prp to idle
+    t =    59.32s Waiting 5.0s for "export.report" Button to exist
+    t =    60.34s     Checking `Expect predicate `existsNoRetry == 1` for object "export.report" Button`
+    t =    60.34s         Checking existence of `"export.report" Button`
+    t =    61.38s Find the Target Application 'com.personal.prp'
+    t =    61.46s Added attachment named '16 Export'
+    t =    61.46s Tap "io.back" Button
+    t =    61.46s     Wait for com.personal.prp to idle
+    t =    61.47s     Find the "io.back" Button
+    t =    61.48s     Check for interrupting elements affecting "io.back" Button
+    t =    61.49s     Synthesize event
+    t =    61.78s     Wait for com.personal.prp to idle
+    t =    61.79s Tap "health.clear" Button
+    t =    61.79s     Wait for com.personal.prp to idle
+    t =    61.79s     Find the "health.clear" Button
+    t =    61.82s     Check for interrupting elements affecting "health.clear" Button
+    t =    61.84s     Synthesize event
+    t =    62.12s     Wait for com.personal.prp to idle
+    t =    62.13s Waiting 5.0s for "health.clear.confirm" Button to exist
+    t =    63.16s     Checking `Expect predicate `existsNoRetry == 1` for object "health.clear.confirm" Button`
+    t =    63.16s         Checking existence of `"health.clear.confirm" Button`
+    t =    64.21s Find the Target Application 'com.personal.prp'
+    t =    64.33s Added attachment named '17 Clear dialog'
+    t =    64.33s Tear Down
+Test Case '-[PRPUITests.LaunchTests testMockScreensTour]' passed (64.580 seconds).
+Test Case '-[PRPUITests.LaunchTests testPINMoodTabsAndRelaunch]' started.
+    t =     0.00s Start Test at 2026-11-20 13:07:57.295
+    t =     0.03s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:37860
+2026-11-20 13:07:58.393 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:07:58.393 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.31s         Setting up automation session
+    t =     1.84s         Wait for com.personal.prp to idle
+    t =     2.99s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.01s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.01s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.07s Tap "pin.input" SecureTextField
+    t =     4.07s     Wait for com.personal.prp to idle
+    t =     4.08s     Find the "pin.input" SecureTextField
+    t =     4.09s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.10s     Synthesize event
+    t =     4.39s     Wait for com.personal.prp to idle
+    t =     4.74s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.74s     Wait for com.personal.prp to idle
+    t =     4.74s     Find the "pin.input" SecureTextField
+    t =     4.76s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.77s     Synthesize event
+    t =     5.04s     Wait for com.personal.prp to idle
+    t =     5.04s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.06s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.06s         Checking existence of `"再次输入" StaticText`
+    t =     6.09s Tap "pin.input" SecureTextField
+    t =     6.09s     Wait for com.personal.prp to idle
+    t =     6.09s     Find the "pin.input" SecureTextField
+    t =     6.10s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.12s     Synthesize event
+    t =     6.41s     Wait for com.personal.prp to idle
+    t =     6.44s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.45s     Wait for com.personal.prp to idle
+    t =     6.83s     Find the "pin.input" SecureTextField
+    t =     6.85s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.86s     Synthesize event
+    t =     7.13s     Wait for com.personal.prp to idle
+    t =     7.34s Waiting 5.0s for "mood.bright" Button to exist
+    t =     8.37s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.bright" Button`
+    t =     8.37s         Checking existence of `"mood.bright" Button`
+    t =     8.41s Tap "mood.bright" Button
+    t =     8.41s     Wait for com.personal.prp to idle
+    t =     8.41s     Find the "mood.bright" Button
+    t =     8.42s     Check for interrupting elements affecting "mood.bright" Button
+    t =     8.44s     Synthesize event
+    t =     8.73s     Wait for com.personal.prp to idle
+    t =     8.73s Checking existence of `"tab.Diet" Button`
+    t =     8.74s Checking existence of `"nav.home" Button`
+    t =     8.76s Checking existence of `"io.back" Button`
+    t =     8.77s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.79s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.79s         Checking existence of `"tile.health" Button`
+    t =     9.82s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.85s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.85s         Checking existence of `"tile.health" Button`
+    t =    10.87s Tap "tile.health" Button
+    t =    10.87s     Wait for com.personal.prp to idle
+    t =    10.87s     Find the "tile.health" Button
+    t =    10.89s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.91s     Synthesize event
+    t =    11.19s     Wait for com.personal.prp to idle
+    t =    11.20s Waiting 5.0s for "tab.Train" Button to exist
+    t =    12.22s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    12.22s         Checking existence of `"tab.Train" Button`
+    t =    12.26s Tap "tab.Diet" Button
+    t =    12.26s     Wait for com.personal.prp to idle
+    t =    12.26s     Find the "tab.Diet" Button
+    t =    12.28s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    12.30s     Synthesize event
+    t =    12.59s     Wait for com.personal.prp to idle
+    t =    12.59s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    13.60s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    13.60s         Checking existence of `"No meal plan" StaticText`
+    t =    13.62s Terminate com.personal.prp:38204
+    t =    14.67s Open com.personal.prp
+    t =    14.67s     Launch com.personal.prp
+2026-11-20 13:08:11.963 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:08:11.963 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    14.88s         Setting up automation session
+    t =    15.42s         Wait for com.personal.prp to idle
+    t =    16.58s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    17.60s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    17.60s         Checking existence of `"pin.input" SecureTextField`
+    t =    17.66s Tap "pin.input" SecureTextField
+    t =    17.66s     Wait for com.personal.prp to idle
+    t =    17.67s     Find the "pin.input" SecureTextField
+    t =    17.67s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    17.68s     Synthesize event
+    t =    17.97s     Wait for com.personal.prp to idle
+    t =    18.30s Type '<redacted>' into "pin.input" SecureTextField
+    t =    18.30s     Wait for com.personal.prp to idle
+    t =    18.31s     Find the "pin.input" SecureTextField
+    t =    18.33s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    18.34s     Synthesize event
+    t =    18.61s     Wait for com.personal.prp to idle
+    t =    18.61s Waiting 5.0s for "Try again" StaticText to exist
+    t =    19.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Try again" StaticText`
+    t =    19.64s         Checking existence of `"Try again" StaticText`
+    t =    19.66s Tap "pin.input" SecureTextField
+    t =    19.66s     Wait for com.personal.prp to idle
+    t =    19.66s     Find the "pin.input" SecureTextField
+    t =    19.68s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    19.69s     Synthesize event
+    t =    19.98s     Wait for com.personal.prp to idle
+    t =    19.99s Type '<redacted>' into "pin.input" SecureTextField
+    t =    19.99s     Wait for com.personal.prp to idle
+    t =    20.01s     Find the "pin.input" SecureTextField
+    t =    20.03s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    20.05s     Synthesize event
+    t =    20.32s     Wait for com.personal.prp to idle
+    t =    20.53s Waiting 5.0s for "No meal plan" StaticText to exist
+    t =    21.55s     Checking `Expect predicate `existsNoRetry == 1` for object "No meal plan" StaticText`
+    t =    21.56s         Checking existence of `"No meal plan" StaticText`
+    t =    21.58s Checking existence of `"nav.home" Button`
+    t =    21.59s Tap "nav.home" Button
+    t =    21.59s     Wait for com.personal.prp to idle
+    t =    21.59s     Find the "nav.home" Button
+    t =    21.60s     Check for interrupting elements affecting "nav.home" Button
+    t =    21.61s     Synthesize event
+    t =    21.90s     Wait for com.personal.prp to idle
+    t =    21.90s Waiting 5.0s for "tile.health" Button to exist
+    t =    22.93s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    22.93s         Checking existence of `"tile.health" Button`
+    t =    22.96s Waiting 5.0s for "mood.bright" Button to exist
+    t =    23.98s     Checking `Expect predicate `existsNoRetry == 1` for object "mood.bright" Button`
+    t =    23.98s         Checking existence of `"mood.bright" Button`
+    t =    24.01s Find the "mood.bright" Button
+    t =    24.02s Find the Target Application 'com.personal.prp'
+    t =    24.09s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    24.09s Tear Down
+Test Case '-[PRPUITests.LaunchTests testPINMoodTabsAndRelaunch]' passed (24.313 seconds).
+Test Case '-[PRPUITests.LaunchTests testRestorePreviewRequiresConfirmation]' started.
+    t =     0.00s Start Test at 2026-11-20 13:08:21.608
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.02s         Terminate com.personal.prp:38272
+2026-11-20 13:08:22.668 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:08:22.668 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.27s         Setting up automation session
+    t =     1.86s         Wait for com.personal.prp to idle
+    t =     3.03s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.05s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.05s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.10s Tap "pin.input" SecureTextField
+    t =     4.10s     Wait for com.personal.prp to idle
+    t =     4.10s     Find the "pin.input" SecureTextField
+    t =     4.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.11s     Synthesize event
+    t =     4.40s     Wait for com.personal.prp to idle
+    t =     4.75s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.75s     Wait for com.personal.prp to idle
+    t =     4.75s     Find the "pin.input" SecureTextField
+    t =     4.77s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.79s     Synthesize event
+    t =     5.06s     Wait for com.personal.prp to idle
+    t =     5.06s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.08s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.08s         Checking existence of `"再次输入" StaticText`
+    t =     6.09s Tap "pin.input" SecureTextField
+    t =     6.09s     Wait for com.personal.prp to idle
+    t =     6.09s     Find the "pin.input" SecureTextField
+    t =     6.10s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.11s     Synthesize event
+    t =     6.40s     Wait for com.personal.prp to idle
+    t =     6.40s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.40s     Wait for com.personal.prp to idle
+    t =     6.44s     Find the "pin.input" SecureTextField
+    t =     6.46s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.48s     Synthesize event
+    t =     6.75s     Wait for com.personal.prp to idle
+    t =     6.95s Waiting 5.0s for "health.export" Button to exist
+    t =     7.98s     Checking `Expect predicate `existsNoRetry == 1` for object "health.export" Button`
+    t =     7.98s         Checking existence of `"health.export" Button`
+    t =     8.01s Tap "health.export" Button
+    t =     8.01s     Wait for com.personal.prp to idle
+    t =     8.01s     Find the "health.export" Button
+    t =     8.03s     Check for interrupting elements affecting "health.export" Button
+    t =     8.05s     Synthesize event
+    t =     8.33s     Wait for com.personal.prp to idle
+    t =     8.34s Swipe up Target Application 'com.personal.prp'
+    t =     8.34s     Wait for com.personal.prp to idle
+    t =     8.34s     Find the Target Application 'com.personal.prp'
+    t =     8.35s     Check for interrupting elements affecting "PRP" Application
+    t =     8.37s     Synthesize event
+    t =     8.78s     Wait for com.personal.prp to idle
+    t =     9.54s Waiting 10.0s for "Replace local data" Button to exist
+    t =    10.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Replace local data" Button`
+    t =    10.56s         Checking existence of `"Replace local data" Button`
+    t =    10.59s Tap "Replace local data" Button
+    t =    10.59s     Wait for com.personal.prp to idle
+    t =    10.79s     Find the "Replace local data" Button
+    t =    10.82s     Check for interrupting elements affecting "Replace local data" Button
+    t =    10.84s     Synthesize event
+    t =    11.13s     Wait for com.personal.prp to idle
+    t =    11.14s Waiting 5.0s for "Restore backup" Button to exist
+    t =    12.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Restore backup" Button`
+    t =    12.16s         Checking existence of `"Restore backup" Button`
+    t =    12.20s Tap "Restore backup" Button
+    t =    12.20s     Wait for com.personal.prp to idle
+    t =    12.20s     Find the "Restore backup" Button
+    t =    12.22s     Check for interrupting elements affecting "Restore backup" Button
+    t =    12.24s     Synthesize event
+    t =    12.53s     Wait for com.personal.prp to idle
+    t =    12.53s Waiting 5.0s for "Backup restored" StaticText to exist
+    t =    13.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Backup restored" StaticText`
+    t =    13.55s         Checking existence of `"Backup restored" StaticText`
+    t =    13.58s Checking existence of `"tab.Diet" Button`
+    t =    13.60s Checking existence of `"nav.home" Button`
+    t =    13.62s Checking existence of `"io.back" Button`
+    t =    13.63s Tap "prp.wordmark" Button
+    t =    13.63s     Wait for com.personal.prp to idle
+    t =    13.63s     Find the "prp.wordmark" Button
+    t =    13.65s     Check for interrupting elements affecting "prp.wordmark" Button
+    t =    13.66s     Synthesize event
+    t =    13.95s     Wait for com.personal.prp to idle
+    t =    13.95s Waiting 5.0s for "tile.health" Button to exist
+    t =    14.96s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    14.96s         Checking existence of `"tile.health" Button`
+    t =    15.00s Waiting 5.0s for "tile.health" Button to exist
+    t =    16.02s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    16.02s         Checking existence of `"tile.health" Button`
+    t =    16.04s Tap "tile.health" Button
+    t =    16.04s     Wait for com.personal.prp to idle
+    t =    16.04s     Find the "tile.health" Button
+    t =    16.05s     Check for interrupting elements affecting "tile.health" Button
+    t =    16.07s     Synthesize event
+    t =    16.07s         Scroll element to visible
+    t =    16.07s         Find the "tile.health" Button
+    t =    16.09s         Computed hit point {109.33333333333333, 336.16666666666663} after scrolling to visible
+    t =    16.38s     Wait for com.personal.prp to idle
+    t =    16.38s Waiting 5.0s for "tab.Train" Button to exist
+    t =    17.39s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    17.39s         Checking existence of `"tab.Train" Button`
+    t =    17.43s Tap "tab.Diet" Button
+    t =    17.43s     Wait for com.personal.prp to idle
+    t =    17.43s     Find the "tab.Diet" Button
+    t =    17.45s     Check for interrupting elements affecting "tab.Diet" Button
+    t =    17.46s     Synthesize event
+    t =    17.75s     Wait for com.personal.prp to idle
+    t =    17.76s Waiting 5.0s for "Breakfast" StaticText to exist
+    t =    18.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Breakfast" StaticText`
+    t =    18.76s         Checking existence of `"Breakfast" StaticText`
+    t =    18.80s Tear Down
+Test Case '-[PRPUITests.LaunchTests testRestorePreviewRequiresConfirmation]' passed (19.045 seconds).
+Test Case '-[PRPUITests.LaunchTests testTrainingExitResumeBackgroundRelaunchAndFinish]' started.
+    t =     0.00s Start Test at 2026-11-20 13:08:40.654
+    t =     0.02s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:38326
+2026-11-20 13:08:41.727 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:08:41.727 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     1.83s         Wait for com.personal.prp to idle
+    t =     2.98s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.01s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.01s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.08s Tap "pin.input" SecureTextField
+    t =     4.08s     Wait for com.personal.prp to idle
+    t =     4.08s     Find the "pin.input" SecureTextField
+    t =     4.09s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.10s     Synthesize event
+    t =     4.38s     Wait for com.personal.prp to idle
+    t =     4.76s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.76s     Wait for com.personal.prp to idle
+    t =     4.77s     Find the "pin.input" SecureTextField
+    t =     4.79s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.80s     Synthesize event
+    t =     5.06s     Wait for com.personal.prp to idle
+    t =     5.07s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.09s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.09s         Checking existence of `"再次输入" StaticText`
+    t =     6.11s Tap "pin.input" SecureTextField
+    t =     6.11s     Wait for com.personal.prp to idle
+    t =     6.12s     Find the "pin.input" SecureTextField
+    t =     6.13s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.14s     Synthesize event
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.47s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.47s     Wait for com.personal.prp to idle
+    t =     6.85s     Find the "pin.input" SecureTextField
+    t =     6.88s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.89s     Synthesize event
+    t =     7.16s     Wait for com.personal.prp to idle
+    t =     7.37s Waiting 5.0s for "tile.health" Button to exist
+    t =     8.39s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     8.40s         Checking existence of `"tile.health" Button`
+    t =     8.43s Checking existence of `"tab.Train" Button`
+    t =     8.44s Checking existence of `"nav.home" Button`
+    t =     8.52s Checking existence of `"io.back" Button`
+    t =     8.59s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.63s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.63s         Checking existence of `"tile.health" Button`
+    t =     9.65s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.68s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.68s         Checking existence of `"tile.health" Button`
+    t =    10.71s Tap "tile.health" Button
+    t =    10.71s     Wait for com.personal.prp to idle
+    t =    10.71s     Find the "tile.health" Button
+    t =    10.73s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.75s     Synthesize event
+    t =    11.04s     Wait for com.personal.prp to idle
+    t =    11.04s Waiting 5.0s for "tab.Train" Button to exist
+    t =    12.06s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    12.07s         Checking existence of `"tab.Train" Button`
+    t =    12.10s Find the "tab.Train" Button
+    t =    12.12s Tap "tab.Train" Button
+    t =    12.12s     Wait for com.personal.prp to idle
+    t =    12.12s     Find the "tab.Train" Button
+    t =    12.14s     Check for interrupting elements affecting "tab.Train" Button
+    t =    12.16s     Synthesize event
+    t =    12.44s     Wait for com.personal.prp to idle
+    t =    12.45s Waiting 5.0s for "training.start" Button to exist
+    t =    13.47s     Checking `Expect predicate `existsNoRetry == 1` for object "training.start" Button`
+    t =    13.47s         Checking existence of `"training.start" Button`
+    t =    13.53s Tap "training.start" Button
+    t =    13.53s     Wait for com.personal.prp to idle
+    t =    13.53s     Find the "training.start" Button
+    t =    13.55s     Check for interrupting elements affecting "training.start" Button
+    t =    13.57s     Synthesize event
+    t =    13.87s     Wait for com.personal.prp to idle
+    t =    14.34s Waiting 5.0s for "session.next" Button to exist
+    t =    15.36s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    15.36s         Checking existence of `"session.next" Button`
+    t =    15.39s Checking existence of `"session.finish" Button`
+    t =    15.42s Find the "tab.Train" Button
+    t =    15.45s Tap "Complete set 1" Button
+    t =    15.45s     Wait for com.personal.prp to idle
+    t =    15.45s     Find the "Complete set 1" Button
+    t =    15.47s     Check for interrupting elements affecting "square" Button
+    t =    15.50s     Synthesize event
+    t =    15.78s     Wait for com.personal.prp to idle
+    t =    16.08s Waiting 5.0s for "Could not save" Alert to exist
+    t =    17.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Could not save" Alert`
+    t =    17.10s         Checking existence of `"Could not save" Alert`
+    t =    17.16s Tap "OK" Button
+    t =    17.16s     Wait for com.personal.prp to idle
+    t =    17.16s     Find the "OK" Button
+    t =    17.19s     Check for interrupting elements affecting "OK" Button
+    t =    17.22s     Synthesize event
+    t =    17.51s     Wait for com.personal.prp to idle
+    t =    17.76s Tap "set.weight.0" TextField
+    t =    17.76s     Wait for com.personal.prp to idle
+    t =    17.76s     Find the "set.weight.0" TextField
+    t =    17.79s     Check for interrupting elements affecting "set.weight.0" TextField
+    t =    17.81s     Synthesize event
+    t =    18.10s     Wait for com.personal.prp to idle
+    t =    18.41s Type '40' into "set.weight.0" TextField
+    t =    18.41s     Wait for com.personal.prp to idle
+    t =    18.42s     Find the "set.weight.0" TextField
+    t =    18.46s     Check for interrupting elements affecting "set.weight.0" TextField
+    t =    18.48s     Synthesize event
+    t =    18.72s     Wait for com.personal.prp to idle
+    t =    18.72s Tap "set.reps.0" TextField
+    t =    18.72s     Wait for com.personal.prp to idle
+    t =    18.72s     Find the "set.reps.0" TextField
+    t =    18.75s     Check for interrupting elements affecting "set.reps.0" TextField
+    t =    18.78s     Synthesize event
+    t =    19.06s     Wait for com.personal.prp to idle
+    t =    19.07s Type '10' into "set.reps.0" TextField
+    t =    19.07s     Wait for com.personal.prp to idle
+    t =    19.07s     Find the "set.reps.0" TextField
+    t =    19.10s     Check for interrupting elements affecting "set.reps.0" TextField
+    t =    19.12s     Synthesize event
+    t =    19.36s     Wait for com.personal.prp to idle
+    t =    19.36s Tap "Complete set 1" Button
+    t =    19.36s     Wait for com.personal.prp to idle
+    t =    19.36s     Find the "Complete set 1" Button
+    t =    19.40s     Check for interrupting elements affecting "square" Button
+    t =    19.42s     Synthesize event
+    t =    19.71s     Wait for com.personal.prp to idle
+    t =    19.71s Waiting 5.0s for "1 / 4 sets" StaticText to exist
+    t =    20.73s     Checking `Expect predicate `existsNoRetry == 1` for object "1 / 4 sets" StaticText`
+    t =    20.74s         Checking existence of `"1 / 4 sets" StaticText`
+    t =    20.79s Pressing Home button
+    t =    21.26s Open com.personal.prp
+    t =    21.26s     Activate com.personal.prp
+    t =    21.80s         Wait for com.personal.prp to idle
+    t =    21.91s Waiting 5.0s for "session.next" Button to exist
+    t =    22.93s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    22.93s         Checking existence of `"session.next" Button`
+    t =    22.98s Tap "‹ Exit" Button
+    t =    22.98s     Wait for com.personal.prp to idle
+    t =    22.99s     Find the "‹ Exit" Button
+    t =    23.02s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    23.04s     Synthesize event
+    t =    23.04s         Scroll element to visible
+    t =    23.04s         Find the "‹ Exit" Button
+    t =    23.07s         Computed hit point {39.666666666666664, 104.16666666666667} after scrolling to visible
+    t =    23.36s     Wait for com.personal.prp to idle
+    t =    23.51s Tap "Save & exit" Button
+    t =    23.51s     Wait for com.personal.prp to idle
+    t =    23.51s     Find the "Save & exit" Button
+    t =    23.56s     Check for interrupting elements affecting "Save & exit" Button
+    t =    23.59s     Synthesize event
+    t =    23.88s     Wait for com.personal.prp to idle
+    t =    24.05s Waiting 5.0s for "Resume · Fixture workout" Button to exist
+    t =    25.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Resume · Fixture workout" Button`
+    t =    25.12s         Checking existence of `"Resume · Fixture workout" Button`
+    t =    25.16s Tap "Resume · Fixture workout" Button
+    t =    25.16s     Wait for com.personal.prp to idle
+    t =    25.50s     Find the "Resume · Fixture workout" Button
+    t =    25.52s     Check for interrupting elements affecting "Resume · Fixture workout" Button
+    t =    25.54s     Synthesize event
+    t =    25.82s     Wait for com.personal.prp to idle
+    t =    26.18s Waiting 5.0s for "session.next" Button to exist
+    t =    27.21s     Checking `Expect predicate `existsNoRetry == 1` for object "session.next" Button`
+    t =    27.21s         Checking existence of `"session.next" Button`
+    t =    27.27s Tap "session.next" Button
+    t =    27.27s     Wait for com.personal.prp to idle
+    t =    27.27s     Find the "session.next" Button
+    t =    27.30s     Check for interrupting elements affecting "session.next" Button
+    t =    27.32s     Synthesize event
+    t =    27.60s     Wait for com.personal.prp to idle
+    t =    27.60s Waiting 5.0s for "session.finish" Button to exist
+    t =    28.63s     Checking `Expect predicate `existsNoRetry == 1` for object "session.finish" Button`
+    t =    28.63s         Checking existence of `"session.finish" Button`
+    t =    28.68s Terminate com.personal.prp:38424
+    t =    29.72s Open com.personal.prp
+    t =    29.72s     Launch com.personal.prp
+2026-11-20 13:09:10.377 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:09:10.377 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    29.93s         Setting up automation session
+    t =    30.46s         Wait for com.personal.prp to idle
+    t =    31.59s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    32.62s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    32.62s         Checking existence of `"pin.input" SecureTextField`
+    t =    32.69s Tap "pin.input" SecureTextField
+    t =    32.69s     Wait for com.personal.prp to idle
+    t =    32.69s     Find the "pin.input" SecureTextField
+    t =    32.70s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    32.70s     Synthesize event
+    t =    32.99s     Wait for com.personal.prp to idle
+    t =    33.33s Type '<redacted>' into "pin.input" SecureTextField
+    t =    33.33s     Wait for com.personal.prp to idle
+    t =    33.33s     Find the "pin.input" SecureTextField
+    t =    33.35s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    33.37s     Synthesize event
+    t =    33.63s     Wait for com.personal.prp to idle
+    t =    33.63s Waiting 5.0s for "Resume · Fixture workout" Button to exist
+    t =    34.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Resume · Fixture workout" Button`
+    t =    34.66s         Checking existence of `"Resume · Fixture workout" Button`
+    t =    34.70s Tap "Resume · Fixture workout" Button
+    t =    34.70s     Wait for com.personal.prp to idle
+    t =    34.71s     Find the "Resume · Fixture workout" Button
+    t =    34.73s     Check for interrupting elements affecting "Resume · Fixture workout" Button
+    t =    34.74s     Synthesize event
+    t =    35.03s     Wait for com.personal.prp to idle
+    t =    35.41s Waiting 5.0s for "session.finish" Button to exist
+    t =    36.44s     Checking `Expect predicate `existsNoRetry == 1` for object "session.finish" Button`
+    t =    36.44s         Checking existence of `"session.finish" Button`
+    t =    36.49s Find the Target Application 'com.personal.prp'
+    t =    36.57s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    36.57s Tap "session.finish" Button
+    t =    36.57s     Wait for com.personal.prp to idle
+    t =    36.57s     Find the "session.finish" Button
+    t =    36.59s     Check for interrupting elements affecting "session.finish" Button
+    t =    36.61s     Synthesize event
+    t =    36.90s     Wait for com.personal.prp to idle
+    t =    36.99s Tap "Save" Button
+    t =    36.99s     Wait for com.personal.prp to idle
+    t =    36.99s     Find the "Save" Button
+    t =    37.02s     Check for interrupting elements affecting "Save" Button
+    t =    37.05s     Synthesize event
+    t =    37.33s     Wait for com.personal.prp to idle
+    t =    37.50s Waiting 5.0s for "✓ Finished" StaticText to exist
+    t =    38.52s     Checking `Expect predicate `existsNoRetry == 1` for object "✓ Finished" StaticText`
+    t =    38.52s         Checking existence of `"✓ Finished" StaticText`
+    t =    38.56s Checking existence of `"training.start" Button`
+    t =    38.58s Checking existence of `"tab.Train" Button`
+    t =    38.59s Find the Target Application 'com.personal.prp'
+    t =    38.66s Added attachment named 'Finished overview'
+    t =    38.66s Tear Down
+Test Case '-[PRPUITests.LaunchTests testTrainingExitResumeBackgroundRelaunchAndFinish]' passed (38.910 seconds).
+Test Case '-[PRPUITests.LaunchTests testV2MultipleSessionsMixedNavigationExitResumeRelaunchAndFinish]' started.
+    t =     0.00s Start Test at 2026-11-20 13:09:19.566
+    t =     0.02s Set Up
+    t =     0.02s Open com.personal.prp
+    t =     0.02s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:38591
+2026-11-20 13:09:20.688 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:09:20.688 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.33s         Setting up automation session
+    t =     1.83s         Wait for com.personal.prp to idle
+    t =     2.98s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     3.99s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     3.99s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.05s Tap "pin.input" SecureTextField
+    t =     4.05s     Wait for com.personal.prp to idle
+    t =     4.05s     Find the "pin.input" SecureTextField
+    t =     4.06s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.07s     Synthesize event
+    t =     4.36s     Wait for com.personal.prp to idle
+    t =     4.70s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.70s     Wait for com.personal.prp to idle
+    t =     4.70s     Find the "pin.input" SecureTextField
+    t =     4.73s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.74s     Synthesize event
+    t =     5.01s     Wait for com.personal.prp to idle
+    t =     5.01s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.04s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.04s         Checking existence of `"再次输入" StaticText`
+    t =     6.06s Tap "pin.input" SecureTextField
+    t =     6.06s     Wait for com.personal.prp to idle
+    t =     6.06s     Find the "pin.input" SecureTextField
+    t =     6.07s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.08s     Synthesize event
+    t =     6.37s     Wait for com.personal.prp to idle
+    t =     6.41s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.41s     Wait for com.personal.prp to idle
+    t =     6.80s     Find the "pin.input" SecureTextField
+    t =     6.81s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.82s     Synthesize event
+    t =     7.09s     Wait for com.personal.prp to idle
+    t =     7.29s Waiting 5.0s for "tile.health" Button to exist
+    t =     8.32s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     8.32s         Checking existence of `"tile.health" Button`
+    t =     8.33s Checking existence of `"tab.Train" Button`
+    t =     8.34s Checking existence of `"nav.home" Button`
+    t =     8.35s Checking existence of `"io.back" Button`
+    t =     8.36s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.37s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.37s         Checking existence of `"tile.health" Button`
+    t =     9.40s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.41s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.41s         Checking existence of `"tile.health" Button`
+    t =    10.44s Tap "tile.health" Button
+    t =    10.44s     Wait for com.personal.prp to idle
+    t =    10.44s     Find the "tile.health" Button
+    t =    10.46s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.48s     Synthesize event
+    t =    10.77s     Wait for com.personal.prp to idle
+    t =    10.77s Waiting 5.0s for "tab.Train" Button to exist
+    t =    11.79s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    11.79s         Checking existence of `"tab.Train" Button`
+    t =    11.84s Find the "tab.Train" Button
+    t =    11.86s Tap "tab.Train" Button
+    t =    11.86s     Wait for com.personal.prp to idle
+    t =    11.86s     Find the "tab.Train" Button
+    t =    11.88s     Check for interrupting elements affecting "tab.Train" Button
+    t =    11.90s     Synthesize event
+    t =    12.18s     Wait for com.personal.prp to idle
+    t =    12.19s Waiting 5.0s for "v2.day.status" StaticText to exist
+    t =    13.21s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.day.status" StaticText`
+    t =    13.22s         Checking existence of `"v2.day.status" StaticText`
+    t =    14.28s Checking `Expect predicate `label CONTAINS "0/2"` for object "v2.day.status" StaticText`
+    t =    14.28s     Find the "v2.day.status" StaticText
+    t =    14.33s Waiting 5.0s for "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button to exist
+    t =    15.34s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    15.34s         Checking existence of `"v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    15.38s Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    15.40s Tap "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    15.40s     Wait for com.personal.prp to idle
+    t =    15.41s     Find the "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    15.43s     Check for interrupting elements affecting "v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button
+    t =    15.45s     Synthesize event
+    t =    15.73s     Wait for com.personal.prp to idle
+    t =    16.13s Waiting 5.0s for "v2.finish" Button to exist
+    t =    17.15s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.finish" Button`
+    t =    17.15s         Checking existence of `"v2.finish" Button`
+    t =    17.20s Checking existence of `"v2.next" Button`
+    t =    17.22s Find the "tab.Train" Button
+    t =    17.25s Checking existence of `"session.pause" Button`
+    t =    17.27s Tap "session.pause" Button
+    t =    17.27s     Wait for com.personal.prp to idle
+    t =    17.27s     Find the "session.pause" Button
+    t =    17.30s     Check for interrupting elements affecting "session.pause" Button
+    t =    17.32s     Synthesize event
+    t =    17.61s     Wait for com.personal.prp to idle
+    t =    17.61s Waiting 5.0s for "Paused" StaticText to exist
+    t =    18.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Paused" StaticText`
+    t =    18.63s         Checking existence of `"Paused" StaticText`
+    t =    18.67s Tap "session.pause" Button
+    t =    18.67s     Wait for com.personal.prp to idle
+    t =    18.68s     Find the "session.pause" Button
+    t =    18.70s     Check for interrupting elements affecting "session.pause" Button
+    t =    18.73s     Synthesize event
+    t =    19.01s     Wait for com.personal.prp to idle
+    t =    19.01s Waiting 5.0s for "● Live" StaticText to exist
+    t =    20.04s     Checking `Expect predicate `existsNoRetry == 1` for object "● Live" StaticText`
+    t =    20.04s         Checking existence of `"● Live" StaticText`
+    t =    20.09s Tap "v2.finish" Button
+    t =    20.09s     Wait for com.personal.prp to idle
+    t =    20.09s     Find the "v2.finish" Button
+    t =    20.12s     Check for interrupting elements affecting "v2.finish" Button
+    t =    20.15s     Synthesize event
+    t =    20.43s     Wait for com.personal.prp to idle
+    t =    20.44s Waiting 5.0s for "Finish run?" StaticText to exist
+    t =    21.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish run?" StaticText`
+    t =    21.46s         Checking existence of `"Finish run?" StaticText`
+    t =    21.52s Tap "Save" Button
+    t =    21.52s     Wait for com.personal.prp to idle
+    t =    21.52s     Find the "Save" Button
+    t =    21.55s     Check for interrupting elements affecting "Save" Button
+    t =    21.58s     Synthesize event
+    t =    21.87s     Wait for com.personal.prp to idle
+    t =    23.24s Checking `Expect predicate `label CONTAINS "1/2"` for object "v2.day.status" StaticText`
+    t =    23.24s     Find the "v2.day.status" StaticText
+    t =    23.28s Checking existence of `"v2.start.47c015b6-c6c1-5a42-b5d4-61284ddba390" Button`
+    t =    23.31s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    23.31s     Wait for com.personal.prp to idle
+    t =    23.31s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    23.33s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    23.35s     Synthesize event
+    t =    23.64s     Wait for com.personal.prp to idle
+    t =    24.00s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    25.02s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    25.02s         Checking existence of `"v2.step.title" StaticText`
+    t =    26.10s Checking `Expect predicate `label CONTAINS "Flow A (example)"` for object "v2.step.title" StaticText`
+    t =    26.10s     Find the "v2.step.title" StaticText
+    t =    26.15s Checking existence of `"pose.done" Button`
+    t =    26.18s Checking existence of `"v2.finish" Button`
+    t =    26.20s Tap "v2.next" Button
+    t =    26.20s     Wait for com.personal.prp to idle
+    t =    26.20s     Find the "v2.next" Button
+    t =    26.23s     Check for interrupting elements affecting "v2.next" Button
+    t =    26.25s     Synthesize event
+    t =    26.54s     Wait for com.personal.prp to idle
+    t =    27.57s Checking `Expect predicate `label CONTAINS "Flow B (example)"` for object "v2.step.title" StaticText`
+    t =    27.57s     Find the "v2.step.title" StaticText
+    t =    27.63s Tap "v2.next" Button
+    t =    27.63s     Wait for com.personal.prp to idle
+    t =    27.63s     Find the "v2.next" Button
+    t =    27.66s     Check for interrupting elements affecting "v2.next" Button
+    t =    27.68s     Synthesize event
+    t =    27.97s     Wait for com.personal.prp to idle
+    t =    28.98s Checking `Expect predicate `label CONTAINS "TEST · Squat"` for object "v2.step.title" StaticText`
+    t =    28.98s     Find the "v2.step.title" StaticText
+    t =    29.04s Checking existence of `StaticText (First Match)`
+    t =    29.07s Checking existence of `"session.pause" Button`
+    t =    29.10s Pressing Home button
+    t =    29.56s Open com.personal.prp
+    t =    29.56s     Activate com.personal.prp
+    t =    30.05s         Wait for com.personal.prp to idle
+    t =    30.08s Waiting 5.0s for "v2.next" Button to exist
+    t =    31.09s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.next" Button`
+    t =    31.09s         Checking existence of `"v2.next" Button`
+    t =    31.15s Tap "‹ Exit" Button
+    t =    31.15s     Wait for com.personal.prp to idle
+    t =    31.15s     Find the "‹ Exit" Button
+    t =    31.18s     Check for interrupting elements affecting "‹ Exit" Button
+    t =    31.21s     Synthesize event
+    t =    31.49s     Wait for com.personal.prp to idle
+    t =    31.50s Tap "Save & exit" Button
+    t =    31.50s     Wait for com.personal.prp to idle
+    t =    31.50s     Find the "Save & exit" Button
+    t =    31.55s     Check for interrupting elements affecting "Save & exit" Button
+    t =    31.58s     Synthesize event
+    t =    31.87s     Wait for com.personal.prp to idle
+    t =    32.22s Waiting 5.0s for "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button to exist
+    t =    33.24s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    33.24s         Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    33.28s Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    34.33s Checking `Expect predicate `label CONTAINS "1/2"` for object "v2.day.status" StaticText`
+    t =    34.33s     Find the "v2.day.status" StaticText
+    t =    34.37s Terminate com.personal.prp:38642
+    t =    35.41s Open com.personal.prp
+    t =    35.41s     Launch com.personal.prp
+2026-11-20 13:09:54.974 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:09:54.974 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    35.64s         Setting up automation session
+    t =    36.15s         Wait for com.personal.prp to idle
+    t =    37.33s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    38.36s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    38.36s         Checking existence of `"pin.input" SecureTextField`
+    t =    38.42s Tap "pin.input" SecureTextField
+    t =    38.43s     Wait for com.personal.prp to idle
+    t =    38.43s     Find the "pin.input" SecureTextField
+    t =    38.43s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    38.44s     Synthesize event
+    t =    38.73s     Wait for com.personal.prp to idle
+    t =    39.07s Type '<redacted>' into "pin.input" SecureTextField
+    t =    39.07s     Wait for com.personal.prp to idle
+    t =    39.08s     Find the "pin.input" SecureTextField
+    t =    39.10s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    39.12s     Synthesize event
+    t =    39.38s     Wait for com.personal.prp to idle
+    t =    39.38s Waiting 5.0s for "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button to exist
+    t =    40.39s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    40.39s         Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    40.45s Tap "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    40.45s     Wait for com.personal.prp to idle
+    t =    40.45s     Find the "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    40.47s     Check for interrupting elements affecting "v2.start.a049095b-1187-593a-8752-315e99bdf779" Button
+    t =    40.49s     Synthesize event
+    t =    40.78s     Wait for com.personal.prp to idle
+    t =    41.18s Waiting 5.0s for "v2.step.title" StaticText to exist
+    t =    42.21s     Checking `Expect predicate `existsNoRetry == 1` for object "v2.step.title" StaticText`
+    t =    42.21s         Checking existence of `"v2.step.title" StaticText`
+    t =    43.30s Checking `Expect predicate `label CONTAINS "TEST · Squat"` for object "v2.step.title" StaticText`
+    t =    43.30s     Find the "v2.step.title" StaticText
+    t =    43.35s Tap "v2.next" Button
+    t =    43.35s     Wait for com.personal.prp to idle
+    t =    43.36s     Find the "v2.next" Button
+    t =    43.39s     Check for interrupting elements affecting "v2.next" Button
+    t =    43.41s     Synthesize event
+    t =    43.70s     Wait for com.personal.prp to idle
+    t =    43.70s Waiting 5.0s for "4 / 10" StaticText to exist
+    t =    44.73s     Checking `Expect predicate `existsNoRetry == 1` for object "4 / 10" StaticText`
+    t =    44.73s         Checking existence of `"4 / 10" StaticText`
+    t =    44.79s Tap "v2.next" Button
+    t =    44.79s     Wait for com.personal.prp to idle
+    t =    44.79s     Find the "v2.next" Button
+    t =    44.82s     Check for interrupting elements affecting "v2.next" Button
+    t =    44.85s     Synthesize event
+    t =    45.14s     Wait for com.personal.prp to idle
+    t =    45.14s Waiting 5.0s for "5 / 10" StaticText to exist
+    t =    46.15s     Checking `Expect predicate `existsNoRetry == 1` for object "5 / 10" StaticText`
+    t =    46.15s         Checking existence of `"5 / 10" StaticText`
+    t =    46.20s Tap "v2.next" Button
+    t =    46.20s     Wait for com.personal.prp to idle
+    t =    46.21s     Find the "v2.next" Button
+    t =    46.23s     Check for interrupting elements affecting "v2.next" Button
+    t =    46.26s     Synthesize event
+    t =    46.55s     Wait for com.personal.prp to idle
+    t =    46.55s Waiting 5.0s for "6 / 10" StaticText to exist
+    t =    47.58s     Checking `Expect predicate `existsNoRetry == 1` for object "6 / 10" StaticText`
+    t =    47.58s         Checking existence of `"6 / 10" StaticText`
+    t =    47.61s Tap "v2.next" Button
+    t =    47.61s     Wait for com.personal.prp to idle
+    t =    47.62s     Find the "v2.next" Button
+    t =    47.64s     Check for interrupting elements affecting "v2.next" Button
+    t =    47.66s     Synthesize event
+    t =    47.95s     Wait for com.personal.prp to idle
+    t =    47.95s Waiting 5.0s for "7 / 10" StaticText to exist
+    t =    48.98s     Checking `Expect predicate `existsNoRetry == 1` for object "7 / 10" StaticText`
+    t =    48.98s         Checking existence of `"7 / 10" StaticText`
+    t =    49.01s Tap "v2.next" Button
+    t =    49.01s     Wait for com.personal.prp to idle
+    t =    49.01s     Find the "v2.next" Button
+    t =    49.04s     Check for interrupting elements affecting "v2.next" Button
+    t =    49.06s     Synthesize event
+    t =    49.35s     Wait for com.personal.prp to idle
+    t =    49.35s Waiting 5.0s for "8 / 10" StaticText to exist
+    t =    50.37s     Checking `Expect predicate `existsNoRetry == 1` for object "8 / 10" StaticText`
+    t =    50.38s         Checking existence of `"8 / 10" StaticText`
+    t =    50.43s Tap "v2.next" Button
+    t =    50.43s     Wait for com.personal.prp to idle
+    t =    50.43s     Find the "v2.next" Button
+    t =    50.46s     Check for interrupting elements affecting "v2.next" Button
+    t =    50.48s     Synthesize event
+    t =    50.77s     Wait for com.personal.prp to idle
+    t =    50.77s Waiting 5.0s for "9 / 10" StaticText to exist
+    t =    51.80s     Checking `Expect predicate `existsNoRetry == 1` for object "9 / 10" StaticText`
+    t =    51.80s         Checking existence of `"9 / 10" StaticText`
+    t =    51.85s Tap "v2.next" Button
+    t =    51.85s     Wait for com.personal.prp to idle
+    t =    51.86s     Find the "v2.next" Button
+    t =    51.89s     Check for interrupting elements affecting "v2.next" Button
+    t =    51.91s     Synthesize event
+    t =    52.20s     Wait for com.personal.prp to idle
+    t =    52.20s Waiting 5.0s for "10 / 10" StaticText to exist
+    t =    53.23s     Checking `Expect predicate `existsNoRetry == 1` for object "10 / 10" StaticText`
+    t =    53.23s         Checking existence of `"10 / 10" StaticText`
+    t =    53.29s Checking existence of `"v2.finish" Button`
+    t =    53.31s Checking existence of `"v2.next" Button`
+    t =    54.35s Checking `Expect predicate `label CONTAINS "TEST · Meditation"` for object "v2.step.title" StaticText`
+    t =    54.35s     Find the "v2.step.title" StaticText
+    t =    54.40s Find the Target Application 'com.personal.prp'
+    t =    54.48s Added attachment named 'V2 final item'
+    t =    54.48s Tap "v2.finish" Button
+    t =    54.48s     Wait for com.personal.prp to idle
+    t =    54.48s     Find the "v2.finish" Button
+    t =    54.51s     Check for interrupting elements affecting "v2.finish" Button
+    t =    54.53s     Synthesize event
+    t =    54.82s     Wait for com.personal.prp to idle
+    t =    54.82s Waiting 5.0s for "Finish run?" StaticText to exist
+    t =    55.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Finish run?" StaticText`
+    t =    55.87s         Checking existence of `"Finish run?" StaticText`
+    t =    55.94s Find the Target Application 'com.personal.prp'
+    t =    56.04s Added attachment named 'V2 finish dialog'
+    t =    56.04s Tap "Save" Button
+    t =    56.04s     Wait for com.personal.prp to idle
+    t =    56.04s     Find the "Save" Button
+    t =    56.07s     Check for interrupting elements affecting "Save" Button
+    t =    56.10s     Synthesize event
+    t =    56.39s     Wait for com.personal.prp to idle
+    t =    57.78s Checking `Expect predicate `label CONTAINS "All sessions finished · 2/2"` for object "v2.day.status" StaticText`
+    t =    57.78s     Find the "v2.day.status" StaticText
+    t =    57.81s Checking existence of `"v2.start.a049095b-1187-593a-8752-315e99bdf779" Button`
+    t =    57.83s Find the Target Application 'com.personal.prp'
+    t =    57.90s Added attachment named 'V2 all finished'
+    t =    57.90s Checking existence of `"nav.home" Button`
+    t =    57.92s Tap "nav.home" Button
+    t =    57.92s     Wait for com.personal.prp to idle
+    t =    57.92s     Find the "nav.home" Button
+    t =    57.95s     Check for interrupting elements affecting "nav.home" Button
+    t =    57.97s     Synthesize event
+    t =    58.26s     Wait for com.personal.prp to idle
+    t =    58.26s Waiting 5.0s for "tile.health" Button to exist
+    t =    59.28s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    59.28s         Checking existence of `"tile.health" Button`
+    t =    59.31s Waiting 5.0s for "health.today" StaticText to exist
+    t =    60.33s     Checking `Expect predicate `existsNoRetry == 1` for object "health.today" StaticText`
+    t =    60.33s         Checking existence of `"health.today" StaticText`
+    t =    61.39s Checking `Expect predicate `label CONTAINS "2/2"` for object "health.today" StaticText`
+    t =    61.39s     Find the "health.today" StaticText
+    t =    61.42s Tear Down
+Test Case '-[PRPUITests.LaunchTests testV2MultipleSessionsMixedNavigationExitResumeRelaunchAndFinish]' passed (61.680 seconds).
+Test Case '-[PRPUITests.LaunchTests testWeightEntryRelaunchAndUnitChange]' started.
+    t =     0.00s Start Test at 2026-11-20 13:10:21.247
+    t =     0.02s Set Up
+    t =     0.03s Open com.personal.prp
+    t =     0.03s     Launch com.personal.prp
+    t =     0.03s         Terminate com.personal.prp:38811
+2026-11-20 13:10:22.334 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:10:22.334 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.29s         Setting up automation session
+    t =     1.85s         Wait for com.personal.prp to idle
+    t =     3.01s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =     4.04s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =     4.04s         Checking existence of `"pin.input" SecureTextField`
+    t =     4.10s Tap "pin.input" SecureTextField
+    t =     4.10s     Wait for com.personal.prp to idle
+    t =     4.10s     Find the "pin.input" SecureTextField
+    t =     4.11s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.12s     Synthesize event
+    t =     4.40s     Wait for com.personal.prp to idle
+    t =     4.75s Type '<redacted>' into "pin.input" SecureTextField
+    t =     4.76s     Wait for com.personal.prp to idle
+    t =     4.76s     Find the "pin.input" SecureTextField
+    t =     4.79s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     4.80s     Synthesize event
+    t =     5.07s     Wait for com.personal.prp to idle
+    t =     5.07s Waiting 5.0s for "再次输入" StaticText to exist
+    t =     6.11s     Checking `Expect predicate `existsNoRetry == 1` for object "再次输入" StaticText`
+    t =     6.11s         Checking existence of `"再次输入" StaticText`
+    t =     6.12s Tap "pin.input" SecureTextField
+    t =     6.12s     Wait for com.personal.prp to idle
+    t =     6.12s     Find the "pin.input" SecureTextField
+    t =     6.13s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.14s     Synthesize event
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.43s Type '<redacted>' into "pin.input" SecureTextField
+    t =     6.43s     Wait for com.personal.prp to idle
+    t =     6.49s     Find the "pin.input" SecureTextField
+    t =     6.50s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =     6.52s     Synthesize event
+    t =     6.78s     Wait for com.personal.prp to idle
+    t =     6.99s Waiting 5.0s for "tile.health" Button to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     8.02s         Checking existence of `"tile.health" Button`
+    t =     8.04s Checking existence of `"tab.Body" Button`
+    t =     8.05s Checking existence of `"nav.home" Button`
+    t =     8.06s Checking existence of `"io.back" Button`
+    t =     8.07s Waiting 5.0s for "tile.health" Button to exist
+    t =     9.10s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =     9.10s         Checking existence of `"tile.health" Button`
+    t =     9.13s Waiting 5.0s for "tile.health" Button to exist
+    t =    10.16s     Checking `Expect predicate `existsNoRetry == 1` for object "tile.health" Button`
+    t =    10.16s         Checking existence of `"tile.health" Button`
+    t =    10.19s Tap "tile.health" Button
+    t =    10.19s     Wait for com.personal.prp to idle
+    t =    10.19s     Find the "tile.health" Button
+    t =    10.21s     Check for interrupting elements affecting "tile.health" Button
+    t =    10.22s     Synthesize event
+    t =    10.51s     Wait for com.personal.prp to idle
+    t =    10.51s Waiting 5.0s for "tab.Train" Button to exist
+    t =    11.55s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.Train" Button`
+    t =    11.55s         Checking existence of `"tab.Train" Button`
+    t =    11.59s Tap "tab.Body" Button
+    t =    11.59s     Wait for com.personal.prp to idle
+    t =    11.59s     Find the "tab.Body" Button
+    t =    11.61s     Check for interrupting elements affecting "tab.Body" Button
+    t =    11.63s     Synthesize event
+    t =    11.92s     Wait for com.personal.prp to idle
+    t =    11.92s Tap "body.add" Button
+    t =    11.92s     Wait for com.personal.prp to idle
+    t =    11.92s     Find the "body.add" Button
+    t =    11.94s     Check for interrupting elements affecting "body.add" Button
+    t =    11.95s     Synthesize event
+    t =    12.24s     Wait for com.personal.prp to idle
+    t =    12.24s Waiting 5.0s for "body.weight" TextField to exist
+    t =    13.28s     Checking `Expect predicate `existsNoRetry == 1` for object "body.weight" TextField`
+    t =    13.28s         Checking existence of `"body.weight" TextField`
+    t =    13.31s Tap "body.weight" TextField
+    t =    13.31s     Wait for com.personal.prp to idle
+    t =    13.31s     Find the "body.weight" TextField
+    t =    13.34s     Check for interrupting elements affecting "body.weight" TextField
+    t =    13.35s     Synthesize event
+    t =    13.64s     Wait for com.personal.prp to idle
+    t =    13.90s Type '72.5' into "body.weight" TextField
+    t =    13.90s     Wait for com.personal.prp to idle
+    t =    13.90s     Find the "body.weight" TextField
+    t =    13.93s     Check for interrupting elements affecting "body.weight" TextField
+    t =    13.95s     Synthesize event
+    t =    14.22s     Wait for com.personal.prp to idle
+    t =    14.22s Tap "body.save" Button
+    t =    14.22s     Wait for com.personal.prp to idle
+    t =    14.23s     Find the "body.save" Button
+    t =    14.26s     Check for interrupting elements affecting "body.save" Button
+    t =    14.27s     Synthesize event
+    t =    14.56s     Wait for com.personal.prp to idle
+    t =    14.57s Waiting 5.0s for "72.5 kg" StaticText to exist
+    t =    15.58s     Checking `Expect predicate `existsNoRetry == 1` for object "72.5 kg" StaticText`
+    t =    15.59s         Checking existence of `"72.5 kg" StaticText`
+    t =    15.62s Terminate com.personal.prp:38967
+    t =    16.66s Open com.personal.prp
+    t =    16.66s     Launch com.personal.prp
+2026-11-20 13:10:37.908 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-20 13:10:37.908 xcodebuild[36962:802342] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    16.87s         Setting up automation session
+    t =    17.39s         Wait for com.personal.prp to idle
+    t =    18.53s Waiting 10.0s for "pin.input" SecureTextField to exist
+    t =    19.55s     Checking `Expect predicate `existsNoRetry == 1` for object "pin.input" SecureTextField`
+    t =    19.55s         Checking existence of `"pin.input" SecureTextField`
+    t =    19.62s Tap "pin.input" SecureTextField
+    t =    19.62s     Wait for com.personal.prp to idle
+    t =    19.62s     Find the "pin.input" SecureTextField
+    t =    19.63s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    19.63s     Synthesize event
+    t =    19.92s     Wait for com.personal.prp to idle
+    t =    20.27s Type '<redacted>' into "pin.input" SecureTextField
+    t =    20.27s     Wait for com.personal.prp to idle
+    t =    20.27s     Find the "pin.input" SecureTextField
+    t =    20.30s     Check for interrupting elements affecting "pin.input" SecureTextField
+    t =    20.31s     Synthesize event
+    t =    20.58s     Wait for com.personal.prp to idle
+    t =    20.58s Waiting 5.0s for "72.5 kg" StaticText to exist
+    t =    21.60s     Checking `Expect predicate `existsNoRetry == 1` for object "72.5 kg" StaticText`
+    t =    21.60s         Checking existence of `"72.5 kg" StaticText`
+    t =    21.64s Tap "kg ⇄" Button
+    t =    21.64s     Wait for com.personal.prp to idle
+    t =    21.64s     Find the "kg ⇄" Button
+    t =    21.66s     Check for interrupting elements affecting "kg ⇄" Button
+    t =    21.67s     Synthesize event
+    t =    21.96s     Wait for com.personal.prp to idle
+    t =    21.96s Waiting 5.0s for "159.84 lb" StaticText to exist
+    t =    22.99s     Checking `Expect predicate `existsNoRetry == 1` for object "159.84 lb" StaticText`
+    t =    22.99s         Checking existence of `"159.84 lb" StaticText`
+    t =    23.03s Find the Target Application 'com.personal.prp'
+    t =    23.10s Added attachment named 'Screenshot of Target Application 'com.personal.prp'.png'
+    t =    23.10s Tear Down
+Test Case '-[PRPUITests.LaunchTests testWeightEntryRelaunchAndUnitChange]' passed (23.350 seconds).
+Test Suite 'LaunchTests' passed at 2026-11-20 13:10:44.597.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 325.700 (325.711) seconds
+Test Suite 'PRPUITests.xctest' passed at 2026-11-20 13:10:44.598.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 325.700 (325.712) seconds
+Test Suite 'All tests' passed at 2026-11-20 13:10:44.598.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 325.700 (325.713) seconds
+2026-11-20 13:10:54.275 xcodebuild[36962:802342] [MT] IDETestOperationsObserverDebug: 355.030 elapsed -- Testing started completed.
+2026-11-20 13:10:54.275 xcodebuild[36962:802342] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-20 13:10:54.275 xcodebuild[36962:802342] [MT] IDETestOperationsObserverDebug: 355.030 sec, +355.030 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/tot/Documents/Dev/PRP/.build-contract/Logs/Test/Test-PRP-2026.11.20_13-04-57-+0800.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

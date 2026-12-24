@@ -1,0 +1,981 @@
+{
+  "app_version": "1.0",
+  "checksum": "3fbcf76f2afde08871ecb1adee35092113a6dc1722c7e0190360df3a19bf806b",
+  "database_version": 9,
+  "exported_at": "2026-11-20T05:04:25Z",
+  "schema_version": 2,
+  "tables": {
+    "app_settings": [],
+    "body_weight_entries": [],
+    "daily_meal_choices_v2": [
+      {
+        "meal_id": "2E9F7DE2-737B-433E-B2F4-5EE4B5C3FE56",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "1B2EFC29-EC6A-4D97-BCA4-BDB0C940DFCE",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "84BBB58F-7BAA-4938-ADFA-EB507779CBAD",
+        "options": "[{\"id\":\"eeb18d4a-70ce-57dc-807c-072e98d95030\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"7a709fa0-b3e3-5a64-991b-9d0eff5c9ba1\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"c1c9da5d-d1c4-5d68-935b-a5448db52fbc\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"a47eaf46-4fce-51bd-b208-27bd45a09218\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}]",
+        "selected_id": "eeb18d4a-70ce-57dc-807c-072e98d95030"
+      },
+      {
+        "meal_id": "DE8FB07A-D3BD-43A6-81AA-D27E0321F73F",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "D655D5F8-172B-4AB7-A156-FE9279BBB031",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "B8CBE000-C5C8-47A9-8F09-4064D35E769B",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "3086D1C2-7577-404D-9A9F-944CFCE632FA",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "AC25AC28-A022-4AD8-B155-7CE31959F0A5",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "0ABE96AA-9A85-4793-BB78-9F7917473891",
+        "options": "[{\"id\":\"8144ff3b-7101-5bcd-a438-1e5cb333dbbd\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"60c49efb-cc82-5d63-893b-89ca85a2d25b\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"ca33f07d-55d9-5e88-b94c-a4e1d006d6ba\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"4a443984-5e37-52dc-90bc-6f74560174cc\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}]",
+        "selected_id": "8144ff3b-7101-5bcd-a438-1e5cb333dbbd"
+      },
+      {
+        "meal_id": "D74436B0-B5AB-4EBD-9682-68A55137A7E9",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "81EBBA64-539C-4B74-819D-E36FC958FD93",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "C130243E-171D-4DBB-AD4B-AD78C3C394FE",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "55AD3E1A-5A1C-4191-8866-8D9E9933D11D",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "EBD54319-1215-44DB-A044-1AB2E643EE4F",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "145CA01D-CEF7-4E55-B1E0-EEDE4E7F95DB",
+        "options": "[{\"id\":\"9f0343e1-6e89-5ca9-9d38-63018ab8c2f0\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"111b9dd0-5d4c-515a-b7d4-8ac921ac36fe\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"793c4b13-4d09-523d-883c-be5b2808c1dd\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"71b97ab9-53be-56d8-9649-81974388a7ef\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}]",
+        "selected_id": "9f0343e1-6e89-5ca9-9d38-63018ab8c2f0"
+      },
+      {
+        "meal_id": "ED4750AE-9398-4904-8249-D681C21B58B7",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "CC77E963-ED6F-4698-90FF-AC81C0CAFDB8",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "141DDF9C-B51F-4E04-B3FB-153771D0CC5B",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "9EA558CE-033E-45E2-BA3A-752C12030A12",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "35409AA6-2048-4156-A38B-FF3292FD254A",
+        "options": "[]",
+        "selected_id": null
+      },
+      {
+        "meal_id": "BA73BB00-073D-4E88-A430-7C6DA5639AD0",
+        "options": "[{\"id\":\"34f74daf-6f41-57da-bd22-83673cdb7b3d\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"6e8adb4d-4190-502f-992e-74518254b7ff\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"c4aaaffb-e473-5feb-957a-d1a7cb787e6f\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"fd8d9318-63f2-5ba1-8a58-2080463f6524\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}]",
+        "selected_id": "34f74daf-6f41-57da-bd22-83673cdb7b3d"
+      }
+    ],
+    "daily_meal_templates_v2": [
+      {
+        "id": "3CC1BE47-3068-48AC-844A-CB952AFF896B",
+        "local_date": "2026-11-20",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"5c553143-691c-5f40-bfa4-65980ba510d2\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "FD5EDCB7-0DB4-4CA2-9EC2-E4D9CB650161",
+        "local_date": "2026-11-20",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"ab4428fa-4b89-5ed2-869f-e0e30a1e7b6a\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "A210EBD6-0659-4D17-8E9D-AF8045979BD6",
+        "local_date": "2026-11-20",
+        "payload": "{\"alternatives\":[{\"id\":\"eeb18d4a-70ce-57dc-807c-072e98d95030\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"7a709fa0-b3e3-5a64-991b-9d0eff5c9ba1\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"c1c9da5d-d1c4-5d68-935b-a5448db52fbc\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"a47eaf46-4fce-51bd-b208-27bd45a09218\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}],\"items\":[],\"selectedAlternativeID\":\"eeb18d4a-70ce-57dc-807c-072e98d95030\",\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "087CCEF2-4567-480E-B873-70781A67527A",
+        "local_date": "2026-11-21",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"b200fdb2-8432-5db5-8a07-ad0e3fc1d7a5\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "6A091231-39CE-463F-8AFC-FEFBB1D762E3",
+        "local_date": "2026-11-21",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"c16b84d2-de7b-55ee-8a1d-634d04061ba8\",\"name\":\"TEST ONLY · Unknown nutrition\",\"nutrition\":{\"carbs\":null,\"fat\":null,\"kcal\":null,\"protein\":null},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"readyToEat\"},\"id\":\"d2db888e-a134-5c5a-933d-4edac0c87c35\",\"quantity\":null,\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "EA1D04B2-681A-4C9D-B00E-181DE518B1A8",
+        "local_date": "2026-11-21",
+        "payload": "{\"alternatives\":[],\"items\":[],\"selectedAlternativeID\":null,\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "AEF469AD-19E3-445E-8DFF-CCEDA58E122D",
+        "local_date": "2026-11-22",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"53a9b8bb-0084-5fd2-8dbd-7757ac89057a\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "6D31DF51-CF82-40CA-9E7C-382280B55724",
+        "local_date": "2026-11-22",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"e71839bc-5318-5657-9b3c-b7ebb02ab67c\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "423EC254-74A2-4D87-89AB-A767B75B404B",
+        "local_date": "2026-11-22",
+        "payload": "{\"alternatives\":[{\"id\":\"8144ff3b-7101-5bcd-a438-1e5cb333dbbd\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"60c49efb-cc82-5d63-893b-89ca85a2d25b\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"ca33f07d-55d9-5e88-b94c-a4e1d006d6ba\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"4a443984-5e37-52dc-90bc-6f74560174cc\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}],\"items\":[],\"selectedAlternativeID\":\"8144ff3b-7101-5bcd-a438-1e5cb333dbbd\",\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "77C55672-3358-4ED8-835E-5410E26330A7",
+        "local_date": "2026-11-23",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3e696310-2523-561b-8a0e-85400b3310ee\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "99F3530F-6E01-4E6B-B94A-93D39BDB60CC",
+        "local_date": "2026-11-23",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3a5e912b-ab4c-5ce7-92d2-e13c4c3d7329\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "3AD1EF93-ED81-443C-B588-1B5E7A887FC9",
+        "local_date": "2026-11-23",
+        "payload": "{\"alternatives\":[],\"items\":[],\"selectedAlternativeID\":null,\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "B61C3257-DAC9-485E-A6A3-DCDDA0D74AB2",
+        "local_date": "2026-11-24",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"e30094db-04ab-5b2b-8850-91b503f74546\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "404C0F82-0057-444E-AB5F-4DBE8B749217",
+        "local_date": "2026-11-24",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"9534b247-089c-5d1b-a3de-563fe1453654\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "4286418F-B260-4495-B211-E8C8A8B31DF9",
+        "local_date": "2026-11-24",
+        "payload": "{\"alternatives\":[{\"id\":\"9f0343e1-6e89-5ca9-9d38-63018ab8c2f0\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"111b9dd0-5d4c-515a-b7d4-8ac921ac36fe\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"793c4b13-4d09-523d-883c-be5b2808c1dd\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"71b97ab9-53be-56d8-9649-81974388a7ef\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}],\"items\":[],\"selectedAlternativeID\":\"9f0343e1-6e89-5ca9-9d38-63018ab8c2f0\",\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "336753AF-191C-48A5-9AF5-5D8C117F67AD",
+        "local_date": "2026-11-25",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"116b7e69-79e5-543c-9008-74b19471cd27\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "CEBF8BC2-4FAD-4F7E-B35E-8E4383A5DD83",
+        "local_date": "2026-11-25",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"434718f2-f2a8-54fd-9cb7-01ff5f61c6b6\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "0E9A1504-2062-4405-A791-2B53C7A805BB",
+        "local_date": "2026-11-25",
+        "payload": "{\"alternatives\":[],\"items\":[],\"selectedAlternativeID\":null,\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "BC924E7A-77DC-4BF5-8669-8199F5072A1C",
+        "local_date": "2026-11-26",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3047763e-a5cb-5604-bf77-001406a8ea3c\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"breakfast\",\"time\":\"08:30\",\"title\":\"TEST · Breakfast\"}",
+        "slot_id": "breakfast",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "446206A4-422B-472A-81BC-21B98055298D",
+        "local_date": "2026-11-26",
+        "payload": "{\"alternatives\":[],\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"994349af-39a1-57c4-8bb5-7f32a9322c23\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}],\"selectedAlternativeID\":null,\"slotID\":\"lunch\",\"time\":\"12:30\",\"title\":\"TEST · Lunch\"}",
+        "slot_id": "lunch",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "2CCC32DD-971E-4A6C-92E4-93C9B85B31C0",
+        "local_date": "2026-11-26",
+        "payload": "{\"alternatives\":[{\"id\":\"34f74daf-6f41-57da-bd22-83673cdb7b3d\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"6e8adb4d-4190-502f-992e-74518254b7ff\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option A\"},{\"id\":\"c4aaaffb-e473-5feb-957a-d1a7cb787e6f\",\"items\":[{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"fd8d9318-63f2-5ba1-8a58-2080463f6524\",\"quantity\":{\"milli\":3000,\"unit\":\"piece\"},\"source\":\"external\"}],\"title\":\"TEST · Option B\"}],\"items\":[],\"selectedAlternativeID\":\"34f74daf-6f41-57da-bd22-83673cdb7b3d\",\"slotID\":\"dinner\",\"time\":\"19:00\",\"title\":\"TEST · Dinner\"}",
+        "slot_id": "dinner",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      }
+    ],
+    "daily_meals": [
+      {
+        "draft_revision": 1,
+        "id": "2E9F7DE2-737B-433E-B2F4-5EE4B5C3FE56",
+        "local_date": "2026-11-20",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "1B2EFC29-EC6A-4D97-BCA4-BDB0C940DFCE",
+        "local_date": "2026-11-20",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "84BBB58F-7BAA-4938-ADFA-EB507779CBAD",
+        "local_date": "2026-11-20",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "DE8FB07A-D3BD-43A6-81AA-D27E0321F73F",
+        "local_date": "2026-11-21",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "D655D5F8-172B-4AB7-A156-FE9279BBB031",
+        "local_date": "2026-11-21",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "B8CBE000-C5C8-47A9-8F09-4064D35E769B",
+        "local_date": "2026-11-21",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "3086D1C2-7577-404D-9A9F-944CFCE632FA",
+        "local_date": "2026-11-22",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "AC25AC28-A022-4AD8-B155-7CE31959F0A5",
+        "local_date": "2026-11-22",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "0ABE96AA-9A85-4793-BB78-9F7917473891",
+        "local_date": "2026-11-22",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "D74436B0-B5AB-4EBD-9682-68A55137A7E9",
+        "local_date": "2026-11-23",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "81EBBA64-539C-4B74-819D-E36FC958FD93",
+        "local_date": "2026-11-23",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "C130243E-171D-4DBB-AD4B-AD78C3C394FE",
+        "local_date": "2026-11-23",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "55AD3E1A-5A1C-4191-8866-8D9E9933D11D",
+        "local_date": "2026-11-24",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "EBD54319-1215-44DB-A044-1AB2E643EE4F",
+        "local_date": "2026-11-24",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "145CA01D-CEF7-4E55-B1E0-EEDE4E7F95DB",
+        "local_date": "2026-11-24",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "ED4750AE-9398-4904-8249-D681C21B58B7",
+        "local_date": "2026-11-25",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "CC77E963-ED6F-4698-90FF-AC81C0CAFDB8",
+        "local_date": "2026-11-25",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "141DDF9C-B51F-4E04-B3FB-153771D0CC5B",
+        "local_date": "2026-11-25",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "9EA558CE-033E-45E2-BA3A-752C12030A12",
+        "local_date": "2026-11-26",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "breakfast",
+        "time": "08:30",
+        "title": "TEST · Breakfast",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "35409AA6-2048-4156-A38B-FF3292FD254A",
+        "local_date": "2026-11-26",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "lunch",
+        "time": "12:30",
+        "title": "TEST · Lunch",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "draft_revision": 1,
+        "id": "BA73BB00-073D-4E88-A430-7C6DA5639AD0",
+        "local_date": "2026-11-26",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "slot_id": "dinner",
+        "time": "19:00",
+        "title": "TEST · Dinner",
+        "user_edited": 0,
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      }
+    ],
+    "daily_nutrition_targets": [
+      {
+        "local_date": "2026-11-20",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2000,\"protein\":100}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-21",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2100,\"protein\":101}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-22",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2200,\"protein\":102}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-23",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2300,\"protein\":103}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-24",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2400,\"protein\":104}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-25",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2500,\"protein\":105}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-26",
+        "nutrition": "{\"carbs\":250,\"fat\":60,\"kcal\":2600,\"protein\":106}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      }
+    ],
+    "exercise_library": [
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "",
+        "exercise_id": null,
+        "id": "387DD48A-18DB-4672-B910-EB923113B03D",
+        "kind": "run",
+        "muscle": "",
+        "name": "TEST · Run",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      },
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "",
+        "exercise_id": null,
+        "id": "382F6128-CA2B-43E0-B96B-B699B6ADE472",
+        "kind": "yoga",
+        "muscle": "",
+        "name": "Flow A (example)",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      },
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "",
+        "exercise_id": null,
+        "id": "6C8ECA11-2440-4BDF-A510-8141305C623A",
+        "kind": "yoga",
+        "muscle": "",
+        "name": "Flow B (example)",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      },
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "Illustrative breathing awareness",
+        "exercise_id": null,
+        "id": "6DDFE162-73D8-471C-A5B8-3B486D22CFDD",
+        "kind": "meditation",
+        "muscle": "",
+        "name": "TEST · Meditation",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      },
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "",
+        "exercise_id": "e2a4d532-89ec-503b-9d81-c6fa0ba8b90d",
+        "id": "840C5361-D056-467C-97DE-79DFF94CEDF8",
+        "kind": "strength",
+        "muscle": "",
+        "name": "TEST · Squat",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      },
+      {
+        "archived": 0,
+        "created_at": 1795132800000,
+        "cue": "",
+        "exercise_id": null,
+        "id": "E93C38F8-DB4B-4C60-AF31-BC02219C4A43",
+        "kind": "run",
+        "muscle": "",
+        "name": "TEST · Intervals",
+        "origin": "plan",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000,
+        "video": null
+      }
+    ],
+    "exercises": [],
+    "export_jobs": [],
+    "foods": [
+      {
+        "archived": 0,
+        "basis_milli": 1000,
+        "created_at": 0,
+        "estimated": 1,
+        "id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "name": "TEST ONLY · Egg",
+        "nutrition": "{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3}",
+        "origin": "plan",
+        "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+        "state": "cooked",
+        "unit": "piece",
+        "updated_at": 0
+      },
+      {
+        "archived": 0,
+        "basis_milli": 1000,
+        "created_at": 0,
+        "estimated": 1,
+        "id": "c16b84d2-de7b-55ee-8a1d-634d04061ba8",
+        "name": "TEST ONLY · Unknown nutrition",
+        "nutrition": "{\"carbs\":null,\"fat\":null,\"kcal\":null,\"protein\":null}",
+        "origin": "plan",
+        "source": "Synthetic acceptance-test reference, not a dietary recommendation",
+        "state": "readyToEat",
+        "unit": "piece",
+        "updated_at": 0
+      }
+    ],
+    "import_jobs": [
+      {
+        "created_at": 1795132800000,
+        "hash": "f27296195d6f0d7f28bd1ddd814939fcfe86ac835dc0b4598f7f4f42b4a5546a",
+        "id": "58D0CA8E-F15D-4470-BE9A-51C4EA45D024",
+        "result": "applied 2026-11-20..2026-11-26",
+        "type": "prp_plan"
+      }
+    ],
+    "intake_items": [],
+    "inventory_movements": [],
+    "meal_draft_items": [
+      {
+        "daily_meal_id": "2E9F7DE2-737B-433E-B2F4-5EE4B5C3FE56",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "F39A6B97-2933-4E12-8167-C47A6C584596",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"5c553143-691c-5f40-bfa4-65980ba510d2\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "1B2EFC29-EC6A-4D97-BCA4-BDB0C940DFCE",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "649FEC2C-DB21-43CC-BCF3-67AB947E4C69",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"ab4428fa-4b89-5ed2-869f-e0e30a1e7b6a\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "84BBB58F-7BAA-4938-ADFA-EB507779CBAD",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "A36F046C-6955-44FB-A342-9532D02C91BA",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"7a709fa0-b3e3-5a64-991b-9d0eff5c9ba1\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "DE8FB07A-D3BD-43A6-81AA-D27E0321F73F",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "3CCB40D2-E80A-4DF2-942C-36CC376E5618",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"b200fdb2-8432-5db5-8a07-ad0e3fc1d7a5\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "D655D5F8-172B-4AB7-A156-FE9279BBB031",
+        "food_id": "c16b84d2-de7b-55ee-8a1d-634d04061ba8",
+        "id": "2B5128F2-6FDE-46A2-9BA8-85C2552DC3AD",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"c16b84d2-de7b-55ee-8a1d-634d04061ba8\",\"name\":\"TEST ONLY · Unknown nutrition\",\"nutrition\":{\"carbs\":null,\"fat\":null,\"kcal\":null,\"protein\":null},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"readyToEat\"},\"id\":\"d2db888e-a134-5c5a-933d-4edac0c87c35\",\"quantity\":null,\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "3086D1C2-7577-404D-9A9F-944CFCE632FA",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "2AD230F0-8687-455F-9FFF-F2654827B895",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"53a9b8bb-0084-5fd2-8dbd-7757ac89057a\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "AC25AC28-A022-4AD8-B155-7CE31959F0A5",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "7B419348-8B95-40B7-8A1C-63F36EDA45C6",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"e71839bc-5318-5657-9b3c-b7ebb02ab67c\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "0ABE96AA-9A85-4793-BB78-9F7917473891",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "229C5BE4-F256-44AF-BB25-05E555D5BD48",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"60c49efb-cc82-5d63-893b-89ca85a2d25b\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "D74436B0-B5AB-4EBD-9682-68A55137A7E9",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "5CBC1A93-1D8F-440B-A5FE-45C9DC7D630C",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3e696310-2523-561b-8a0e-85400b3310ee\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "81EBBA64-539C-4B74-819D-E36FC958FD93",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "EF947B0B-0925-4BE6-92FE-5A8FF42D538A",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3a5e912b-ab4c-5ce7-92d2-e13c4c3d7329\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "55AD3E1A-5A1C-4191-8866-8D9E9933D11D",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "FCE1AF1F-DD0D-4EF2-A731-00C20EE5B795",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"e30094db-04ab-5b2b-8850-91b503f74546\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "EBD54319-1215-44DB-A044-1AB2E643EE4F",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "5305AA1A-2636-434E-9BBE-471823F46C20",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"9534b247-089c-5d1b-a3de-563fe1453654\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "145CA01D-CEF7-4E55-B1E0-EEDE4E7F95DB",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "BDDD20F3-0ABE-4F16-B3A0-E27BD496E531",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"111b9dd0-5d4c-515a-b7d4-8ac921ac36fe\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "ED4750AE-9398-4904-8249-D681C21B58B7",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "088A4310-221F-48D7-96C9-4FEF3D648628",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"116b7e69-79e5-543c-9008-74b19471cd27\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "CC77E963-ED6F-4698-90FF-AC81C0CAFDB8",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "102ECFE3-334F-4EFB-926E-8043C6B9A504",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"434718f2-f2a8-54fd-9cb7-01ff5f61c6b6\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "9EA558CE-033E-45E2-BA3A-752C12030A12",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "EE42CC46-1C51-4D1C-8D4E-A4BF27C43E1E",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"3047763e-a5cb-5604-bf77-001406a8ea3c\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "35409AA6-2048-4156-A38B-FF3292FD254A",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "BCDD6DD2-F1CB-4BA2-B031-F37775B0F0A9",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"994349af-39a1-57c4-8bb5-7f32a9322c23\",\"quantity\":{\"milli\":2000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      },
+      {
+        "daily_meal_id": "BA73BB00-073D-4E88-A430-7C6DA5639AD0",
+        "food_id": "a1d8b857-eb92-52c3-89a9-653c198c338f",
+        "id": "7DE3CE61-02DA-4339-9630-FFC0C102A106",
+        "payload": "{\"batchIDs\":[],\"food\":{\"basis\":{\"milli\":1000,\"unit\":\"piece\"},\"estimated\":true,\"id\":\"a1d8b857-eb92-52c3-89a9-653c198c338f\",\"name\":\"TEST ONLY · Egg\",\"nutrition\":{\"carbs\":0.4,\"fat\":4.8,\"kcal\":72,\"protein\":6.3},\"source\":\"Synthetic acceptance-test reference, not a dietary recommendation\",\"state\":\"cooked\"},\"id\":\"6e8adb4d-4190-502f-992e-74518254b7ff\",\"quantity\":{\"milli\":1000,\"unit\":\"piece\"},\"source\":\"external\"}",
+        "position": 0
+      }
+    ],
+    "meal_intakes": [],
+    "meal_template_items": [],
+    "meal_templates": [],
+    "mood_entries": [],
+    "operations": [],
+    "plan_versions": [
+      {
+        "created_at": 1795132800000,
+        "id": "FA2133D1-563F-4F4D-8096-08DB6734D599",
+        "payload": "{\n  \"schema_version\": 2,\n  \"type\": \"prp_plan\",\n  \"exported_at\": \"2026-11-20T00:00:00Z\",\n  \"app_version\": \"1.0\",\n  \"plan_id\": \"cc45d2e0-ff6f-5baf-946a-fce1c7b1eb2f\",\n  \"revision\": 1,\n  \"base_revision\": 0,\n  \"effective_from\": \"2026-11-20\",\n  \"effective_to\": \"2026-11-26\",\n  \"timezone\": \"Asia/Shanghai\",\n  \"mode\": \"replace_future_window\",\n  \"units\": {\n    \"training_weight\": \"mg\",\n    \"food_quantity\": \"milli\",\n    \"nutrients\": \"decimal\"\n  },\n  \"training\": {\n    \"anchor_date\": \"2026-11-20\",\n    \"cycle_length\": 3,\n    \"days\": [\n      {\n        \"sessions\": [\n          {\n            \"id\": \"47c015b6-c6c1-5a42-b5d4-61284ddba390\",\n            \"name\": \"TEST ONLY · Morning run\",\n            \"planned_start\": \"07:00\",\n            \"items\": [\n              {\n                \"id\": \"ad7c7c7e-9d9f-55fb-b017-d655e0a905ea\",\n                \"phase\": \"main\",\n                \"type\": \"cardio\",\n                \"cardio\": {\n                  \"name\": \"TEST · Run\",\n                  \"duration_seconds\": {\n                    \"min\": 3000,\n                    \"max\": 3600\n                  },\n                  \"distance_meters\": null,\n                  \"intensity\": \"Test description only; choose suitable intensity\",\n                  \"intervals\": null\n                }\n              }\n            ]\n          },\n          {\n            \"id\": \"a049095b-1187-593a-8752-315e99bdf779\",\n            \"name\": \"TEST ONLY · Afternoon mixed\",\n            \"planned_start\": \"16:00\",\n            \"items\": [\n              {\n                \"id\": \"b27755da-44f4-5073-919e-97fadd1415d5\",\n                \"phase\": \"warmup\",\n                \"type\": \"yoga\",\n                \"yoga\": {\n                  \"name\": \"TEST · Yoga flow\",\n                  \"duration_seconds\": {\n                    \"min\": 600,\n                    \"max\": 600\n                  },\n                  \"steps\": [\n                    {\n                      \"name\": \"Flow A (example)\",\n                      \"seconds\": null\n                    },\n                    {\n                      \"name\": \"Flow B (example)\",\n                      \"seconds\": null\n                    }\n                  ]\n                }\n              },\n              {\n                \"id\": \"21823577-3416-5307-9951-84f632a465d1\",\n                \"phase\": \"main\",\n                \"type\": \"strength\",\n                \"strength\": {\n                  \"exercise_id\": \"e2a4d532-89ec-503b-9d81-c6fa0ba8b90d\",\n                  \"name\": \"TEST · Squat\",\n                  \"equipment\": \"bodyweight / optional load\",\n                  \"load_basis\": \"total\",\n                  \"sets\": [\n                    {\n                      \"reps\": {\n                        \"min\": 8,\n                        \"max\": 12\n                      },\n                      \"weight\": null,\n                      \"rir\": 3,\n                      \"rest_seconds\": 90\n                    },\n                    {\n                      \"reps\": {\n                        \"min\": 8,\n                        \"max\": 12\n                      },\n                      \"weight\": {\n                        \"milligrams\": 0\n                      },\n                      \"rir\": null,\n                      \"rest_seconds\": 90\n                    }\n                  ]\n                }\n              },\n              {\n                \"id\": \"6d945087-30f2-548f-87c5-b53112054082\",\n                \"phase\": \"main\",\n                \"type\": \"cardio\",\n                \"cardio\": {\n                  \"name\": \"TEST · Intervals\",\n                  \"duration_seconds\": {\n                    \"min\": 900,\n                    \"max\": 900\n                  },\n                  \"distance_meters\": null,\n                  \"intensity\": \"Illustrative only\",\n                  \"intervals\": {\n                    \"repeats\": 3,\n                    \"stages\": [\n                      {\n                        \"name\": \"Easy\",\n                        \"seconds\": 180,\n                        \"intensity\": \"easy test stage\"\n                      },\n                      {\n                        \"name\": \"Brisk\",\n                        \"seconds\": 120,\n                        \"intensity\": \"brisk test stage\"\n                      }\n                    ]\n                  }\n                }\n              },\n              {\n                \"id\": \"86aba312-6b60-5fec-9aa5-2136af4c022d\",\n                \"phase\": \"cooldown\",\n                \"type\": \"meditation\",\n                \"meditation\": {\n                  \"name\": \"TEST · Meditation\",\n                  \"duration_seconds\": {\n                    \"min\": 300,\n                    \"max\": 300\n                  },\n                  \"method\": \"Illustrative breathing awareness\"\n                }\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"sessions\": [\n          {\n            \"id\": \"768b4d86-3616-5313-bf4f-fd39f8e43861\",\n            \"name\": \"TEST ONLY · Recovery\",\n            \"planned_start\": null,\n            \"items\": [\n              {\n                \"id\": \"b27755da-44f4-5073-919e-97fadd1415d5\",\n                \"phase\": \"warmup\",\n                \"type\": \"yoga\",\n                \"yoga\": {\n                  \"name\": \"TEST · Yoga flow\",\n                  \"duration_seconds\": {\n                    \"min\": 600,\n                    \"max\": 600\n                  },\n                  \"steps\": [\n                    {\n                      \"name\": \"Flow A (example)\",\n                      \"seconds\": null\n                    },\n                    {\n                      \"name\": \"Flow B (example)\",\n                      \"seconds\": null\n                    }\n                  ]\n                }\n              },\n              {\n                \"id\": \"86aba312-6b60-5fec-9aa5-2136af4c022d\",\n                \"phase\": \"cooldown\",\n                \"type\": \"meditation\",\n                \"meditation\": {\n                  \"name\": \"TEST · Meditation\",\n                  \"duration_seconds\": {\n                    \"min\": 300,\n                    \"max\": 300\n                  },\n                  \"method\": \"Illustrative breathing awareness\"\n                }\n              }\n            ]\n          }\n        ]\n      },\n      {\n        \"sessions\": []\n      }\n    ]\n  },\n  \"diet\": {\n    \"food_definitions\": [\n      {\n        \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n        \"name\": \"TEST ONLY · Egg\",\n        \"state\": \"cooked\",\n        \"basis\": {\n          \"milli\": 1000,\n          \"unit\": \"piece\"\n        },\n        \"nutrition\": {\n          \"kcal\": 72,\n          \"protein\": 6.3,\n          \"carbs\": 0.4,\n          \"fat\": 4.8\n        },\n        \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n        \"estimated\": true\n      },\n      {\n        \"id\": \"c16b84d2-de7b-55ee-8a1d-634d04061ba8\",\n        \"name\": \"TEST ONLY · Unknown nutrition\",\n        \"state\": \"readyToEat\",\n        \"basis\": {\n          \"milli\": 1000,\n          \"unit\": \"piece\"\n        },\n        \"nutrition\": {\n          \"kcal\": null,\n          \"protein\": null,\n          \"carbs\": null,\n          \"fat\": null\n        },\n        \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n        \"estimated\": true\n      }\n    ],\n    \"days\": [\n      {\n        \"date\": \"2026-11-20\",\n        \"targets\": {\n          \"kcal\": 2000,\n          \"protein\": 100,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"5c553143-691c-5f40-bfa4-65980ba510d2\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 1000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"ab4428fa-4b89-5ed2-869f-e0e30a1e7b6a\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [\n              {\n                \"id\": \"eeb18d4a-70ce-57dc-807c-072e98d95030\",\n                \"title\": \"TEST · Option A\",\n                \"items\": [\n                  {\n                    \"id\": \"7a709fa0-b3e3-5a64-991b-9d0eff5c9ba1\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 1000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              },\n              {\n                \"id\": \"c1c9da5d-d1c4-5d68-935b-a5448db52fbc\",\n                \"title\": \"TEST · Option B\",\n                \"items\": [\n                  {\n                    \"id\": \"a47eaf46-4fce-51bd-b208-27bd45a09218\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 3000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              }\n            ],\n            \"selected_alternative_id\": \"eeb18d4a-70ce-57dc-807c-072e98d95030\"\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-21\",\n        \"targets\": {\n          \"kcal\": 2100,\n          \"protein\": 101,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"b200fdb2-8432-5db5-8a07-ad0e3fc1d7a5\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"d2db888e-a134-5c5a-933d-4edac0c87c35\",\n                \"food\": {\n                  \"id\": \"c16b84d2-de7b-55ee-8a1d-634d04061ba8\",\n                  \"name\": \"TEST ONLY · Unknown nutrition\",\n                  \"state\": \"readyToEat\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": null,\n                    \"protein\": null,\n                    \"carbs\": null,\n                    \"fat\": null\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": null,\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-22\",\n        \"targets\": {\n          \"kcal\": 2200,\n          \"protein\": 102,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"53a9b8bb-0084-5fd2-8dbd-7757ac89057a\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 1000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"e71839bc-5318-5657-9b3c-b7ebb02ab67c\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [\n              {\n                \"id\": \"8144ff3b-7101-5bcd-a438-1e5cb333dbbd\",\n                \"title\": \"TEST · Option A\",\n                \"items\": [\n                  {\n                    \"id\": \"60c49efb-cc82-5d63-893b-89ca85a2d25b\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 1000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              },\n              {\n                \"id\": \"ca33f07d-55d9-5e88-b94c-a4e1d006d6ba\",\n                \"title\": \"TEST · Option B\",\n                \"items\": [\n                  {\n                    \"id\": \"4a443984-5e37-52dc-90bc-6f74560174cc\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 3000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              }\n            ],\n            \"selected_alternative_id\": \"8144ff3b-7101-5bcd-a438-1e5cb333dbbd\"\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-23\",\n        \"targets\": {\n          \"kcal\": 2300,\n          \"protein\": 103,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"3e696310-2523-561b-8a0e-85400b3310ee\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"3a5e912b-ab4c-5ce7-92d2-e13c4c3d7329\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-24\",\n        \"targets\": {\n          \"kcal\": 2400,\n          \"protein\": 104,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"e30094db-04ab-5b2b-8850-91b503f74546\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 1000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"9534b247-089c-5d1b-a3de-563fe1453654\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [\n              {\n                \"id\": \"9f0343e1-6e89-5ca9-9d38-63018ab8c2f0\",\n                \"title\": \"TEST · Option A\",\n                \"items\": [\n                  {\n                    \"id\": \"111b9dd0-5d4c-515a-b7d4-8ac921ac36fe\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 1000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              },\n              {\n                \"id\": \"793c4b13-4d09-523d-883c-be5b2808c1dd\",\n                \"title\": \"TEST · Option B\",\n                \"items\": [\n                  {\n                    \"id\": \"71b97ab9-53be-56d8-9649-81974388a7ef\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 3000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              }\n            ],\n            \"selected_alternative_id\": \"9f0343e1-6e89-5ca9-9d38-63018ab8c2f0\"\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-25\",\n        \"targets\": {\n          \"kcal\": 2500,\n          \"protein\": 105,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"116b7e69-79e5-543c-9008-74b19471cd27\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"434718f2-f2a8-54fd-9cb7-01ff5f61c6b6\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          }\n        ]\n      },\n      {\n        \"date\": \"2026-11-26\",\n        \"targets\": {\n          \"kcal\": 2600,\n          \"protein\": 106,\n          \"carbs\": 250,\n          \"fat\": 60\n        },\n        \"meals\": [\n          {\n            \"slot_id\": \"breakfast\",\n            \"title\": \"TEST · Breakfast\",\n            \"time\": \"08:30\",\n            \"items\": [\n              {\n                \"id\": \"3047763e-a5cb-5604-bf77-001406a8ea3c\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 1000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"lunch\",\n            \"title\": \"TEST · Lunch\",\n            \"time\": \"12:30\",\n            \"items\": [\n              {\n                \"id\": \"994349af-39a1-57c4-8bb5-7f32a9322c23\",\n                \"food\": {\n                  \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                  \"name\": \"TEST ONLY · Egg\",\n                  \"state\": \"cooked\",\n                  \"basis\": {\n                    \"milli\": 1000,\n                    \"unit\": \"piece\"\n                  },\n                  \"nutrition\": {\n                    \"kcal\": 72,\n                    \"protein\": 6.3,\n                    \"carbs\": 0.4,\n                    \"fat\": 4.8\n                  },\n                  \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                  \"estimated\": true\n                },\n                \"quantity\": {\n                  \"milli\": 2000,\n                  \"unit\": \"piece\"\n                },\n                \"source\": \"external\",\n                \"batch_ids\": []\n              }\n            ],\n            \"alternatives\": [],\n            \"selected_alternative_id\": null\n          },\n          {\n            \"slot_id\": \"dinner\",\n            \"title\": \"TEST · Dinner\",\n            \"time\": \"19:00\",\n            \"items\": [],\n            \"alternatives\": [\n              {\n                \"id\": \"34f74daf-6f41-57da-bd22-83673cdb7b3d\",\n                \"title\": \"TEST · Option A\",\n                \"items\": [\n                  {\n                    \"id\": \"6e8adb4d-4190-502f-992e-74518254b7ff\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 1000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              },\n              {\n                \"id\": \"c4aaaffb-e473-5feb-957a-d1a7cb787e6f\",\n                \"title\": \"TEST · Option B\",\n                \"items\": [\n                  {\n                    \"id\": \"fd8d9318-63f2-5ba1-8a58-2080463f6524\",\n                    \"food\": {\n                      \"id\": \"a1d8b857-eb92-52c3-89a9-653c198c338f\",\n                      \"name\": \"TEST ONLY · Egg\",\n                      \"state\": \"cooked\",\n                      \"basis\": {\n                        \"milli\": 1000,\n                        \"unit\": \"piece\"\n                      },\n                      \"nutrition\": {\n                        \"kcal\": 72,\n                        \"protein\": 6.3,\n                        \"carbs\": 0.4,\n                        \"fat\": 4.8\n                      },\n                      \"source\": \"Synthetic acceptance-test reference, not a dietary recommendation\",\n                      \"estimated\": true\n                    },\n                    \"quantity\": {\n                      \"milli\": 3000,\n                      \"unit\": \"piece\"\n                    },\n                    \"source\": \"external\",\n                    \"batch_ids\": []\n                  }\n                ]\n              }\n            ],\n            \"selected_alternative_id\": \"34f74daf-6f41-57da-bd22-83673cdb7b3d\"\n          }\n        ]\n      }\n    ]\n  }\n}\n",
+        "payload_hash": "f27296195d6f0d7f28bd1ddd814939fcfe86ac835dc0b4598f7f4f42b4a5546a",
+        "plan_id": "cc45d2e0-ff6f-5baf-946a-fce1c7b1eb2f",
+        "revision": 1,
+        "source": "file"
+      }
+    ],
+    "plans": [
+      {
+        "created_at": 1795132800000,
+        "current_revision": 1,
+        "cycle_length": 3,
+        "effective_from": "2026-11-20",
+        "effective_to": "2026-11-26",
+        "id": "cc45d2e0-ff6f-5baf-946a-fce1c7b1eb2f",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "updated_at": 1795132800000
+      }
+    ],
+    "prep_batches": [],
+    "profiles": [
+      {
+        "created_at": 1795151065672,
+        "id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "preferences": "{}",
+        "singleton": 1,
+        "timezone": "Asia/Shanghai",
+        "updated_at": 1795132800000
+      }
+    ],
+    "saved_meals": [],
+    "scheduled_sessions_v2": [
+      {
+        "id": "6dd53b29-e6d2-5579-8539-234a3b43dc71",
+        "local_date": "2026-11-20",
+        "position": 0,
+        "prescription": "{\"id\":\"47c015b6-c6c1-5a42-b5d4-61284ddba390\",\"items\":[{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":3600,\"min\":3000},\"intensity\":\"Test description only; choose suitable intensity\",\"intervals\":null,\"name\":\"TEST · Run\"},\"id\":\"ad7c7c7e-9d9f-55fb-b017-d655e0a905ea\",\"phase\":\"main\",\"type\":\"cardio\"}],\"name\":\"TEST ONLY · Morning run\",\"plannedStart\":\"07:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "47c015b6-c6c1-5a42-b5d4-61284ddba390",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "f7b28439-273c-505c-8de6-9e7493d4e508",
+        "local_date": "2026-11-20",
+        "position": 1,
+        "prescription": "{\"id\":\"a049095b-1187-593a-8752-315e99bdf779\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"21823577-3416-5307-9951-84f632a465d1\",\"phase\":\"main\",\"strength\":{\"equipment\":\"bodyweight \\/ optional load\",\"exerciseID\":\"e2a4d532-89ec-503b-9d81-c6fa0ba8b90d\",\"loadBasis\":\"total\",\"name\":\"TEST · Squat\",\"sets\":[{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":3,\"weight\":null},{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":null,\"weight\":{\"milligrams\":0}}]},\"type\":\"strength\"},{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":900,\"min\":900},\"intensity\":\"Illustrative only\",\"intervals\":{\"repeats\":3,\"stages\":[{\"intensity\":\"easy test stage\",\"name\":\"Easy\",\"seconds\":180},{\"intensity\":\"brisk test stage\",\"name\":\"Brisk\",\"seconds\":120}]},\"name\":\"TEST · Intervals\"},\"id\":\"6d945087-30f2-548f-87c5-b53112054082\",\"phase\":\"main\",\"type\":\"cardio\"},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Afternoon mixed\",\"plannedStart\":\"16:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "a049095b-1187-593a-8752-315e99bdf779",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "b1037170-6f28-5320-8842-fcf5da822596",
+        "local_date": "2026-11-21",
+        "position": 0,
+        "prescription": "{\"id\":\"768b4d86-3616-5313-bf4f-fd39f8e43861\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Recovery\",\"plannedStart\":null}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "768b4d86-3616-5313-bf4f-fd39f8e43861",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "ad0959fa-f776-5642-8572-90f038427c17",
+        "local_date": "2026-11-23",
+        "position": 0,
+        "prescription": "{\"id\":\"47c015b6-c6c1-5a42-b5d4-61284ddba390\",\"items\":[{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":3600,\"min\":3000},\"intensity\":\"Test description only; choose suitable intensity\",\"intervals\":null,\"name\":\"TEST · Run\"},\"id\":\"ad7c7c7e-9d9f-55fb-b017-d655e0a905ea\",\"phase\":\"main\",\"type\":\"cardio\"}],\"name\":\"TEST ONLY · Morning run\",\"plannedStart\":\"07:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "47c015b6-c6c1-5a42-b5d4-61284ddba390",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "4d015203-2a36-5820-8bb7-25a37eaec487",
+        "local_date": "2026-11-23",
+        "position": 1,
+        "prescription": "{\"id\":\"a049095b-1187-593a-8752-315e99bdf779\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"21823577-3416-5307-9951-84f632a465d1\",\"phase\":\"main\",\"strength\":{\"equipment\":\"bodyweight \\/ optional load\",\"exerciseID\":\"e2a4d532-89ec-503b-9d81-c6fa0ba8b90d\",\"loadBasis\":\"total\",\"name\":\"TEST · Squat\",\"sets\":[{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":3,\"weight\":null},{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":null,\"weight\":{\"milligrams\":0}}]},\"type\":\"strength\"},{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":900,\"min\":900},\"intensity\":\"Illustrative only\",\"intervals\":{\"repeats\":3,\"stages\":[{\"intensity\":\"easy test stage\",\"name\":\"Easy\",\"seconds\":180},{\"intensity\":\"brisk test stage\",\"name\":\"Brisk\",\"seconds\":120}]},\"name\":\"TEST · Intervals\"},\"id\":\"6d945087-30f2-548f-87c5-b53112054082\",\"phase\":\"main\",\"type\":\"cardio\"},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Afternoon mixed\",\"plannedStart\":\"16:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "a049095b-1187-593a-8752-315e99bdf779",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "6e4d04bf-68b7-59ff-8260-06a801a12533",
+        "local_date": "2026-11-24",
+        "position": 0,
+        "prescription": "{\"id\":\"768b4d86-3616-5313-bf4f-fd39f8e43861\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Recovery\",\"plannedStart\":null}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "768b4d86-3616-5313-bf4f-fd39f8e43861",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "3731e57a-9bcb-5661-8926-1a410db1ff77",
+        "local_date": "2026-11-26",
+        "position": 0,
+        "prescription": "{\"id\":\"47c015b6-c6c1-5a42-b5d4-61284ddba390\",\"items\":[{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":3600,\"min\":3000},\"intensity\":\"Test description only; choose suitable intensity\",\"intervals\":null,\"name\":\"TEST · Run\"},\"id\":\"ad7c7c7e-9d9f-55fb-b017-d655e0a905ea\",\"phase\":\"main\",\"type\":\"cardio\"}],\"name\":\"TEST ONLY · Morning run\",\"plannedStart\":\"07:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "47c015b6-c6c1-5a42-b5d4-61284ddba390",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "id": "58611b5b-c7b0-568a-8652-5746de79b0e4",
+        "local_date": "2026-11-26",
+        "position": 1,
+        "prescription": "{\"id\":\"a049095b-1187-593a-8752-315e99bdf779\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"21823577-3416-5307-9951-84f632a465d1\",\"phase\":\"main\",\"strength\":{\"equipment\":\"bodyweight \\/ optional load\",\"exerciseID\":\"e2a4d532-89ec-503b-9d81-c6fa0ba8b90d\",\"loadBasis\":\"total\",\"name\":\"TEST · Squat\",\"sets\":[{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":3,\"weight\":null},{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":null,\"weight\":{\"milligrams\":0}}]},\"type\":\"strength\"},{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":900,\"min\":900},\"intensity\":\"Illustrative only\",\"intervals\":{\"repeats\":3,\"stages\":[{\"intensity\":\"easy test stage\",\"name\":\"Easy\",\"seconds\":180},{\"intensity\":\"brisk test stage\",\"name\":\"Brisk\",\"seconds\":120}]},\"name\":\"TEST · Intervals\"},\"id\":\"6d945087-30f2-548f-87c5-b53112054082\",\"phase\":\"main\",\"type\":\"cardio\"},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Afternoon mixed\",\"plannedStart\":\"16:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "session_key": "a049095b-1187-593a-8752-315e99bdf779",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      }
+    ],
+    "scheduled_workouts": [],
+    "session_exercises": [],
+    "session_runs_v2": [
+      {
+        "actual": "[{\"record\":{\"averagePace\":null,\"completed\":false,\"distanceMeters\":null,\"done\":[false,false],\"elapsedMS\":0,\"paces\":[null,null],\"position\":0,\"runningSince\":null,\"seconds\":null,\"segmentStartMS\":null,\"splits\":[null,null]},\"type\":\"yoga\"},{\"sets\":[{\"completed\":false,\"reps\":null,\"rir\":null,\"weight\":null},{\"completed\":true,\"reps\":8,\"rir\":null,\"weight\":{\"milligrams\":0}}],\"type\":\"strength\"},{\"record\":{\"averagePace\":null,\"completed\":false,\"distanceMeters\":null,\"done\":[false,false,false,false,false,false],\"elapsedMS\":0,\"paces\":[null,null,null,null,null,null],\"position\":0,\"runningSince\":null,\"seconds\":null,\"segmentStartMS\":null,\"splits\":[null,null,null,null,null,null]},\"type\":\"cardio\"},{\"record\":{\"averagePace\":null,\"completed\":false,\"distanceMeters\":null,\"done\":[false],\"elapsedMS\":0,\"paces\":[null],\"position\":0,\"runningSince\":null,\"seconds\":null,\"segmentStartMS\":null,\"splits\":[null]},\"type\":\"meditation\"}]",
+        "current_index": 1,
+        "elapsed_ms": 0,
+        "feel": null,
+        "finished_at": null,
+        "id": "74A6ED7C-9E44-462A-A2AA-FED33010C0F2",
+        "local_date": "2026-11-20",
+        "prescription": "{\"id\":\"a049095b-1187-593a-8752-315e99bdf779\",\"items\":[{\"id\":\"b27755da-44f4-5073-919e-97fadd1415d5\",\"phase\":\"warmup\",\"type\":\"yoga\",\"yoga\":{\"durationSeconds\":{\"max\":600,\"min\":600},\"name\":\"TEST · Yoga flow\",\"steps\":[{\"name\":\"Flow A (example)\",\"seconds\":null},{\"name\":\"Flow B (example)\",\"seconds\":null}]}},{\"id\":\"21823577-3416-5307-9951-84f632a465d1\",\"phase\":\"main\",\"strength\":{\"equipment\":\"bodyweight \\/ optional load\",\"exerciseID\":\"e2a4d532-89ec-503b-9d81-c6fa0ba8b90d\",\"loadBasis\":\"total\",\"name\":\"TEST · Squat\",\"sets\":[{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":3,\"weight\":null},{\"reps\":{\"max\":12,\"min\":8},\"restSeconds\":90,\"rir\":null,\"weight\":{\"milligrams\":0}}]},\"type\":\"strength\"},{\"cardio\":{\"distanceMeters\":null,\"durationSeconds\":{\"max\":900,\"min\":900},\"intensity\":\"Illustrative only\",\"intervals\":{\"repeats\":3,\"stages\":[{\"intensity\":\"easy test stage\",\"name\":\"Easy\",\"seconds\":180},{\"intensity\":\"brisk test stage\",\"name\":\"Brisk\",\"seconds\":120}]},\"name\":\"TEST · Intervals\"},\"id\":\"6d945087-30f2-548f-87c5-b53112054082\",\"phase\":\"main\",\"type\":\"cardio\"},{\"id\":\"86aba312-6b60-5fec-9aa5-2136af4c022d\",\"meditation\":{\"durationSeconds\":{\"max\":300,\"min\":300},\"method\":\"Illustrative breathing awareness\",\"name\":\"TEST · Meditation\"},\"phase\":\"cooldown\",\"type\":\"meditation\"}],\"name\":\"TEST ONLY · Afternoon mixed\",\"plannedStart\":\"16:00\"}",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "rest_until": null,
+        "running_since": null,
+        "scheduled_id": "f7b28439-273c-505c-8de6-9e7493d4e508",
+        "started_at": 1795132800000,
+        "status": "suspended",
+        "timezone": "Asia/Singapore"
+      }
+    ],
+    "session_segments": [],
+    "shopping_items": [],
+    "training_days_v2": [
+      {
+        "local_date": "2026-11-20",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-21",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-22",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-23",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-24",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-25",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      },
+      {
+        "local_date": "2026-11-26",
+        "profile_id": "F6E3982F-737B-4B01-8850-3946C7E51A9D",
+        "version_id": "FA2133D1-563F-4F4D-8096-08DB6734D599"
+      }
+    ],
+    "workout_sessions": [],
+    "workout_sets": [],
+    "workout_target_sets": [],
+    "workout_template_exercises": [],
+    "workout_templates": []
+  },
+  "type": "prp_backup"
+}

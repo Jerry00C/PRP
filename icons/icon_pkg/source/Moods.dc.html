@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小组件随心情变化</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2060px; height: 980px; box-sizing: border-box; padding: 40px; background: #f5f6f1; color: #34493e; font-family: Inter, 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; align-items: baseline; gap: 16px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">在 App 里选心情，小组件跟着换色</h1>
+    <span style="font-size: 13px; color: #5f6a5d">与 Home 上的心情选择同步 · 浅色 / 深色</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(5, 364px); column-gap: 40px; row-gap: 14px">
+    <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600">
+        <span style="font-size: 18px; font-weight: 400">{{m.icon}}</span>{{m.name}}
+      </div>
+    </sc-for>
+    <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+      <dc-import name="Widget" mood="{{ m.id }}" dark="{{ false }}" hint-size="364px,382px"></dc-import>
+    </sc-for>
+    <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+      <dc-import name="Widget" mood="{{ m.id }}" dark="{{ true }}" hint-size="364px,382px"></dc-import>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2060,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      moods: [
+        { id: 'calm', icon: '◡', name: '平静' },
+        { id: 'bright', icon: '☼', name: '开心' },
+        { id: 'energy', icon: 'ϟ', name: '活力' },
+        { id: 'low', icon: '☁', name: '低落' },
+        { id: 'quiet', icon: '☾', name: '安静' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

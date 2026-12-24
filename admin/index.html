@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP 后台</title>
+<style>
+:root{--bg:#f5f6f1;--paper:#fffefa;--ink:#34493e;--muted:#606b5e;--accent:#536b4c;--lime:#e0e8ce;--line:#e4e7de;--soft:#ecefe5;--warn:#b0643f;--warnbg:#f9ece7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:32px 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{display:flex;gap:12px;align-items:center}
+.logo b{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:12px;letter-spacing:1.5px}
+.logo h1{font-size:22px;margin:0;letter-spacing:-.4px}
+.who{color:var(--muted);font-size:13px;display:flex;gap:12px;align-items:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:14px 0}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;width:max-content}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:9px;font:inherit;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;letter-spacing:.8px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.sub{color:var(--muted);font-size:12px}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px}
+.pill{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--lime);color:var(--ink)}
+input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--lime)}
+label{display:block;font-size:11px;letter-spacing:.8px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+button.b{font:inherit;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.b.main{background:var(--ink);color:var(--paper);font-weight:600}
+button.b.warn{background:var(--warnbg);color:var(--warn)}
+button.b:disabled{opacity:.4;cursor:default}
+button.link{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;padding:0}
+.row{display:flex;gap:8px;align-items:center}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.err{color:var(--warn);font-size:13px;min-height:20px;margin-top:8px}
+.login{max-width:380px;margin:80px auto}
+.new-code{background:var(--lime);border-radius:14px;padding:14px 16px;margin-top:12px;display:none}
+.new-code .mono{font-size:22px;font-weight:700}
+dialog{border:0;border-radius:20px;padding:22px 22px 18px;width:min(420px,92vw);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,28,22,.4)}
+dialog h3{margin:0 0 4px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.hidden{display:none!important}
+.pill.off{background:var(--warnbg);color:var(--warn)}
+.data-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.day{margin:14px 0 4px;font-weight:600}
+.item{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff}
+.item .top{display:flex;justify-content:space-between;gap:8px}
+.item ul{margin:6px 0 0;padding-left:18px}
+.item li{margin:2px 0}
+.empty{color:var(--muted);padding:14px 0}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- login -->
+  <div id="login" class="login hidden">
+    <div class="logo" style="margin-bottom:18px"><b>PRP</b><h1>后台</h1></div>
+    <div class="card">
+      <form id="loginForm">
+        <label>邮箱</label><input id="lEmail" type="email" autocomplete="username" required>
+        <label>密码</label><input id="lPass" type="password" autocomplete="current-password" required>
+        <div class="err" id="lErr"></div>
+        <button class="b main" style="width:100%;margin-top:6px" id="lBtn">登录</button>
+      </form>
+    </div>
+    <p class="sub">只有管理员账号能进。第一个管理员要在 Supabase SQL Editor 里设置（见 supabase/README.md）。</p>
+  </div>
+
+  <div id="noconfig" class="login hidden"><div class="card"><b>缺少 Supabase 设置</b>
+    <p class="sub">在项目根目录的 .env 里填 SUPABASE_URL 和 SUPABASE_ANON_KEY，然后运行 <span class="mono">python3 scripts/sync_env.py</span>，再刷新这个页面。</p></div></div>
+
+  <!-- app -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="logo"><b>PRP</b><h1>后台</h1></div>
+      <div class="who"><span id="me"></span><button class="b" id="logout">退出</button></div>
+    </header>
+    <div class="tabs"><button data-t="users" class="on">用户</button><button data-t="invites">邀请码</button></div>
+
+    <div id="t-users" class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>用户</b><button class="link" id="reloadUsers">刷新</button></div>
+      <table><thead><tr><th>名字</th><th>邮箱</th><th>注册</th><th>最近登录</th><th></th></tr></thead><tbody id="users"></tbody></table>
+    </div>
+
+    <div id="data" class="card hidden">
+      <div class="data-head">
+        <div><b id="dataWho"></b> <span class="sub">只读 · Health 和一念</span></div>
+        <div class="row"><div class="tabs" id="dataTabs"><button data-d="train" class="on">训练</button><button data-d="diet">饮食</button><button data-d="mind">一念</button><button data-d="log">修改记录</button></div>
+          <button class="link" id="reloadData">刷新</button><button class="link" id="closeData">关闭</button></div>
+      </div>
+      <div id="dataBody"></div>
+    </div>
+
+    <div id="t-invites" class="hidden">
+      <div class="card">
+        <b>新邀请码</b>
+        <p class="sub" style="margin:4px 0 0">一人一个，只能用一次。写上是给谁的，方便以后对照。</p>
+        <div class="row" style="margin-top:12px"><input id="iNote" placeholder="给谁，例如 小林" maxlength="40"><button class="b main" id="iCreate" style="white-space:nowrap">生成</button></div>
+        <div class="new-code" id="newCode"><div class="sub">发给对方：</div><div class="row" style="justify-content:space-between"><span class="mono" id="newCodeText"></span><button class="b" id="copyCode">复制</button></div></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>全部邀请码</b><button class="link" id="reloadInvites">刷新</button></div>
+        <table><thead><tr><th>邀请码</th><th>给谁</th><th>状态</th><th></th></tr></thead><tbody id="invites"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog id="dPass"><form method="dialog" id="fPass">
+  <h3>重设密码</h3><div class="sub" id="dPassWho"></div>
+  <label>新密码</label><div class="row"><input id="pNew" autocomplete="new-password" minlength="8"><button type="button" class="b" id="pGen" style="white-space:nowrap">随机</button></div>
+  <div class="sub" style="margin-top:6px">至少 8 位。保存后把新密码告诉对方；对方手机上要用新密码重新登录。</div>
+  <div class="err" id="pErr"></div>
+  <div class="foot"><button class="b" value="cancel" formnovalidate>取消</button><button class="b main" id="pSave" value="save">保存</button></div>
+</form></dialog>
+
+<dialog id="dDel"><form method="dialog" id="fDel">
+  <h3>删除用户？</h3><div class="sub" id="dDelWho"></div>
+  <p class="sub">账号、名字和这个人在云端的全部训练、饮食、一念数据都会被删除，不能恢复。只想让对方暂时不能登录，用「停用」。输入「删除」确认。</p>
+  <input id="delWord" autocomplete="off">
+  <div class="err" id="dErr"></div>
+  <div class="foot"><button class="b" value="cancel" formnovalidate>取消</button><button class="b warn" id="dSave" value="delete" disabled>删除</button></div>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { diet, mind, training } from "./summary.js";
+
+const cfg = window.PRP_SUPABASE || {};
+const $ = (id) => document.getElementById(id);
+const show = (id, on) => $(id).classList.toggle("hidden", !on);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const when = (t) => t ? new Date(t).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
+const MESSAGES = {
+  not_admin: "这个账号不是管理员", signed_out: "登录已失效，请重新登录", weak_password: "密码至少 8 位",
+  invalid_input: "填写的内容不对", already_used: "这个邀请码已经被用了，不能撤销", cannot_delete_self: "不能删除自己",
+  cannot_ban_self: "不能停用自己",
+  server_error: "服务器出错了，稍后再试",
+};
+const msg = (e) => MESSAGES[e] || e || "出错了";
+
+if (!cfg.url || !cfg.anonKey) { show("noconfig", true); throw new Error("no config"); }
+const sb = createClient(cfg.url, cfg.anonKey);
+let myId = null;
+
+async function call(action, extra = {}) {
+  const { data, error } = await sb.functions.invoke("admin", { body: { action, ...extra } });
+  if (error) {
+    let code = "";
+    try { code = (await error.context.json()).error; } catch {}
+    if (code === "signed_out") { await sb.auth.signOut(); start(); }
+    throw new Error(msg(code || error.message));
+  }
+  return data;
+}
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { show("app", false); show("login", true); return; }
+  try {
+    const me = await call("me");
+    if (!me.isAdmin) { await sb.auth.signOut(); $("lErr").textContent = msg("not_admin"); show("app", false); show("login", true); return; }
+    myId = session.user.id;
+    $("me").textContent = `${me.name ?? ""} · ${session.user.email}`;
+    show("login", false); show("app", true);
+    loadUsers(); loadInvites();
+  } catch (e) { $("lErr").textContent = e.message; show("login", true); }
+}
+
+$("loginForm").onsubmit = async (ev) => {
+  ev.preventDefault(); $("lErr").textContent = ""; $("lBtn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim().toLowerCase(), password: $("lPass").value });
+  $("lBtn").disabled = false;
+  if (error) { $("lErr").textContent = /invalid/i.test(error.message) ? "邮箱或密码不对" : error.message; return; }
+  $("lPass").value = ""; start();
+};
+$("logout").onclick = async () => { await sb.auth.signOut(); show("app", false); show("login", true); };
+
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  show("t-users", b.dataset.t === "users"); show("t-invites", b.dataset.t === "invites");
+});
+
+// users
+let users = [];
+async function loadUsers() {
+  try { users = (await call("users")).users; } catch (e) { toast(e.message); return; }
+  users.sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
+  $("users").innerHTML = users.map((u) => `<tr>
+    <td><b>${esc(u.name ?? "—")}</b> ${u.isAdmin ? '<span class="pill ok">管理员</span>' : ""} ${banned(u) ? '<span class="pill off">已停用</span>' : ""}</td>
+    <td>${esc(u.email)}</td><td class="sub">${when(u.createdAt)}</td><td class="sub">${when(u.lastSignInAt)}</td>
+    <td><div class="actions"><button class="b" data-view="${u.id}">查看</button><button class="b" data-pass="${u.id}">重设密码</button>${u.id === myId ? "" : `<button class="b" data-ban="${u.id}">${banned(u) ? "恢复" : "停用"}</button><button class="b warn" data-del="${u.id}">删除</button>`}</div></td></tr>`).join("")
+    || `<tr><td colspan="5" class="sub">还没有用户</td></tr>`;
+  document.querySelectorAll("[data-view]").forEach((b) => b.onclick = () => openData(b.dataset.view));
+  document.querySelectorAll("[data-ban]").forEach((b) => b.onclick = () => toggleBan(b.dataset.ban));
+  document.querySelectorAll("[data-pass]").forEach((b) => b.onclick = () => openPass(b.dataset.pass));
+  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => openDel(b.dataset.del));
+}
+$("reloadUsers").onclick = loadUsers;
+const banned = (u) => u.bannedUntil && new Date(u.bannedUntil) > new Date();
+
+async function toggleBan(id) {
+  const u = users.find((x) => x.id === id), off = !banned(u);
+  if (off && !confirm(`停用 ${u.name ?? u.email}？停用后对方不能登录，数据保留，随时可以恢复。`)) return;
+  try { await call("setBanned", { userId: id, banned: off }); toast(off ? "已停用" : "已恢复"); loadUsers(); } catch (e) { toast(e.message); }
+}
+
+// a user's Health and 一念 (read only)
+let viewing = null, dataTab = "train", dataItems = [], dataLog = [];
+async function openData(id) {
+  viewing = users.find((u) => u.id === id);
+  $("dataWho").textContent = `${viewing.name ?? ""} · ${viewing.email}`;
+  show("data", true); $("dataBody").innerHTML = '<div class="empty">读取中…</div>';
+  $("data").scrollIntoView({ behavior: "smooth" });
+  try {
+    const [d, l] = await Promise.all([call("userData", { userId: id }), call("changes", { userId: id })]);
+    if (viewing?.id !== id) return;
+    dataItems = d.items; dataLog = l.changes; renderData();
+  } catch (e) { $("dataBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+$("reloadData").onclick = () => viewing && openData(viewing.id);
+$("closeData").onclick = () => { viewing = null; show("data", false); };
+document.querySelectorAll("#dataTabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#dataTabs button").forEach((x) => x.classList.toggle("on", x === b));
+  dataTab = b.dataset.d; renderData();
+});
+const empty = (t) => `<div class="empty">${t}</div>`;
+function byDay(list, render) {
+  let out = "", day = null;
+  for (const x of list) { if (x.date !== day) { day = x.date; out += `<div class="day">${esc(day)}</div>`; } out += render(x); }
+  return out;
+}
+function renderData() {
+  let html = "";
+  if (dataTab === "train") {
+    const t = training(dataItems);
+    html = t.length ? byDay(t, (s) => `<div class="item"><div class="top"><b>${esc(s.title)}</b><span><span class="pill ${s.status === "完成" ? "ok" : ""}">${esc(s.status)}</span>
+      <span class="sub">${s.minutes ? `${s.minutes} 分钟` : ""} ${esc(s.feel)}</span></span></div>
+      ${s.exercises.length ? `<ul>${s.exercises.map((x) => `<li>${esc(x.name)} <span class="sub">${esc(x.status)}${x.record ? " · " + esc(x.record) : ""}</span></li>`).join("")}</ul>` : ""}
+      ${s.note ? `<div class="sub">${esc(s.note)}</div>` : ""}</div>`) : empty("还没有训练");
+  } else if (dataTab === "diet") {
+    const d = diet(dataItems);
+    html = d.length ? d.map((day) => `<div class="day">${esc(day.date)}</div>` + day.meals.map((m) => `<div class="item"><div class="top"><b>${esc(m.name)}</b><span class="pill ${m.status === "已吃" ? "ok" : ""}">${esc(m.status)}</span></div>
+      ${m.items.length ? `<ul>${m.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${m.note ? `<div class="sub">${esc(m.note)}</div>` : ""}</div>`).join("")).join("") : empty("还没有饮食记录");
+  } else if (dataTab === "mind") {
+    const m = mind(dataItems);
+    html = m.length ? byDay(m, (e) => `<div class="item"><div class="top"><span>${esc(e.mood)}</span><span class="sub">${esc(e.time)}</span></div>${e.text ? `<div>${esc(e.text)}</div>` : ""}</div>`) : empty("还没有一念");
+  } else {
+    const who = { user: "本人", admin: "管理员", ai: "AI" };
+    html = dataLog.length ? `<table><thead><tr><th>时间</th><th>谁</th><th>模块</th><th>改了什么</th></tr></thead><tbody>${dataLog.map((c) => `<tr>
+      <td class="sub">${when(c.at)}</td><td>${who[c.actor] ?? esc(c.actor)}</td><td>${c.module === "mind" ? "一念" : "Health"}</td>
+      <td class="sub">${[...c.clears.map((k) => `清空 ${k}`), ...c.deletes.map((k) => `删 ${k}`), ...c.upserts.map((k) => `写 ${k}`)].slice(0, 6).map(esc).join("、")}${c.clears.length + c.deletes.length + c.upserts.length > 6 ? ` 等 ${c.clears.length + c.deletes.length + c.upserts.length} 项` : ""}</td></tr>`).join("")}</tbody></table>
+      <p class="sub">最近 100 次。</p>` : empty("还没有修改记录");
+  }
+  $("dataBody").innerHTML = html;
+}
+
+let target = null;
+function openPass(id) {
+  target = users.find((u) => u.id === id);
+  $("dPassWho").textContent = `${target.name ?? ""} · ${target.email}`;
+  $("pNew").value = ""; $("pErr").textContent = ""; $("dPass").showModal();
+}
+$("pGen").onclick = () => {
+  const a = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint32Array(10));
+  $("pNew").value = [...r].map((x) => a[x % a.length]).join("");
+};
+$("pSave").onclick = async (ev) => {
+  ev.preventDefault();
+  const p = $("pNew").value;
+  if (p.length < 8) { $("pErr").textContent = msg("weak_password"); return; }
+  try { await call("setPassword", { userId: target.id, password: p }); $("dPass").close(); toast("密码已更新"); }
+  catch (e) { $("pErr").textContent = e.message; }
+};
+
+function openDel(id) {
+  target = users.find((u) => u.id === id);
+  $("dDelWho").textContent = `${target.name ?? ""} · ${target.email}`;
+  $("delWord").value = ""; $("dSave").disabled = true; $("dErr").textContent = ""; $("dDel").showModal();
+}
+$("delWord").oninput = () => { $("dSave").disabled = $("delWord").value.trim() !== "删除"; };
+$("dSave").onclick = async (ev) => {
+  ev.preventDefault();
+  try {
+    await call("deleteUser", { userId: target.id }); $("dDel").close(); toast("已删除");
+    if (viewing?.id === target.id) { viewing = null; show("data", false); }
+    loadUsers(); loadInvites();
+  }
+  catch (e) { $("dErr").textContent = e.message; }
+};
+
+// invites
+async function loadInvites() {
+  let list;
+  try { list = (await call("invites")).invites; } catch (e) { toast(e.message); return; }
+  $("invites").innerHTML = list.map((c) => `<tr>
+    <td class="mono">${esc(c.code)}</td><td>${esc(c.note ?? "")}</td>
+    <td>${c.claimedAt ? `<span class="pill ok">已用</span> <span class="sub">${esc(c.usedEmail ?? "")} · ${when(c.claimedAt)}</span>` : '<span class="pill">未使用</span>'}</td>
+    <td><div class="actions">${c.claimedAt ? "" : `<button class="b" data-copy="${esc(c.code)}">复制</button><button class="b warn" data-revoke="${esc(c.code)}">撤销</button>`}</div></td></tr>`).join("")
+    || `<tr><td colspan="4" class="sub">还没有邀请码</td></tr>`;
+  document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => copy(b.dataset.copy));
+  document.querySelectorAll("[data-revoke]").forEach((b) => b.onclick = async () => {
+    if (!confirm(`撤销 ${b.dataset.revoke}？撤销后这个码不能再用来注册。`)) return;
+    try { await call("revokeInvite", { code: b.dataset.revoke }); toast("已撤销"); loadInvites(); } catch (e) { toast(e.message); }
+  });
+}
+$("reloadInvites").onclick = loadInvites;
+$("iCreate").onclick = async () => {
+  $("iCreate").disabled = true;
+  try {
+    const { code } = await call("createInvite", { note: $("iNote").value });
+    $("newCodeText").textContent = code; $("newCode").style.display = "block"; $("iNote").value = ""; loadInvites();
+  } catch (e) { toast(e.message); }
+  $("iCreate").disabled = false;
+};
+function copy(text) { navigator.clipboard?.writeText(text).then(() => toast("已复制"), () => toast(text)); }
+$("copyCode").onclick = () => copy($("newCodeText").textContent);
+
+start();
+</script>
+</body>
+</html>

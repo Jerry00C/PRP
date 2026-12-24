@@ -1,0 +1,306 @@
+{
+  "app_version" : "1.0",
+  "days" : [
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-11",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-12",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-13",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-14",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-15",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "not_recorded"
+      },
+      "date" : "2026-11-16",
+      "meals" : [
+
+      ],
+      "training" : [
+
+      ]
+    },
+    {
+      "coverage" : {
+        "intake" : "not_recorded",
+        "mood" : "not_recorded",
+        "training" : "not_recorded",
+        "weight" : "recorded"
+      },
+      "date" : "2026-11-17",
+      "meals" : [
+        {
+          "date" : "2026-11-17",
+          "draft" : [
+            {
+              "batch_ids" : [
+
+              ],
+              "food" : {
+                "basis" : {
+                  "milli" : 1000,
+                  "unit" : "piece"
+                },
+                "estimated" : true,
+                "id" : "00000000-0000-4000-8000-000000000001",
+                "name" : "Egg · cooked",
+                "nutrition" : {
+                  "carbs" : 0.4,
+                  "fat" : 4.8,
+                  "kcal" : 72,
+                  "protein" : 6.3
+                },
+                "source" : "Illustrative fixture; confirm reference before real use",
+                "state" : "cooked"
+              },
+              "id" : "cb66f553-763d-5ec2-aefc-4fdcf749f8d8",
+              "quantity" : {
+                "milli" : 2000,
+                "unit" : "piece"
+              },
+              "source" : "external"
+            }
+          ],
+          "draft_revision" : 1,
+          "id" : "2188A77C-28F4-4A9D-9DF4-7E5821124690",
+          "slot_id" : "breakfast",
+          "time" : "08:00",
+          "title" : "Breakfast",
+          "user_edited" : false
+        },
+        {
+          "date" : "2026-11-17",
+          "draft" : [
+            {
+              "batch_ids" : [
+
+              ],
+              "food" : {
+                "basis" : {
+                  "milli" : 1000,
+                  "unit" : "piece"
+                },
+                "estimated" : true,
+                "id" : "00000000-0000-4000-8000-000000000001",
+                "name" : "Egg · cooked",
+                "nutrition" : {
+                  "carbs" : 0.4,
+                  "fat" : 4.8,
+                  "kcal" : 72,
+                  "protein" : 6.3
+                },
+                "source" : "Illustrative fixture; confirm reference before real use",
+                "state" : "cooked"
+              },
+              "id" : "51f43982-d385-5b6e-bf05-a361ef852933",
+              "quantity" : {
+                "milli" : 2000,
+                "unit" : "piece"
+              },
+              "source" : "external"
+            }
+          ],
+          "draft_revision" : 1,
+          "id" : "30DB5ECE-1B89-47FE-BE47-E53492300AD4",
+          "slot_id" : "lunch",
+          "time" : "12:30",
+          "title" : "Lunch",
+          "user_edited" : false
+        },
+        {
+          "date" : "2026-11-17",
+          "draft" : [
+            {
+              "batch_ids" : [
+
+              ],
+              "food" : {
+                "basis" : {
+                  "milli" : 1000,
+                  "unit" : "piece"
+                },
+                "estimated" : true,
+                "id" : "00000000-0000-4000-8000-000000000001",
+                "name" : "Egg · cooked",
+                "nutrition" : {
+                  "carbs" : 0.4,
+                  "fat" : 4.8,
+                  "kcal" : 72,
+                  "protein" : 6.3
+                },
+                "source" : "Illustrative fixture; confirm reference before real use",
+                "state" : "cooked"
+              },
+              "id" : "281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56",
+              "quantity" : {
+                "milli" : 2000,
+                "unit" : "piece"
+              },
+              "source" : "external"
+            }
+          ],
+          "draft_revision" : 1,
+          "id" : "A7E523E9-2716-413F-9C6D-0ED94EC9E94A",
+          "slot_id" : "pre_workout",
+          "time" : "16:30",
+          "title" : "Pre-workout",
+          "user_edited" : false
+        },
+        {
+          "date" : "2026-11-17",
+          "draft" : [
+            {
+              "batch_ids" : [
+
+              ],
+              "food" : {
+                "basis" : {
+                  "milli" : 1000,
+                  "unit" : "piece"
+                },
+                "estimated" : true,
+                "id" : "00000000-0000-4000-8000-000000000001",
+                "name" : "Egg · cooked",
+                "nutrition" : {
+                  "carbs" : 0.4,
+                  "fat" : 4.8,
+                  "kcal" : 72,
+                  "protein" : 6.3
+                },
+                "source" : "Illustrative fixture; confirm reference before real use",
+                "state" : "cooked"
+              },
+              "id" : "b6462b7e-67af-52a2-ab98-53fed0095dd7",
+              "quantity" : {
+                "milli" : 2000,
+                "unit" : "piece"
+              },
+              "source" : "external"
+            }
+          ],
+          "draft_revision" : 1,
+          "id" : "2E198AAD-06ED-4FCB-9918-E372FF480B5C",
+          "slot_id" : "post_workout",
+          "time" : "19:30",
+          "title" : "Post-workout",
+          "user_edited" : false
+        },
+        {
+          "date" : "2026-11-17",
+          "draft" : [
+
+          ],
+          "draft_revision" : 1,
+          "id" : "0130B860-367A-4CF1-9E16-3E6068589A45",
+          "slot_id" : "dinner",
+          "time" : "FLEXIBLE",
+          "title" : "Dinner",
+          "user_edited" : false
+        }
+      ],
+      "nutrition_target" : {
+        "carbs" : 275,
+        "fat" : 65,
+        "kcal" : 2400,
+        "protein" : 180
+      },
+      "training" : [
+
+      ],
+      "weight" : {
+        "date" : "2026-11-17",
+        "timezone" : "Asia/Shanghai",
+        "weight" : {
+          "milligrams" : 72000000
+        }
+      }
+    }
+  ],
+  "exported_at" : "2026-11-17T01:00:00Z",
+  "inventory" : [
+
+  ],
+  "inventory_as_of" : "2026-11-17T01:00:00Z",
+  "note" : "Missing logs are not zero intake or skipped activity. Inventory is a point-in-time snapshot. Drafts are separate from actual intake. Mass is integer mg; food quantities are integer thousandths. Unknown nutrients are unknown.",
+  "period" : {
+    "from" : "2026-11-11",
+    "timezone" : "Asia/Shanghai",
+    "to" : "2026-11-17"
+  },
+  "plans" : [
+    "{\n  \"app_version\" : \"1.0\",\n  \"base_revision\" : 0,\n  \"diet\" : {\n    \"food_definitions\" : [\n      {\n        \"basis\" : {\n          \"milli\" : 1000,\n          \"unit\" : \"piece\"\n        },\n        \"estimated\" : true,\n        \"id\" : \"00000000-0000-4000-8000-000000000001\",\n        \"name\" : \"Egg · cooked\",\n        \"nutrition\" : {\n          \"carbs\" : 0.4,\n          \"fat\" : 4.8,\n          \"kcal\" : 72,\n          \"protein\" : 6.3\n        },\n        \"source\" : \"Illustrative fixture; confirm reference before real use\",\n        \"state\" : \"cooked\"\n      }\n    ],\n    \"meal_templates\" : [\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"cb66f553-763d-5ec2-aefc-4fdcf749f8d8\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"breakfast\",\n        \"time\" : \"08:00\",\n        \"title\" : \"Breakfast\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"51f43982-d385-5b6e-bf05-a361ef852933\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"lunch\",\n        \"time\" : \"12:30\",\n        \"title\" : \"Lunch\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"281ab8bf-bcd0-5f1f-ad82-aeeee9da0b56\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"pre_workout\",\n        \"time\" : \"16:30\",\n        \"title\" : \"Pre-workout\"\n      },\n      {\n        \"items\" : [\n          {\n            \"batch_ids\" : [\n\n            ],\n            \"food\" : {\n              \"basis\" : {\n                \"milli\" : 1000,\n                \"unit\" : \"piece\"\n              },\n              \"estimated\" : true,\n              \"id\" : \"00000000-0000-4000-8000-000000000001\",\n              \"name\" : \"Egg · cooked\",\n              \"nutrition\" : {\n                \"carbs\" : 0.4,\n                \"fat\" : 4.8,\n                \"kcal\" : 72,\n                \"protein\" : 6.3\n              },\n              \"source\" : \"Illustrative fixture; confirm reference before real use\",\n              \"state\" : \"cooked\"\n            },\n            \"id\" : \"b6462b7e-67af-52a2-ab98-53fed0095dd7\",\n            \"quantity\" : {\n              \"milli\" : 2000,\n              \"unit\" : \"piece\"\n            },\n            \"source\" : \"external\"\n          }\n        ],\n        \"slot_id\" : \"post_workout\",\n        \"time\" : \"19:30\",\n        \"title\" : \"Post-workout\"\n      }\n    ],\n    \"targets\" : {\n      \"carbs\" : 275,\n      \"fat\" : 65,\n      \"kcal\" : 2400,\n      \"protein\" : 180\n    }\n  },\n  \"effective_from\" : \"2026-11-17\",\n  \"effective_to\" : \"2026-11-23\",\n  \"exported_at\" : \"2026-11-17T00:00:00Z\",\n  \"mode\" : \"replace_future_window\",\n  \"plan_id\" : \"00000000-0000-4000-8000-000000000003\",\n  \"revision\" : 1,\n  \"schema_version\" : 1,\n  \"timezone\" : \"Asia/Shanghai\",\n  \"training\" : {\n    \"anchor_date\" : \"2026-11-17\",\n    \"cycle_length\" : 2,\n    \"days\" : [\n      {\n        \"exercises\" : [\n          {\n            \"equipment\" : \"barbell\",\n            \"id\" : \"00000000-0000-4000-8000-000000000002\",\n            \"load_basis\" : \"total\",\n            \"name\" : \"Bench press\",\n            \"sets\" : [\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              }\n            ]\n          },\n          {\n            \"equipment\" : \"barbell\",\n            \"id\" : \"00000000-0000-4000-8000-000000000004\",\n            \"load_basis\" : \"total\",\n            \"name\" : \"Row\",\n            \"sets\" : [\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              },\n              {\n                \"reps\" : 10,\n                \"rest_seconds\" : 90,\n                \"weight\" : {\n                  \"milligrams\" : 40000000\n                }\n              }\n            ]\n          }\n        ],\n        \"minutes\" : 45,\n        \"summary\" : \"Illustrative plan — customize before use\",\n        \"title\" : \"Training\"\n      },\n      {\n        \"exercises\" : [\n\n        ],\n        \"minutes\" : 0,\n        \"summary\" : \"Rest day\",\n        \"title\" : \"Rest\"\n      }\n    ]\n  },\n  \"type\" : \"prp_plan\",\n  \"units\" : {\n    \"food_quantity\" : \"milli\",\n    \"nutrients\" : \"decimal\",\n    \"training_weight\" : \"mg\"\n  }\n}"
+  ],
+  "schema_version" : 1,
+  "type" : "prp_week_report"
+}
