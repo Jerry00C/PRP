@@ -10,7 +10,7 @@ import pytest
 MIGRATIONS = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
 
 AUTH_STUB = """
-create role anon nologin; create role authenticated nologin; create role service_role nologin;
+create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema auth;
 create table auth.users (id uuid primary key, email text);
 create function auth.uid() returns uuid language sql stable as

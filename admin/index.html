@@ -54,6 +54,9 @@ dialog h3{margin:0 0 4px}
 .item .top{display:flex;justify-content:space-between;gap:8px}
 .item ul{margin:6px 0 0;padding-left:18px}
 .item li{margin:2px 0}
+.ai-filter{flex-wrap:wrap;margin-bottom:10px}
+.chg{background:var(--soft);border-radius:10px;padding:8px 10px;margin:8px 0}
+.gone{color:var(--warn);text-decoration:line-through}
 .empty{color:var(--muted);padding:14px 0}
 </style>
 <script src="config.js"></script>
@@ -93,8 +96,8 @@ dialog h3{margin:0 0 4px}
 
     <div id="data" class="card hidden">
       <div class="data-head">
-        <div><b id="dataWho"></b> <span class="sub">只读 · Health 和一念</span></div>
-        <div class="row"><div class="tabs" id="dataTabs"><button data-d="train" class="on">训练</button><button data-d="diet">饮食</button><button data-d="mind">一念</button><button data-d="log">修改记录</button></div>
+        <div><b id="dataWho"></b> <span class="sub">只读 · Health、一念和 AI 记录</span></div>
+        <div class="row"><div class="tabs" id="dataTabs"><button data-d="train" class="on">训练</button><button data-d="diet">饮食</button><button data-d="mind">一念</button><button data-d="ai">AI 记录</button><button data-d="log">修改记录</button></div>
           <button class="link" id="reloadData">刷新</button><button class="link" id="closeData">关闭</button></div>
       </div>
       <div id="dataBody"></div>
@@ -136,6 +139,7 @@ dialog h3{margin:0 0 4px}
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { diet, mind, training } from "./summary.js";
+import { aiRecords } from "./ai.js";
 
 const cfg = window.PRP_SUPABASE || {};
 const $ = (id) => document.getElementById(id);
@@ -188,8 +192,8 @@ $("loginForm").onsubmit = async (ev) => {
 };
 $("logout").onclick = async () => { await sb.auth.signOut(); show("app", false); show("login", true); };
 
-document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
-  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+document.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b));
   show("t-users", b.dataset.t === "users"); show("t-invites", b.dataset.t === "invites");
 });
 
@@ -218,16 +222,17 @@ async function toggleBan(id) {
 }
 
 // a user's Health and 一念 (read only)
-let viewing = null, dataTab = "train", dataItems = [], dataLog = [];
+let viewing = null, dataTab = "train", dataItems = [], dataLog = [], dataAI = null, aiFilter = "all";
 async function openData(id) {
   viewing = users.find((u) => u.id === id);
   $("dataWho").textContent = `${viewing.name ?? ""} · ${viewing.email}`;
   show("data", true); $("dataBody").innerHTML = '<div class="empty">读取中…</div>';
   $("data").scrollIntoView({ behavior: "smooth" });
   try {
-    const [d, l] = await Promise.all([call("userData", { userId: id }), call("changes", { userId: id })]);
+    const [d, l, a] = await Promise.all([call("userData", { userId: id }), call("changes", { userId: id }),
+      call("proposals", { userId: id }).catch((e) => ({ error: e.message }))]);      // the other tabs still work without it
     if (viewing?.id !== id) return;
-    dataItems = d.items; dataLog = l.changes; renderData();
+    dataItems = d.items; dataLog = l.changes; dataAI = a; renderData();
   } catch (e) { $("dataBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
 }
 $("reloadData").onclick = () => viewing && openData(viewing.id);
@@ -257,6 +262,8 @@ function renderData() {
   } else if (dataTab === "mind") {
     const m = mind(dataItems);
     html = m.length ? byDay(m, (e) => `<div class="item"><div class="top"><span>${esc(e.mood)}</span><span class="sub">${esc(e.time)}</span></div>${e.text ? `<div>${esc(e.text)}</div>` : ""}</div>`) : empty("还没有一念");
+  } else if (dataTab === "ai") {
+    html = renderAI();
   } else {
     const who = { user: "本人", admin: "管理员", ai: "AI" };
     html = dataLog.length ? `<table><thead><tr><th>时间</th><th>谁</th><th>模块</th><th>改了什么</th></tr></thead><tbody>${dataLog.map((c) => `<tr>
@@ -265,6 +272,26 @@ function renderData() {
       <p class="sub">最近 100 次。</p>` : empty("还没有修改记录");
   }
   $("dataBody").innerHTML = html;
+  document.querySelectorAll("[data-ai]").forEach((b) => b.onclick = () => { aiFilter = b.dataset.ai; renderData(); });
+}
+
+// what the AI proposed, what the user decided, what was written
+const AI_FILTERS = [["all", "全部"], ["approved", "已写入"], ["pending", "待确认"], ["rejected", "用户拒绝"], ["bad", "没成功"]];
+const inFilter = (r, f) => f === "all" || r.status === f || (f === "bad" && (r.status === "failed" || r.status === "refused"));
+function renderAI() {
+  if (dataAI.error) return `<div class="err">读不到 AI 记录：${esc(dataAI.error)}</div>`;
+  const all = aiRecords(dataItems, dataAI.proposals, dataAI.commits);
+  if (!all.length) return empty("AI 还没有提议过改动");
+  const list = all.filter((r) => inFilter(r, aiFilter));
+  return `<div class="row ai-filter">${AI_FILTERS.map(([f, t]) => `<button class="b ${f === aiFilter ? "main" : ""}" data-ai="${f}">${t} ${all.filter((r) => inFilter(r, f)).length}</button>`).join("")}</div>`
+    + (list.map((r) => `<div class="item"><div class="top"><span><b>${esc(r.area)}</b> <span class="pill ${r.status === "approved" ? "ok" : r.status === "pending" ? "" : "off"}">${esc(r.statusName)}</span></span>
+      <span class="sub">${r.keys.length ? `密钥 ${esc(r.keys.join("、"))} · ` : ""}${when(r.at)}</span></div>
+      ${r.notes.map((n) => `<div>AI：${esc(n)}</div>`).join("")}
+      ${r.changes.map((c) => `<div class="chg"><span class="sub">${esc(c.action)} · ${esc(c.kind)}</span> <b>${esc(c.label)}</b>
+        ${c.gone.map((l) => `<div class="gone">− ${esc(l)}</div>`).join("")}${c.added.map((l) => `<div>+ ${esc(l)}</div>`).join("")}
+        ${c.action === "修改" && !c.gone.length && !c.added.length ? '<div class="sub">其他细节有改动</div>' : ""}</div>`).join("")}
+      ${r.reason ? `<div>用户的原因：${esc(r.reason)}</div>` : ""}${r.message ? `<div class="err">${esc(r.message)}</div>` : ""}</div>`).join("") || empty("这一类没有记录"))
+    + '<p class="sub">最近 200 条提议。同一次确认的提议合成一条，显示实际写入的内容。没写入的只显示 AI 想改成什么。</p>';
 }
 
 let target = null;

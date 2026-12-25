@@ -183,6 +183,12 @@ struct AccountPage: View {
                         Spacer()
                         Text(account.session?.email ?? "").accessibilityIdentifier("account.email")
                     }.font(.system(size: 14)).padding(16).background(t.paper, in: RoundedRectangle(cornerRadius: 20))
+                    if let p = app.proposals {
+                        NavigationLink { AIConnectPage(model: p).environmentObject(app) } label: {
+                            HStack { Text("AI 连接"); Spacer(); Text("›").foregroundStyle(t.muted) }.font(.system(size: 14))
+                                .padding(16).background(t.paper, in: RoundedRectangle(cornerRadius: 20))
+                        }.buttonStyle(.plain).accessibilityIdentifier("account.ai")
+                    }
                     Text("要改密码请联系管理员。").font(.system(size: 12)).foregroundStyle(t.muted)
                     if let e = account.error {
                         Text(e).font(.system(size: 12)).foregroundStyle(warn).accessibilityIdentifier("account.error")

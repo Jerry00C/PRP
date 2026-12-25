@@ -103,7 +103,7 @@ where email = 'their@email.com';
 | --- | --- | --- | --- |
 | `POST /functions/v1/register` | anyone | `{ code, name, email, password }` | `{ ok }` or 400 `{ error: invalid_input \| invalid_code \| email_taken \| weak_password }` |
 | `POST /functions/v1/delete-account` | signed in | — | `{ ok }` |
-| `POST /functions/v1/admin` | admin | `{ action: me \| users \| setPassword \| setName \| deleteUser \| setBanned \| userData \| changes \| invites \| createInvite \| revokeInvite, … }` | see the header of `functions/admin/index.ts` |
+| `POST /functions/v1/admin` | admin | `{ action: me \| users \| setPassword \| setName \| deleteUser \| setBanned \| userData \| changes \| proposals \| invites \| createInvite \| revokeInvite, … }` | see the header of `functions/admin/index.ts` |
 | `POST /rest/v1/rpc/items_load` | signed in, own data | `{ p_module: "health" \| "mind" }` | `[{ kind, id, payload }]` |
 | `POST /rest/v1/rpc/items_apply` | signed in, own data | `{ p_module, p_ops }` | — |
 | `POST /auth/v1/token?grant_type=password \| refresh_token` | anyone | Supabase Auth | session |

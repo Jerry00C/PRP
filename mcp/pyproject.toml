@@ -1,0 +1,25 @@
+[project]
+name = "prp-mcp"
+version = "0.1.0"
+description = "PRP for AI assistants (MCP): read Health and 一念, propose changes the user approves in the App"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.4.1",
+]
+
+[project.scripts]
+prp-mcp = "prp_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

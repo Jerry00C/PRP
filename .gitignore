@@ -23,4 +23,4 @@ __pycache__/
 DerivedData/
 
 # Supabase CLI local state
-supabase/.temp/
+**/supabase/.temp/

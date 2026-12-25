@@ -41,11 +41,26 @@ def test_the_backend_role_can_do_its_job(backend_uri, user):
     "delete from public.change_log",
     "update public.change_log set actor = 'user'",
     "create table public.x (id int)",
+    "delete from public.agent_proposals",                       # proposals are only marked, never deleted
+    "delete from public.agent_tokens",
 ])
 def test_the_backend_role_can_do_nothing_else(backend_uri, sql):
     with psycopg.connect(backend_uri, autocommit=True) as c:
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             c.execute(sql)
+
+
+def test_the_backend_role_keeps_proposals(backend_uri, user):
+    """agent_tokens / agent_proposals (migration 20261225000000): the backend adds and marks rows."""
+    import uuid
+    with psycopg.connect(backend_uri, autocommit=True) as c:
+        t = c.execute("insert into public.agent_tokens (user_id, name, token_hash) values (%s, 'x', 'h') returning id",
+                      (user,)).fetchone()[0]
+        p = str(uuid.uuid4())
+        c.execute("insert into public.agent_proposals (id, user_id, token_id, area, module, method, path, tz, epoch) "
+                  "values (%s, %s, %s, 'diet', 'health', 'POST', '/v1/health/meals/x/skip', 'Asia/Tokyo', 0)", (p, user, t))
+        c.execute("update public.agent_proposals set status = 'rejected' where id = %s", (p,))
+        assert c.execute("select status from public.agent_proposals where id = %s", (p,)).fetchone()[0] == "rejected"
 
 
 def test_the_app_roles_still_have_no_direct_access(db):

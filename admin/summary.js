@@ -2,12 +2,12 @@
 // Plain functions, no DOM, so they are tested with Node (supabase/tests/admin_summary.test.ts).
 
 const MEAL_NAMES = { wakeup: "起床", breakfast: "早餐", lunch: "午餐", preWorkout: "练前", postWorkout: "练后", dinner: "晚餐" };
-const TYPE_NAMES = { weight: "力量", yoga: "瑜伽", run: "跑步" };
+export const TYPE_NAMES = { weight: "力量", yoga: "瑜伽", run: "跑步" };
 const STATUS_NAMES = { planned: "计划", inProgress: "进行中", done: "完成", skipped: "跳过", logged: "已吃" };
 const UNITS = { per100g: "g", piece: "个", scoop: " scoop" };
 const FEEL_NAMES = { easy: "轻松", steady: "正好", hard: "吃力" };
 /// Swift encodes Date as seconds since 2001-01-01.
-const SWIFT_EPOCH = 978307200;
+export const SWIFT_EPOCH = 978307200;
 
 export const statusName = (s) => STATUS_NAMES[s] ?? s ?? "";
 
@@ -50,14 +50,21 @@ export function training(items) {
     }));
 }
 
+/// One portion, e.g. "鸡胸 150g", "鸡蛋 2个", "盐 适量".
+export const portion = (p, food) =>
+  `${food?.name ?? "（已删除的食材）"}${p.qty == null ? " 适量" : ` ${fmt(p.qty)}${UNITS[food?.unit?.kind] ?? ""}`}`;
+
+const mealTypes = (items) => [...(items.find((r) => r.module === "health" && r.kind === "meta" && r.id === "mealTypes")?.payload ?? [])]
+  .sort((a, b) => a.order - b.order);
+
+/// 餐次 id → the user's name for it.
+export const mealNames = (items) => ({ ...MEAL_NAMES, ...Object.fromEntries(mealTypes(items).map((t) => [t.id, t.name])) });
+
 /// 饮食: days newest first, meals in the user's 餐次 order.
 export function diet(items) {
   const g = group(items);
   const food = new Map((g["health.ingredients"] ?? []).map((i) => [i.id, i]));
-  const types = [...(items.find((r) => r.module === "health" && r.kind === "meta" && r.id === "mealTypes")?.payload ?? [])]
-    .sort((a, b) => a.order - b.order);
-  const names = { ...MEAL_NAMES };
-  for (const t of types) names[t.id] = t.name;
+  const types = mealTypes(items), names = mealNames(items);
   const order = (id) => { const i = types.findIndex((t) => t.id === id); return i < 0 ? Object.keys(MEAL_NAMES).indexOf(id) + 100 : i; };
   const days = new Map();
   for (const m of g["health.meals"] ?? []) {
@@ -65,11 +72,7 @@ export function diet(items) {
     const meal = {
       session: m.mealSession, name: names[m.mealSession] ?? m.mealSession,
       status: m.skipped ? "不吃" : statusName(m.status), note: m.note ?? "",
-      items: list.map((p) => {
-        const f = food.get(p.ingredientId);
-        const unit = UNITS[f?.unit?.kind] ?? "";
-        return `${f?.name ?? "（已删除的食材）"}${p.qty == null ? " 适量" : ` ${fmt(p.qty)}${unit}`}`;
-      }),
+      items: list.map((p) => portion(p, food.get(p.ingredientId))),
     };
     (days.get(m.date) ?? days.set(m.date, []).get(m.date)).push(meal);
   }

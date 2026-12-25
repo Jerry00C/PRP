@@ -71,9 +71,14 @@ class Store:
 
     def load(self, user_id: str, module: str) -> list[StoredRow]:
         with self.pool.connection() as c:
-            rows = c.execute(
-                "select kind, id, date, payload, version from public.items where user_id = %s and module = %s "
-                "order by kind, id", (user_id, module)).fetchall()
+            return self.load_from_connection(c, user_id, module)
+
+    @staticmethod
+    def load_from_connection(c: Any, user_id: str, module: str) -> list[StoredRow]:
+        rows = c.cursor(row_factory=tuple_row).execute(
+            "select kind, id, date, payload, version from public.items where user_id = %s and module = %s "
+            "order by kind, id", (user_id, module),
+        ).fetchall()
         return [StoredRow(*r) for r in rows]
 
     def find_request(self, user_id: str, request_id: str) -> Any:

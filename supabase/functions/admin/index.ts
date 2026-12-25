@@ -11,6 +11,9 @@
 //   setBanned    { userId, banned }      → { ok }        (停用 / 恢复; not yourself; a banned user cannot log in)
 //   userData     { userId }              → { items: [{ module, kind, id, date, payload, updatedAt }] }   Health + 一念, read only
 //   changes      { userId }              → { changes: [{ at, module, actor, upserts, deletes, clears }] }  last 100
+//   proposals    { userId }              → { proposals: [{ id, area, status, method, path, note, message, reason, commitId, createdAt,
+//                                            decidedAt, changes, key }], commits: [{ commitId, ops, before }] }
+//                                          what the AI proposed, newest 200, and what was written for the approved ones; read only
 import { adminClient, body, caller, cors, fail, json } from "../_shared/http.ts";
 import { checkName, checkPassword, newCode, normalizeCode } from "../_shared/rules.ts";
 
@@ -115,6 +118,32 @@ Deno.serve(async (req) => {
           deletes: (c.ops?.delete ?? []).map((d: { kind: string; id: string }) => `${d.kind}/${d.id}`),
           clears: c.ops?.clear ?? [],
         })),
+      });
+    }
+    case "proposals": {
+      if (!userId) return fail("invalid_input");
+      const { data, error } = await db.from("agent_proposals")
+        .select("id, area, status, method, path, note, message, reason, commit_id, created_at, decided_at, changes, token_id")
+        .eq("user_id", userId).order("seq", { ascending: false }).limit(200);
+      if (error) return fail("server_error", 500);
+      const { data: tokens, error: tokenError } = await db.from("agent_tokens").select("id, name").eq("user_id", userId);
+      if (tokenError) return fail("server_error", 500);
+      const names = new Map(tokens.map((t) => [t.id, t.name]));
+      const ids = [...new Set(data.filter((p) => p.status === "approved" && p.commit_id).map((p) => `proposals:${p.commit_id}`))];
+      const commits: unknown[] = [];
+      for (let i = 0; i < ids.length; i += 50) {              // the ids go in the URL, so not all at once
+        const { data: log, error: logError } = await db.from("change_log").select("request_id, ops, before")
+          .eq("user_id", userId).in("request_id", ids.slice(i, i + 50));
+        if (logError) return fail("server_error", 500);
+        for (const c of log) commits.push({ commitId: c.request_id.slice("proposals:".length), ops: c.ops, before: c.before });
+      }
+      return json({
+        proposals: data.map((p) => ({
+          id: p.id, area: p.area, status: p.status, method: p.method, path: p.path, note: p.note, message: p.message,
+          reason: p.reason, commitId: p.commit_id, createdAt: p.created_at, decidedAt: p.decided_at, changes: p.changes,
+          key: names.get(p.token_id) ?? null,
+        })),
+        commits,
       });
     }
     default:

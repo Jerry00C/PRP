@@ -1090,3 +1090,28 @@ Progress is logged below as each step finishes.
 - **Before testing:**
   - Redeploy the backend: `cd ~/Documents/Dev/PRP/backend && fly deploy -a prp-api-utechia --ha=false`. New routes since the last deploy: pages, widget, clear, form, overwrite-note, and others.
   - Then test the App. The project has no git; `git init` is suggested before the next round of changes.
+
+## AI 提议 → 用户确认 (2026-12-25, in progress)
+
+Decided with the user: the AI (MCP) never writes. It proposes writes; proposals wait in a Supabase table per area
+(训练 / 饮食 / 营养目标 / 一念); in the App each area is one combined change that the user approves or rejects as a
+whole. On approve with changed data → new preview, confirm again. Proposals never expire and are never deleted, only
+marked (kept for later training).
+
+State (2026-12-25), all local: the migration is not on Supabase and the backend is not deployed.
+- Backend: `agent.py` (areas, replay, preview token), `proposal_text.py` (Chinese before / after lines of each change),
+  `api_agent.py` (routes, added by the user), migration `20261225000000_agent_proposals.sql`.
+- App: `ProposalsController`, `Features/Proposals/ProposalViews.swift`: Home card above Health / 一念 (one line; its arrow folds out a row
+  per area, which opens the page at that area; with no proposal it shows 0 and is disabled), 待确认
+  page (approve / reject per area), 账号 → AI 连接 (make / revoke keys). Builds; not yet tried against a live backend.
+- MCP: `mcp/` (stdio, 41 tools; every change is a proposal). See `mcp/README.md`.
+
+The 4 open issues in `api_agent.py` (parallel proposals timing out, a repeated refused proposal answering 200, a reused
+Idempotency-Key, a malformed token id) are fixed (2026-12-25); all backend tests (1684) and MCP tests (2) pass.
+
+Admin page 「AI 记录」 (2026-12-25): user → 查看 → AI 记录, read only. `admin/ai.js` turns the proposals and change_log into
+records: one per confirmation (rows before and after), one per proposal otherwise. Edge Function `admin` has the action
+`proposals`; migration `20261225010000_admin_ai_records.sql` grants the reads. Tests: `supabase/tests/admin_ai.test.ts`,
+`backend/tests/test_admin_records.py`. Not live until the migration is run and `admin` is deployed again.
+
+Not stored: `conversation_id` (the column exists, no route field yet).

@@ -45,7 +45,9 @@ struct AuthGate: View {
 struct ShellView: View {
     @EnvironmentObject var model: AppModel
     var body: some View {
-        if let health = model.health, let finance = model.finance, let mind = model.mind { HealthShell(health: health, finance: finance, mind: mind) }
+        if let health = model.health, let finance = model.finance, let mind = model.mind, let proposals = model.proposals {
+            HealthShell(health: health, finance: finance, mind: mind, proposals: proposals)
+        }
         else { CloudLoadingView() }
     }
 }
@@ -72,6 +74,7 @@ struct HealthShell: View {
     @ObservedObject var health: HealthController
     @ObservedObject var finance: FinanceController
     @ObservedObject var mind: MindController
+    @ObservedObject var proposals: ProposalsController
     @Environment(\.scenePhase) private var phase
     var body: some View {
         let t = model.theme
@@ -121,7 +124,7 @@ struct HealthShell: View {
                 case "Import": TabPage { ImportPage(model: health) }
                 case "Export": TabPage { ExportPage(model: health) }
                 case FinanceRoute.export: TabPage { FinanceExportPage(model: finance) }
-                default: TabPage { HomeView(health: health, finance: finance, mind: mind) }
+                default: TabPage { HomeView(health: health, finance: finance, mind: mind, proposals: proposals) }
                 }
             }
             if FinanceRoute.walletTabs.contains(model.tab) { WalletNav(model: finance) }
@@ -166,6 +169,7 @@ struct HealthShell: View {
         .sheet(isPresented: Binding(get: { mind.editor != nil }, set: { if !$0 { mind.editor = nil } })) {
             if let d = mind.editor { EntryEditorSheet(model: mind, draft: d).environmentObject(model).presentationDetents([.large]) }
         }
+        .fullScreenCover(isPresented: $proposals.open) { ProposalsPage(model: proposals).environmentObject(model) }   // 待确认
         .fullScreenCover(isPresented: $mind.moodsOpen) { MoodsPage(model: mind).environmentObject(model) }
         // mock v7 §6: 保存一餐 / 一天 / 一周; 「全部替换？」
         .sheet(isPresented: Binding(get: { health.dietSave != nil }, set: { if !$0 { health.dietSave = nil } })) {
@@ -192,7 +196,8 @@ struct HealthShell: View {
             if p == .background { health.didEnterBackground() }
             else if p == .active {
                 health.refreshToday(); health.didBecomeActive(); finance.refreshToday(); mind.refreshToday()
-                Task { await health.reload(); await mind.reload() }        // changes made elsewhere (admin, later AI)
+                Task { await health.reload(); await mind.reload() }        // changes made elsewhere (admin)
+                Task { await proposals.load(quiet: true) }
             }
         }
         .alert("Could not save", isPresented: Binding(get: { model.error != nil || health.error != nil || finance.error != nil || mind.error != nil },
@@ -206,10 +211,12 @@ struct HomeView: View {
     @ObservedObject var health: HealthController
     @ObservedObject var finance: FinanceController
     @ObservedObject var mind: MindController
+    @ObservedObject var proposals: ProposalsController
     var t: Theme { model.theme }
     var body: some View {
         HStack { Text("今天心情"); Spacer(); Text(HealthDate.short(health.today)) }.font(.caption).foregroundStyle(t.muted)
         MoodRow(model: mind)
+        ProposalHomeCard(model: proposals)
         // Spec: Health | Mind in one row, Finance across the whole row (钱袋 | 家当), Connect in its own row.
         HStack(alignment: .top, spacing: 13) {
             tile("health", "↗", "Health", "Train · Diet · Mine", live: true)

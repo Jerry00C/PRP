@@ -1,0 +1,2440 @@
+[
+ {
+  "name": "get_training_page",
+  "method": "GET",
+  "path": "/v1/health/pages/train",
+  "proposes": false,
+  "description": "训练页。weekStart：显示的那一周的周一；selected：选中的日子；active：手机上正在进行的训练（可不填）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weekStart": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "selected": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "active": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_diet_page",
+  "method": "GET",
+  "path": "/v1/health/pages/diet",
+  "proposes": false,
+  "description": "饮食页。weekStart：显示的那一周的周一；date：选中的日子。clearText：「清空」的确认文字（没有可清空的为 null）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "weekStart": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "date": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_day_diet",
+  "method": "GET",
+  "path": "/v1/health/days/{date}/diet",
+  "proposes": false,
+  "description": "某一天的饮食：每餐、计划 / 已记录合计、目标。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "date"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_day_plan_draft",
+  "method": "GET",
+  "path": "/v1/health/days/{date}/plan",
+  "proposes": false,
+  "description": "整天计划的草稿。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "date"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_week_targets",
+  "method": "GET",
+  "path": "/v1/health/targets/week",
+  "proposes": false,
+  "description": "一周的热量目标。start：那一周的第一天。ownDays：自己定了目标的天数。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "start"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "list_foods",
+  "method": "GET",
+  "path": "/v1/health/foods",
+  "proposes": false,
+  "description": "食物库列表。category：food / supplement；tag：protein / carb / fat。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "enum": [
+      "food",
+      "supplement"
+     ],
+     "default": "food"
+    },
+    "tag": {
+     "anyOf": [
+      {
+       "type": "string",
+       "enum": [
+        "protein",
+        "carb",
+        "fat"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "q": {
+     "type": "string",
+     "default": ""
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "compute_macros",
+  "method": "POST",
+  "path": "/v1/health/macro",
+  "proposes": false,
+  "description": "几种食材的 macro 合计。不保存。qty 为 null（适量）不计。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "properties": {
+      "items": {
+       "items": {
+        "properties": {
+         "ingredientId": {
+          "type": "string"
+         },
+         "qty": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "type": "object",
+        "required": [
+         "ingredientId",
+         "qty"
+        ]
+       },
+       "type": "array"
+      }
+     },
+     "type": "object",
+     "required": [
+      "items"
+     ]
+    }
+   },
+   "required": [
+    "body"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "list_exercises",
+  "method": "GET",
+  "path": "/v1/health/library",
+  "proposes": false,
+  "description": "动作库列表。type：weight / run（不填 = 全部）；q：搜索。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "anyOf": [
+      {
+       "type": "string",
+       "enum": [
+        "weight",
+        "yoga",
+        "run"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "q": {
+     "type": "string",
+     "default": ""
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_exercise_history",
+  "method": "GET",
+  "path": "/v1/health/exercises/{exercise_id}/history",
+  "proposes": false,
+  "description": "这个变体的历史记录（分页）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "exercise_id": {
+     "type": "string"
+    },
+    "exclude": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "limit": {
+     "type": "integer",
+     "maximum": 200,
+     "minimum": 1,
+     "default": 20
+    }
+   },
+   "required": [
+    "exercise_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_exercise_best",
+  "method": "GET",
+  "path": "/v1/health/exercises/{exercise_id}/last-best",
+  "proposes": false,
+  "description": "上次最重的一组。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "exercise_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "exercise_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "list_templates",
+  "method": "GET",
+  "path": "/v1/health/templates",
+  "proposes": false,
+  "description": "Mine → 模板：所有保存的计划。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_session_draft",
+  "method": "GET",
+  "path": "/v1/health/sessions/{session_id}/draft",
+  "proposes": false,
+  "description": "「编辑训练」的草稿。改好后（去掉 id）发给 PUT /v1/health/sessions/{id}。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "session_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_session_detail",
+  "method": "GET",
+  "path": "/v1/health/sessions/{session_id}/detail",
+  "proposes": false,
+  "description": "完成的训练：详情页。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "session_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_session_record",
+  "method": "GET",
+  "path": "/v1/health/sessions/{session_id}/record",
+  "proposes": false,
+  "description": "改记录的草稿。重量按用户的单位。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "session_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_training_history",
+  "method": "GET",
+  "path": "/v1/health/history/training",
+  "proposes": false,
+  "description": "训练历史。preset：last7 / last14 / last28 / last42（默认）；或 from / to（最早 6 周前）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "anyOf": [
+      {
+       "enum": [
+        "last7",
+        "last14",
+        "last28",
+        "last42"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_meal_history",
+  "method": "GET",
+  "path": "/v1/health/history/meals",
+  "proposes": false,
+  "description": "饮食历史。范围同训练历史。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "anyOf": [
+      {
+       "enum": [
+        "last7",
+        "last14",
+        "last28",
+        "last42"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "from": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "to": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_mind",
+  "method": "GET",
+  "path": "/v1/mind/screen",
+  "proposes": false,
+  "description": "一念的页面数据。首页心情行和一念卡片、一念页（最近 limit 天）、心情 ⚙ 列表（每个心情的配色 themeId）。moods 为空时先调用 POST /v1/mind/seed。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "limit": {
+     "type": "integer",
+     "maximum": 3650,
+     "minimum": 1,
+     "default": 30
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_mind_entry",
+  "method": "GET",
+  "path": "/v1/mind/entries/{entry_id}",
+  "proposes": false,
+  "description": "打开一条记录（改之前）。at 是记录的时间（ISO 8601，记录时的时区）。",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "entry_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "entry_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_new_session",
+  "method": "POST",
+  "path": "/v1/health/sessions",
+  "proposes": true,
+  "area": "训练",
+  "description": "新建一次训练。排在当天最后。结果里的 sessionId 是新训练的 id。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "日期 YYYY-MM-DD，今天或以后"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "weight",
+        "yoga",
+        "run"
+       ],
+       "description": "weight 力量 / run 跑步 / yoga 瑜伽"
+      },
+      "title": {
+       "type": "string",
+       "description": "标题，最多 40 字",
+       "default": ""
+      },
+      "plannedStart": {
+       "type": "string",
+       "description": "开始时间 HH:MM，可空",
+       "default": ""
+      },
+      "plannedMin": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "description": "计划时长（分钟），可空",
+       "default": ""
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "已有的 workout id（保留它）；新加的项不用填"
+         },
+         "exerciseId": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "动作变体 id"
+         },
+         "supersetId": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "超级组 id（和 exerciseId 二选一）"
+         }
+        },
+        "additionalProperties": false,
+        "type": "object"
+       },
+       "type": "array",
+       "description": "按顺序的动作 / 超级组；跑步只能一个跑步计划；瑜伽不放"
+      },
+      "videoURL": {
+       "type": "string",
+       "description": "瑜伽：YouTube 链接",
+       "default": ""
+      },
+      "videoTitle": {
+       "type": "string",
+       "default": ""
+      },
+      "videoMinutes": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "default": ""
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "date",
+      "type"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_edit_session",
+  "method": "PUT",
+  "path": "/v1/health/sessions/{session_id}",
+  "proposes": true,
+  "area": "训练",
+  "description": "修改一次训练（整体）。只能改还没开始的训练。items 给出全部项：带 id 的保留，不在列表里的删除，没有 id 的新建。 先用 get_session_draft 取草稿，改好后去掉 id 放进 body。【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "日期 YYYY-MM-DD，今天或以后"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "weight",
+        "yoga",
+        "run"
+       ],
+       "description": "weight 力量 / run 跑步 / yoga 瑜伽"
+      },
+      "title": {
+       "type": "string",
+       "description": "标题，最多 40 字",
+       "default": ""
+      },
+      "plannedStart": {
+       "type": "string",
+       "description": "开始时间 HH:MM，可空",
+       "default": ""
+      },
+      "plannedMin": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "description": "计划时长（分钟），可空",
+       "default": ""
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "id": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "已有的 workout id（保留它）；新加的项不用填"
+         },
+         "exerciseId": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "动作变体 id"
+         },
+         "supersetId": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "超级组 id（和 exerciseId 二选一）"
+         }
+        },
+        "additionalProperties": false,
+        "type": "object"
+       },
+       "type": "array",
+       "description": "按顺序的动作 / 超级组；跑步只能一个跑步计划；瑜伽不放"
+      },
+      "videoURL": {
+       "type": "string",
+       "description": "瑜伽：YouTube 链接",
+       "default": ""
+      },
+      "videoTitle": {
+       "type": "string",
+       "default": ""
+      },
+      "videoMinutes": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "default": ""
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "date",
+      "type"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "session_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_delete_session",
+  "method": "DELETE",
+  "path": "/v1/health/sessions/{session_id}",
+  "proposes": true,
+  "area": "训练",
+  "description": "删除一次训练。只能删还没开始的训练，它的各项一起删除。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "session_id",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_adjust_exercise",
+  "method": "POST",
+  "path": "/v1/health/workouts/{workout_id}/adjust",
+  "proposes": true,
+  "area": "训练",
+  "description": "调整一个计划中的动作。scope=thisOnly 只改这次（结果是新变体的 id）；scope=library 改动作库里的变体，所有计划中的训练一起变。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "workout_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "scope": {
+       "type": "string",
+       "enum": [
+        "thisOnly",
+        "library"
+       ],
+       "description": "thisOnly：只改这次（复制一个变体）；library：改动作库里的变体"
+      },
+      "form": {
+       "oneOf": [
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "setsReps"
+          },
+          "sets": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 3
+          },
+          "reps": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 10
+          },
+          "repsMax": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "weightKg": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "rir": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 3
+          },
+          "rirMin": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "restSec": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 90
+          },
+          "perSide": {
+           "type": "boolean",
+           "default": false
+          },
+          "bodyweight": {
+           "type": "boolean",
+           "default": false
+          },
+          "prTest": {
+           "type": "boolean",
+           "default": false
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind"
+         ],
+         "description": "力量：组数 × 次数（weightKg 一律是公斤）。"
+        },
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "timed"
+          },
+          "durations": {
+           "type": "string"
+          },
+          "restSec": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind",
+          "durations"
+         ],
+         "description": "计时：每组秒数，例如「45, 30」。"
+        },
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "runRows"
+          },
+          "rows": {
+           "items": {
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "minutes": {
+              "type": "string"
+             },
+             "speed": {
+              "type": "string",
+              "description": "按用户的速度单位；空 = 速度待定"
+             },
+             "incline": {
+              "type": "string",
+              "description": "坡度 %；空 = 无"
+             }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+             "name",
+             "minutes",
+             "speed",
+             "incline"
+            ]
+           },
+           "type": "array"
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind",
+          "rows"
+         ],
+         "description": "调整跑步：每个已有分段一行（行数不能变）。"
+        }
+       ],
+       "discriminator": {
+        "propertyName": "kind",
+        "mapping": {
+         "runRows": "#/components/schemas/RunRowsForm",
+         "setsReps": "#/components/schemas/SetsRepsForm",
+         "timed": "#/components/schemas/TimedForm"
+        }
+       }
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "scope",
+      "form"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "workout_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_apply_session_template",
+  "method": "POST",
+  "path": "/v1/health/session-templates/{template_id}/apply",
+  "proposes": true,
+  "area": "训练",
+  "description": "用保存的训练新建一次训练。放在那天其他训练之后，不替换。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "YYYY-MM-DD"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "date"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "template_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_edit_record",
+  "method": "PUT",
+  "path": "/v1/health/sessions/{session_id}/record",
+  "proposes": true,
+  "area": "训练",
+  "description": "保存改过的记录。只能改近 6 周已完成的训练。一组都不剩的项目变成跳过。 先用 get_session_record 取草稿，改好后去掉 sessionId 放进 body。【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "sessionId": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "可不填；填了要和网址里的一致"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "weight",
+        "yoga",
+        "run"
+       ]
+      },
+      "title": {
+       "type": "string"
+      },
+      "minutes": {
+       "type": "string"
+      },
+      "feel": {
+       "anyOf": [
+        {
+         "type": "string",
+         "enum": [
+          "easy",
+          "steady",
+          "hard"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "items": {
+       "items": {
+        "properties": {
+         "workoutId": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "parts": {
+          "items": {
+           "properties": {
+            "exerciseId": {
+             "type": "string"
+            },
+            "label": {
+             "type": "string"
+            },
+            "kind": {
+             "type": "string"
+            },
+            "rows": {
+             "items": {
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "kg": {
+                "type": "string",
+                "default": ""
+               },
+               "reps": {
+                "type": "string",
+                "default": ""
+               },
+               "rir": {
+                "type": "string",
+                "default": ""
+               },
+               "seconds": {
+                "type": "string",
+                "default": ""
+               },
+               "restSec": {
+                "type": "number",
+                "default": 0
+               }
+              },
+              "type": "object",
+              "required": [
+               "id"
+              ]
+             },
+             "type": "array"
+            },
+            "duration": {
+             "type": "string",
+             "default": ""
+            },
+            "distance": {
+             "type": "string",
+             "default": ""
+            },
+            "speedLog": {
+             "items": {
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "time": {
+                "type": "string",
+                "default": ""
+               },
+               "speed": {
+                "type": "string",
+                "default": ""
+               },
+               "incline": {
+                "type": "string",
+                "default": ""
+               },
+               "bpm": {
+                "type": "string",
+                "default": ""
+               }
+              },
+              "type": "object",
+              "required": [
+               "id"
+              ]
+             },
+             "type": "array"
+            },
+            "heartLog": {
+             "items": {
+              "properties": {
+               "id": {
+                "type": "string"
+               },
+               "time": {
+                "type": "string",
+                "default": ""
+               },
+               "speed": {
+                "type": "string",
+                "default": ""
+               },
+               "incline": {
+                "type": "string",
+                "default": ""
+               },
+               "bpm": {
+                "type": "string",
+                "default": ""
+               }
+              },
+              "type": "object",
+              "required": [
+               "id"
+              ]
+             },
+             "type": "array"
+            }
+           },
+           "type": "object",
+           "required": [
+            "exerciseId",
+            "label",
+            "kind"
+           ]
+          },
+          "type": "array"
+         },
+         "isSuperset": {
+          "type": "boolean"
+         },
+         "skipReason": {
+          "type": "string",
+          "default": ""
+         }
+        },
+        "type": "object",
+        "required": [
+         "workoutId",
+         "name",
+         "parts",
+         "isSuperset"
+        ]
+       },
+       "type": "array"
+      },
+      "nextRow": {
+       "type": "integer",
+       "default": 0
+      },
+      "originalMinutes": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "type",
+      "title",
+      "minutes",
+      "items"
+     ],
+     "description": "改记录：GET 同一路径取草稿，改好后发回。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "session_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_yoga_record",
+  "method": "POST",
+  "path": "/v1/health/sessions/{session_id}/yoga",
+  "proposes": true,
+  "area": "训练",
+  "description": "记录瑜伽 / 改记录。当天或以后才能记。改记录时第一次的时间不变。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "session_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "completed": {
+       "type": "boolean",
+       "description": "true：完成（按视频或计划时长算训练时间）；false：没做完"
+      },
+      "feel": {
+       "anyOf": [
+        {
+         "type": "string",
+         "enum": [
+          "easy",
+          "steady",
+          "hard"
+         ]
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "note": {
+       "type": "string",
+       "description": "备注，最多 500 字",
+       "default": ""
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "completed"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "session_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_new_variant",
+  "method": "POST",
+  "path": "/v1/health/categories/{category_id}/variants",
+  "proposes": true,
+  "area": "训练",
+  "description": "给动作加一个变体。 【只是提议：用户在 App「待确认」的训练里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "category_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "name": {
+       "type": "string",
+       "description": "变体名称，最多 40 字"
+      },
+      "form": {
+       "oneOf": [
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "setsReps"
+          },
+          "sets": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 3
+          },
+          "reps": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 10
+          },
+          "repsMax": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "weightKg": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "rir": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 3
+          },
+          "rirMin": {
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "restSec": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": 90
+          },
+          "perSide": {
+           "type": "boolean",
+           "default": false
+          },
+          "bodyweight": {
+           "type": "boolean",
+           "default": false
+          },
+          "prTest": {
+           "type": "boolean",
+           "default": false
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind"
+         ],
+         "description": "力量：组数 × 次数（weightKg 一律是公斤）。"
+        },
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "timed"
+          },
+          "durations": {
+           "type": "string"
+          },
+          "restSec": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind",
+          "durations"
+         ],
+         "description": "计时：每组秒数，例如「45, 30」。"
+        },
+        {
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "runLines"
+          },
+          "lines": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": false,
+         "type": "object",
+         "required": [
+          "kind",
+          "lines"
+         ],
+         "description": "新的跑步变体：每行一段「名称 分钟 [速度 [km/h|mph]] [坡度%]」。"
+        }
+       ],
+       "discriminator": {
+        "propertyName": "kind",
+        "mapping": {
+         "runLines": "#/components/schemas/RunLinesForm",
+         "setsReps": "#/components/schemas/SetsRepsForm",
+         "timed": "#/components/schemas/TimedForm"
+        }
+       }
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "name",
+      "form"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "category_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_log_meal",
+  "method": "POST",
+  "path": "/v1/health/meals/{meal_id}/log",
+  "proposes": true,
+  "area": "饮食",
+  "description": "记为已吃（按计划的食材）。只能记今天或以前的餐。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "meal_id": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "meal_id",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_undo_meal",
+  "method": "POST",
+  "path": "/v1/health/meals/{meal_id}/undo",
+  "proposes": true,
+  "area": "饮食",
+  "description": "撤销已吃。回到计划状态，食材不变。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "meal_id": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "meal_id",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_skip_meal",
+  "method": "POST",
+  "path": "/v1/health/meals/{meal_id}/skip",
+  "proposes": true,
+  "area": "饮食",
+  "description": "不吃 / 恢复。skipped=true 标为不吃，false 恢复；已经是这个状态就不改。已记录的餐要先撤销。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "meal_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "skipped": {
+       "type": "boolean",
+       "description": "true：不吃；false：恢复"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "skipped"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "meal_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_replace_ingredient",
+  "method": "POST",
+  "path": "/v1/health/meals/{meal_id}/replace-ingredient",
+  "proposes": true,
+  "area": "饮食",
+  "description": "把一餐里的一种食材换成另一种。例如晚餐把牛肉换成鸡胸肉。数量默认沿用；单位不同（如 g → 个）时要给 qty。已记录的餐会按新内容重新记录。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "meal_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "from": {
+       "type": "string",
+       "description": "要换掉的食材 id"
+      },
+      "to": {
+       "type": "string",
+       "description": "换成的食材 id"
+      },
+      "qty": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "新数量；不给就沿用原来的（单位不同时必须给）；null = 适量"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "from",
+      "to"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "meal_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_edit_meal",
+  "method": "PUT",
+  "path": "/v1/health/meals/{meal_id}",
+  "proposes": true,
+  "area": "饮食",
+  "description": "改一餐的食材。meal_id 形如 2026-11-26:dinner。给出这一餐的全部食材；log=true 同时记为已吃。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "meal_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "items": {
+       "items": {
+        "properties": {
+         "ingredientId": {
+          "type": "string"
+         },
+         "qty": {
+          "anyOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "数量：g / 个 / scoop；null = 适量"
+         }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+         "ingredientId",
+         "qty"
+        ]
+       },
+       "type": "array",
+       "description": "这一餐的全部食材（至少一种）"
+      },
+      "log": {
+       "type": "boolean",
+       "description": "true：同时记为已吃（只能今天或以前）",
+       "default": false
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "items"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "meal_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_day_plan",
+  "method": "PUT",
+  "path": "/v1/health/days/{date}/plan",
+  "proposes": true,
+  "area": "饮食",
+  "description": "保存整天计划。把草稿（GET 同一路径）改好后发回。已记录的餐不改；空的段会删除计划餐。 先用 get_day_plan_draft 取草稿，改好后去掉 date 放进 body。【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "可不填；填了要和网址里的一致"
+      },
+      "sections": {
+       "items": {
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "session": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "logged": {
+          "type": "boolean"
+         },
+         "skipped": {
+          "type": "boolean"
+         },
+         "rows": {
+          "items": {
+           "properties": {
+            "ingredientId": {
+             "type": "string"
+            },
+            "text": {
+             "type": "string"
+            }
+           },
+           "additionalProperties": false,
+           "type": "object",
+           "required": [
+            "ingredientId",
+            "text"
+           ]
+          },
+          "type": "array"
+         }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+         "id",
+         "session",
+         "name",
+         "logged",
+         "skipped"
+        ]
+       },
+       "type": "array"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "sections"
+     ],
+     "description": "整天计划：每个显示的餐次一段，rows 的 text 是数量（空 = 适量）。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "date",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_new_food",
+  "method": "POST",
+  "path": "/v1/health/foods",
+  "proposes": true,
+  "area": "饮食",
+  "description": "新建自己的食物。结果里的 id 是新食物的 id。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "category": {
+       "type": "string",
+       "enum": [
+        "food",
+        "supplement"
+       ]
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "per100g",
+        "piece",
+        "scoop"
+       ]
+      },
+      "protein": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "carb": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "fat": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "tags": {
+       "items": {
+        "type": "string",
+        "enum": [
+         "protein",
+         "carb",
+         "fat"
+        ]
+       },
+       "type": "array"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "name",
+      "category",
+      "unit"
+     ],
+     "description": "自己的食物：每 100 g / 1 个 / 1 scoop 的 P C F（热量自动算）。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_edit_food",
+  "method": "PUT",
+  "path": "/v1/health/foods/{food_id}",
+  "proposes": true,
+  "area": "饮食",
+  "description": "改自己的食物。内置食物只能看。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "food_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "category": {
+       "type": "string",
+       "enum": [
+        "food",
+        "supplement"
+       ]
+      },
+      "unit": {
+       "type": "string",
+       "enum": [
+        "per100g",
+        "piece",
+        "scoop"
+       ]
+      },
+      "protein": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "carb": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "fat": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "tags": {
+       "items": {
+        "type": "string",
+        "enum": [
+         "protein",
+         "carb",
+         "fat"
+        ]
+       },
+       "type": "array"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "name",
+      "category",
+      "unit"
+     ],
+     "description": "自己的食物：每 100 g / 1 个 / 1 scoop 的 P C F（热量自动算）。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "food_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_apply_diet_template",
+  "method": "POST",
+  "path": "/v1/health/diet-templates/{template_id}/apply",
+  "proposes": true,
+  "area": "饮食",
+  "description": "把保存的饮食放到日历上。一餐：date + session；一天：date；一周：monday。会替换那些日子没记录的计划餐。先用 dryRun 看会覆盖什么。 【只是提议：用户在 App「待确认」的饮食里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "template_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "date": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "一天 / 一餐：放到这天"
+      },
+      "session": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "一餐：放到这个餐次"
+      },
+      "monday": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "一周：从这个周一开始"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "template_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_total_target",
+  "method": "PUT",
+  "path": "/v1/health/targets/total",
+  "proposes": true,
+  "area": "营养目标",
+  "description": "设置总热量目标。 【只是提议：用户在 App「待确认」的营养目标里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "properties": {
+      "kcal": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "protein": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "carb": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "fat": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "description": "热量目标：kcal、蛋白质、碳水、脂肪四项都要给。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_day_target",
+  "method": "PUT",
+  "path": "/v1/health/targets/days/{date}",
+  "proposes": true,
+  "area": "营养目标",
+  "description": "设置某一天的热量目标。 【只是提议：用户在 App「待确认」的营养目标里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "kcal": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "protein": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "carb": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "fat": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "note": {
+       "type": "string",
+       "description": "备注",
+       "default": ""
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "description": "某一天自己的热量目标。"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "date",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_remove_day_target",
+  "method": "DELETE",
+  "path": "/v1/health/targets/days/{date}",
+  "proposes": true,
+  "area": "营养目标",
+  "description": "去掉某一天自己的目标。这天回到总目标。 【只是提议：用户在 App「待确认」的营养目标里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "date",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_mind_entry",
+  "method": "POST",
+  "path": "/v1/mind/entries",
+  "proposes": true,
+  "area": "一念",
+  "description": "记一条心情。选一个心情，可以加一句话；时间默认现在，不能晚于现在。结果里的 id 是新记录的 id。 【只是提议：用户在 App「待确认」的一念里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "body": {
+     "properties": {
+      "moodId": {
+       "type": "string",
+       "description": "心情 id，见 GET /v1/mind/state 的 moods"
+      },
+      "text": {
+       "type": "string",
+       "description": "一句话，可以为空；最多 2000 字",
+       "default": ""
+      },
+      "at": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "记录的时间（ISO 8601，带时区）；新建时默认现在，修改时默认原来的时间"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "moodId"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "propose_edit_mind_entry",
+  "method": "PUT",
+  "path": "/v1/mind/entries/{entry_id}",
+  "proposes": true,
+  "area": "一念",
+  "description": "改一条心情记录。换心情、改那句话或时间。不给 at 就保留原来的时间和时区。 【只是提议：用户在 App「待确认」的一念里确认后才生效】",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "entry_id": {
+     "type": "string"
+    },
+    "body": {
+     "properties": {
+      "moodId": {
+       "type": "string",
+       "description": "心情 id，见 GET /v1/mind/state 的 moods"
+      },
+      "text": {
+       "type": "string",
+       "description": "一句话，可以为空；最多 2000 字",
+       "default": ""
+      },
+      "at": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "记录的时间（ISO 8601，带时区）；新建时默认现在，修改时默认原来的时间"
+      }
+     },
+     "additionalProperties": false,
+     "type": "object",
+     "required": [
+      "moodId"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "description": "一句中文，告诉用户为什么这样改；会显示在确认页面上"
+    }
+   },
+   "required": [
+    "entry_id",
+    "body",
+    "reason"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

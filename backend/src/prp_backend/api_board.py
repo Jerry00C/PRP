@@ -29,8 +29,11 @@ def register(app: FastAPI, writer: Writer, current_user: Any) -> None:
 
     @app.get("/v1/health/pages/train", summary="训练页", tags=tag,
              description="weekStart：显示的那一周的周一；selected：选中的日子；active：手机上正在进行的训练（可不填）。")
-    def train_page(user: U, weekStart: str, selected: str, active: str | None = None, tz: TZ = "Asia/Tokyo") -> Any:
+    def train_page(user: U, weekStart: str | None = None, selected: str | None = None,
+                   active: str | None = None, tz: TZ = "Asia/Tokyo") -> Any:
         s, f, today = ctx(user, tz)
+        weekStart = dates.monday(today) if weekStart is None else weekStart
+        selected = today if selected is None else selected
         _date(weekStart, "weekStart"), _date(selected, "selected")
         w = B.CalendarWindow.make(today, s)
         t = B.TrainBoard(s, today, active, f)
@@ -48,8 +51,10 @@ def register(app: FastAPI, writer: Writer, current_user: Any) -> None:
         return jsonable_encoder(widget.health(s, today, f))
 
     @app.get("/v1/health/pages/diet", summary="饮食页", tags=tag, description="weekStart：显示的那一周的周一；date：选中的日子。clearText：「清空」的确认文字（没有可清空的为 null）。")
-    def diet_page(user: U, weekStart: str, date: str, tz: TZ = "Asia/Tokyo") -> Any:
+    def diet_page(user: U, weekStart: str | None = None, date: str | None = None, tz: TZ = "Asia/Tokyo") -> Any:
         s, _, today = ctx(user, tz)
+        weekStart = dates.monday(today) if weekStart is None else weekStart
+        date = today if date is None else date
         _date(weekStart, "weekStart"), _date(date, "date")
         w = B.CalendarWindow.make(today, s)
         d = B.DietBoard(s, today, _check_tz(tz))

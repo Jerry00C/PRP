@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var health: HealthController?
     @Published var finance: FinanceController?
     @Published var mind: MindController?
+    /// AI 提议 → 待确认 (2026-12-25).
+    @Published var proposals: ProposalsController?
     /// 账号 (Supabase, mock v8). Created before the databases so the login page can show at once.
     @Published var account: AccountController?
     /// Health / 一念 could not be loaded (shown with 重试).
@@ -92,7 +94,7 @@ final class AppModel: ObservableObject {
     func openUser(_ userId: String?, force: Bool = false) async {
         guard ready else { return }
         if userId == openedFor, health != nil, !force { return }
-        health = nil; mind = nil; openedFor = userId; dataError = nil
+        health = nil; mind = nil; proposals = nil; openedFor = userId; dataError = nil
         guard let userId else { return }
         let api = itemsAPI()
         do {
@@ -108,7 +110,11 @@ final class AppModel: ObservableObject {
             try await h.load()
             try await m.load()
             guard openedFor == userId else { return }
-            health = h; mind = m
+            let p = ProposalsController(api: backendAPI())
+            p.onSignedOut = signOut
+            p.onApproved = { [weak h, weak m] area in if area == "mind" { await m?.reload() } else { await h?.reload() } }
+            proposals = p; health = h; mind = m
+            Task { await p.load(quiet: true) }
             if let finance { widgetSync.start(app: self, health: h, finance: finance) }
             applyPendingLink()
         } catch {
